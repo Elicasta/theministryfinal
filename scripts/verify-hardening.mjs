@@ -13,8 +13,10 @@ for(const lesson of lib.lessons){
   ids.add(lesson.id);
   const stable=lesson.status==='stable'&&lesson.knownGood===true;
   const ready=lesson.status==='ready'&&lesson.knownGood===false;
-  if(!stable&&!ready)fail('lesson has invalid lifecycle state: '+lesson.id);
-  if(ready){
+  const draftNative=lesson.status==='draft'&&lesson.knownGood===false;
+  if(!stable&&!ready&&!draftNative)fail('lesson has invalid lifecycle state: '+lesson.id);
+  if(draftNative&&lib.latest===lesson.id)fail('draft lesson cannot be latest: '+lesson.id);
+  if(ready||draftNative){
     if(!lesson.engineSource?.startsWith('/content/'))fail('ready lesson needs a native source: '+lesson.id);
     const file=lesson.engineSource.slice(1);
     if(!fs.existsSync(file))fail('ready lesson source missing: '+file);
