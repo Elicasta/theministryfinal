@@ -338,6 +338,11 @@ async function bootstrap(){
   await syncServerClock();
   await initNetwork();
   bind();
+  // An explicit event media launch takes the first cue after restoring live state.
+  if(view==='remote'&&qLesson==='ad26-built-for-relationships'&&new URLSearchParams(location.search).get('ad26Launch')==='1'){
+    const url=new URL(location.href);url.searchParams.delete('ad26Launch');history.replaceState(null,'',url);
+    await loadLesson(qLesson,{reset:true});go(0);
+  }
   if(view==='class')initClass();
   if((view==='remote'||view==='presenter')&&!isMirroredSermon()&&lesson?.audienceParticipation!==false)loadAudienceData();
 }

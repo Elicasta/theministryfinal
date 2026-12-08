@@ -1,0 +1,123 @@
+{
+  "id": "ad26-built-for-relationships",
+  "slug": "ad26-built-for-relationships",
+  "seriesSlug": "apostolic-day-2026",
+  "series": "Apostolic Day 2026",
+  "sequence": "Adult seminar · draft",
+  "title": "Built for Relationships",
+  "scripture": "Colossians 2:7",
+  "theme": "ad26",
+  "hideAudienceQr": false,
+  "audienceParticipation": true,
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Apostolic Day 2026 · Established",
+      "title": "Built for Relationships",
+      "sub": "Eli Castaneda & Brother Nigel",
+      "ref": "Colossians 2:7"
+    },
+    {
+      "type": "statement",
+      "kicker": "01 / Introduction · Eli + Nigel",
+      "title": "Built for relationships",
+      "notes": "Draft introduction. Develop the joint opening."
+    },
+    {
+      "type": "statement",
+      "kicker": "02 / Foundation · Eli",
+      "title": "The foundation",
+      "notes": "15-minute foundation. Manuscript to be written."
+    },
+    {
+      "type": "statement",
+      "kicker": "03 / Point one · Nigel",
+      "title": "Point one",
+      "notes": "Draft teaching block. Eli may interject."
+    },
+    {
+      "type": "statement",
+      "kicker": "04 / Point two · Eli",
+      "title": "Point two",
+      "notes": "Draft teaching block. Nigel may interject."
+    },
+    {
+      "type": "statement",
+      "kicker": "05 / Combined argument",
+      "title": "Bring it together",
+      "notes": "Joint teaching block. Final argument to be developed."
+    },
+    {
+      "type": "prompt",
+      "kicker": "06 / Icebreaker",
+      "title": "Let's talk.",
+      "sub": "What makes a relationship worth building?"
+    },
+    {
+      "type": "prompt",
+      "kicker": "07 / Discussion",
+      "title": "Questions & conversation",
+      "sub": "Submit your questions through the live class portal."
+    }
+  ],
+  "manuscript": [
+    {
+      "title": "Apostolic Day 2026 · Established",
+      "html": "<p>Draft working outline for the two-speaker seminar.</p>",
+      "refs": [
+        "Colossians 2:7"
+      ]
+    },
+    {
+      "title": "01 / Introduction · Eli + Nigel",
+      "html": "<p>Draft introduction. Develop the joint opening.</p>",
+      "refs": []
+    },
+    {
+      "title": "02 / Foundation · Eli",
+      "html": "<p>15-minute foundation. Manuscript to be written.</p>",
+      "refs": []
+    },
+    {
+      "title": "03 / Point one · Nigel",
+      "html": "<p>Draft teaching block. Eli may interject.</p>",
+      "refs": []
+    },
+    {
+      "title": "04 / Point two · Eli",
+      "html": "<p>Draft teaching block. Nigel may interject.</p>",
+      "refs": []
+    },
+    {
+      "title": "05 / Combined argument",
+      "html": "<p>Joint teaching block. Final argument to be developed.</p>",
+      "refs": []
+    },
+    {
+      "title": "06 / Icebreaker",
+      "html": "<p>Draft icebreaker prompt. Confirm before the event.</p>",
+      "refs": []
+    },
+    {
+      "title": "07 / Discussion",
+      "html": "<p>Invite questions. Review submissions before showing them.</p>",
+      "refs": []
+    }
+  ],
+  "verses": [],
+  "polls": [
+    {
+      "id": "ad26-relationships-icebreaker",
+      "cueSlide": 6,
+      "question": "What is hardest to build in relationships?",
+      "options": [
+        "Trust",
+        "Communication",
+        "Consistency",
+        "Forgiveness"
+      ],
+      "anonymous": true
+    }
+  ],
+  "prompts": []
+}
