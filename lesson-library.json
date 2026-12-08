@@ -350,6 +350,27 @@
       "engineSource": "/content/inquiring-2026-11-22.json",
       "manuscriptType": "native",
       "engine": "ministry-unified-v2"
+    },
+    {
+      "id": "ad26-built-for-relationships",
+      "series": "Apostolic Day 2026",
+      "sequence": "Adult seminar · draft",
+      "title": "Built for Relationships",
+      "scripture": "Colossians 2:7",
+      "taughtAt": null,
+      "status": "draft",
+      "knownGood": false,
+      "artifacts": {
+        "presentation": "/presenter?lesson=ad26-built-for-relationships",
+        "projector": "/projector?lesson=ad26-built-for-relationships",
+        "manuscript": "/presenter?lesson=ad26-built-for-relationships",
+        "student": "/class?lesson=ad26-built-for-relationships",
+        "controller": "/remote?lesson=ad26-built-for-relationships",
+        "confidence": "/confidence?lesson=ad26-built-for-relationships"
+      },
+      "engineSource": "/content/ad26-built-for-relationships.json",
+      "manuscriptType": "native",
+      "engine": "ministry-unified-v2"
     }
   ]
 }
