@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-10",
   "latest": "breaking-the-cycles-2026-11-12",
   "rules": {
     "stableBuildsAreImmutable": true,
@@ -348,6 +348,27 @@
         "confidence": "/confidence?lesson=inquiring-2026-11-22"
       },
       "engineSource": "/content/inquiring-2026-11-22.json",
+      "manuscriptType": "native",
+      "engine": "ministry-unified-v2"
+    },
+    {
+      "id": "sin-shall-not-have-dominion-2026-12-10",
+      "series": "Standalone Lessons",
+      "sequence": "Bible Study · Dec 10",
+      "title": "Sin Shall Not Have Dominion",
+      "scripture": "Romans 6:14",
+      "taughtAt": null,
+      "status": "ready",
+      "knownGood": false,
+      "artifacts": {
+        "presentation": "/presenter?lesson=sin-shall-not-have-dominion-2026-12-10",
+        "projector": "/projector?lesson=sin-shall-not-have-dominion-2026-12-10",
+        "manuscript": "/presenter?lesson=sin-shall-not-have-dominion-2026-12-10",
+        "controller": "/mobile?lesson=sin-shall-not-have-dominion-2026-12-10",
+        "scriptures": "/scriptures?lesson=sin-shall-not-have-dominion-2026-12-10",
+        "confidence": "/confidence?lesson=sin-shall-not-have-dominion-2026-12-10"
+      },
+      "engineSource": "/content/sin-shall-not-have-dominion-2026-12-10.json",
       "manuscriptType": "native",
       "engine": "ministry-unified-v2"
     }
