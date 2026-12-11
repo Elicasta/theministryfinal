@@ -187,3 +187,10 @@ body[data-lesson="inner-healing-2026-10-25"] #scriptures .scripture-inner:has(.s
 @media(max-width:760px){
   body[data-lesson="inner-healing-2026-10-25"] #scriptures .scripture-secondary .scripture-text{font-size:clamp(1rem,2.5vw,1.55rem)}
 }
+
+/* Ministry bilingual mirror: the Spanish output uses the exact projector stage, not the legacy Inner Healing skin. */
+body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures{background:#050607!important;padding:0!important;}
+body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures .scripture-inner:is(.stage,.takeover){position:absolute;inset:0;width:100%;max-width:none;margin:0;max-height:none;overflow:hidden;text-align:left;color:var(--ink);}
+body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures .ministry-mirror-attribution{position:absolute;bottom:1.5vh;left:7vw;right:7vw;font:500 clamp(.55rem,.75vw,.85rem)/1.3 var(--fb);color:var(--muted);z-index:3;}
+body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures .ministry-mirror-black{background:#000!important;}
+body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures .ministry-mirror-black>* ,body[data-lesson="sin-shall-not-have-dominion-2026-12-10"] #scriptures .ministry-mirror-black:before{visibility:hidden;}
