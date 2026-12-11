@@ -406,18 +406,34 @@ function render(){
       // including standby, reset, and after an older saved "cleared" state.
       // A manually projected Scripture temporarily takes over both languages.
       const scriptureTakeover=state.scriptureCueMode==='manual'&&!!state.scriptureOutput;
+      const matchingProjector=lesson.id==='sin-shall-not-have-dominion-2026-12-10';
       const currentSlide=state.started?s:ss[0];
       const key=JSON.stringify([lesson.id,state.started,state.slide,state.seq,
         scriptureTakeover?state.scriptureRevision:0,
-        scriptureTakeover?state.scriptureOutput?.ref_en:'']);
+        scriptureTakeover?state.scriptureOutput?.ref_en:'',matchingProjector?state.black:false,
+        matchingProjector&&scriptureTakeover?state.scriptureOutput?.text_es:'']);
       c.classList.remove('wait','with-explanation');
-      c.classList.toggle('ih-slide-mode',!scriptureTakeover);
+      c.classList.toggle('ih-slide-mode',!scriptureTakeover&&!matchingProjector);
+      c.classList.toggle('stage',matchingProjector&&!scriptureTakeover);
+      c.classList.toggle('takeover',matchingProjector&&scriptureTakeover);
+      c.classList.toggle('ministry-mirror-black',matchingProjector&&!!state.black);
       if(c.dataset.scriptureKey!==key){
         c.dataset.scriptureKey=key;
-        c.innerHTML=scriptureTakeover?scriptureHtml(state.scriptureOutput):
-          sermonSpanishSideSlide(currentSlide);
+        if(matchingProjector){
+          if(scriptureTakeover){
+            const sc=normalizeScripture(state.scriptureOutput);
+            const spanish=sc?.text_es||verses().find(v=>String(v.ref_en||v.ref).replace(/–/g,'-')===String(sc?.ref_en||'').replace(/–/g,'-'))?.text_es||'';
+            c.innerHTML='<div class="take-inner" lang="es"><div class="take-ref">'+esc(sc?.ref_es||sc?.ref_en||'')+'</div><div class="take-text">'+esc(spanish?scriptureParagraph(spanish):'Texto en español no disponible.')+'</div></div><div class="ministry-mirror-attribution">'+esc(lesson.spanishCopyrightNotice||'')+'</div>';
+          }else{
+            c.innerHTML='<div class="stage-inner" lang="es">'+slideHtml(currentSlide,true,'es')+'</div>'+
+              (currentSlide.type==='verse'?'<div class="ministry-mirror-attribution">'+esc(lesson.spanishCopyrightNotice||'')+'</div>':'');
+          }
+        }else{
+          c.innerHTML=scriptureTakeover?scriptureHtml(state.scriptureOutput):sermonSpanishSideSlide(currentSlide);
+        }
       }
     }else{
+      c.classList.remove('stage','takeover','ministry-mirror-black','ih-slide-mode');
       const current=state.scriptureOutput;
       const note=!current&&state.started&&s.type!=='verse'?s.tvExplanationEs:null;
       const key=JSON.stringify([lesson.id,state.scriptureRevision,current?.ref_en||current?.ref||'',current?.text_es||'',current?.spanishStatus||'',current?.fumsId||'',note?.title||'',note?.body||'']);
