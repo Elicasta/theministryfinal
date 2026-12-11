@@ -11,8 +11,8 @@
   "status": "ready",
   "durationMinutes": 55,
   "translation": "KJV / RVR1960",
-  "spanishVersionLabel": "RVR1960 (nombre divino adaptado a el Señor)",
-  "spanishSource": "User-supplied RVR1960, nombre divino adaptado a el Señor",
+  "spanishVersionLabel": "Reina-Valera 1960 (RVR1960)",
+  "spanishSource": "User-supplied RVR1960",
   "spanishAdaptationNotice": "Los pasajes españoles conservan la redacción proporcionada salvo la sustitución editorial de Jehová por el Señor, del Señor o al Señor según el contexto.",
   "divineNameDisplay": "el Señor",
   "sideTvSpanishMirror": true,
@@ -50,7 +50,7 @@
         "ref": "Romanos 6:14",
         "text": "14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Romans 6:14",
       "text": "For sin shall not have dominion over you: for ye are not under the law, but under grace.",
@@ -98,7 +98,7 @@
         "ref": "Génesis 4:6-7",
         "text": "6 Entonces el Señor dijo a Caín: ¿Por qué te has ensañado, y por qué ha decaído tu semblante? 7 Si bien hicieres, ¿no serás enaltecido? y si no hicieres bien, el pecado está a la puerta; con todo esto, a ti será su deseo, y tú te enseñorearás de él.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Genesis 4:6–7",
       "text": "6 And the LORD said unto Cain, Why art thou wroth? and why is thy countenance fallen?\n7 If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him.",
@@ -142,7 +142,7 @@
         "ref": "Mateo 4:2-4",
         "text": "2 Y después de haber ayunado cuarenta días y cuarenta noches, tuvo hambre. 3 Y vino a él el tentador, y le dijo: Si eres Hijo de Dios, di que estas piedras se conviertan en pan. 4 Él respondió y dijo: Escrito está: No solo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Matthew 4:2–4",
       "text": "2 And when he had fasted forty days and forty nights, he was afterward an hungred.\n3 And when the tempter came to him, he said, If thou be the Son of God, command that these stones be made bread.\n4 But he answered and said, It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.",
@@ -162,7 +162,7 @@
         "ref": "Lucas 4:13",
         "text": "13 Y cuando el diablo hubo acabado toda tentación, se apartó de él por un tiempo.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Luke 4:13",
       "text": "And when the devil had ended all the temptation, he departed from him for a season.",
@@ -196,7 +196,7 @@
         "ref": "Santiago 1:14-15",
         "text": "14 sino que cada uno es tentado, cuando de su propia concupiscencia es atraído y seducido. 15 Entonces la concupiscencia, después que ha concebido, da a luz el pecado; y el pecado, siendo consumado, da a luz la muerte.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "James 1:14–15",
       "text": "14 But every man is tempted, when he is drawn away of his own lust, and enticed.\n15 Then when lust hath conceived, it bringeth forth sin: and sin, when it is finished, bringeth forth death.",
@@ -242,7 +242,7 @@
         "ref": "Hebreos 3:13",
         "text": "13 antes exhortaos los unos a los otros cada día, entre tanto que se dice: Hoy; para que ninguno de vosotros se endurezca por el engaño del pecado.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Hebrews 3:13",
       "text": "But exhort one another daily, while it is called To day; lest any of you be hardened through the deceitfulness of sin.",
@@ -262,7 +262,7 @@
         "ref": "Jueces 16:20",
         "text": "20 Y le dijo: ¡Sansón, los filisteos sobre ti! Y luego que despertó él de su sueño, se dijo: Esta vez saldré como las otras y me escaparé. Pero él no sabía que el Señor ya se había apartado de él.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Judges 16:20",
       "text": "And she said, The Philistines be upon thee, Samson. And he awoke out of his sleep, and said, I will go out as at other times before, and shake myself. And he wist not that the LORD was departed from him.",
@@ -296,7 +296,7 @@
         "ref": "1 Pedro 5:8-9",
         "text": "8 Sed sobrios, y velad; porque vuestro adversario el diablo, como león rugiente, anda alrededor buscando a quien devorar; 9 al cual resistid firmes en la fe, sabiendo que los mismos padecimientos se van cumpliendo en vuestros hermanos en todo el mundo.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "1 Peter 5:8–9",
       "text": "8 Be sober, be vigilant; because your adversary the devil, as a roaring lion, walketh about, seeking whom he may devour:\n9 Whom resist stedfast in the faith, knowing that the same afflictions are accomplished in your brethren that are in the world.",
@@ -316,7 +316,7 @@
         "ref": "Efesios 4:26-27",
         "text": "26 Airaos, pero no pequéis; no se ponga el sol sobre vuestro enojo, 27 ni deis lugar al diablo.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Ephesians 4:26–27",
       "text": "26 Be ye angry, and sin not: let not the sun go down upon your wrath:\n27 Neither give place to the devil.",
@@ -350,7 +350,7 @@
         "ref": "Santiago 4:7-8",
         "text": "7 Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros. 8 Acercaos a Dios, y él se acercará a vosotros. Pecadores, limpiad las manos; y vosotros los de doble ánimo, purificad vuestros corazones.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "James 4:7–8",
       "text": "7 Submit yourselves therefore to God. Resist the devil, and he will flee from you.\n8 Draw nigh to God, and he will draw nigh to you. Cleanse your hands, ye sinners; and purify your hearts, ye double minded.",
@@ -394,7 +394,7 @@
         "ref": "Hebreos 2:14-15",
         "text": "14 Así que, por cuanto los hijos participaron de carne y sangre, él también participó de lo mismo, para destruir por medio de la muerte al que tenía el imperio de la muerte, esto es, al diablo, 15 y librar a todos los que por el temor de la muerte estaban durante toda la vida sujetos a servidumbre.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Hebrews 2:14–15",
       "text": "14 Forasmuch then as the children are partakers of flesh and blood, he also himself likewise took part of the same; that through death he might destroy him that had the power of death, that is, the devil;\n15 And deliver them who through fear of death were all their lifetime subject to bondage.",
@@ -414,7 +414,7 @@
         "ref": "1 Juan 3:8",
         "text": "8 El que practica el pecado es del diablo; porque el diablo peca desde el principio. Para esto apareció el Hijo de Dios, para deshacer las obras del diablo.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "1 John 3:8",
       "text": "He that committeth sin is of the devil; for the devil sinneth from the beginning. For this purpose the Son of God was manifested, that he might destroy the works of the devil.",
@@ -434,7 +434,7 @@
         "ref": "Romanos 6:6-7",
         "text": "6 sabiendo esto, que nuestro viejo hombre fue crucificado juntamente con él, para que el cuerpo del pecado sea destruido, a fin de que no sirvamos más al pecado. 7 Porque el que ha muerto, ha sido justificado del pecado.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Romans 6:6–7",
       "text": "6 Knowing this, that our old man is crucified with him, that the body of sin might be destroyed, that henceforth we should not serve sin.\n7 For he that is dead is freed from sin.",
@@ -454,7 +454,7 @@
         "ref": "Romanos 8:11",
         "text": "11 Y si el Espíritu de aquel que levantó de los muertos a Jesús mora en vosotros, el que levantó de los muertos a Cristo Jesús vivificará también vuestros cuerpos mortales por su Espíritu que mora en vosotros.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Romans 8:11",
       "text": "But if the Spirit of him that raised up Jesus from the dead dwell in you, he that raised up Christ from the dead shall also quicken your mortal bodies by his Spirit that dwelleth in you.",
@@ -474,7 +474,7 @@
         "ref": "Gálatas 5:16",
         "text": "16 Digo, pues: Andad en el Espíritu, y no satisfagáis los deseos de la carne.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Galatians 5:16",
       "text": "This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.",
@@ -522,7 +522,7 @@
         "ref": "1 Juan 1:9",
         "text": "9 Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "1 John 1:9",
       "text": "If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.",
@@ -542,7 +542,7 @@
         "ref": "2 Corintios 7:10",
         "text": "10 Porque la tristeza que es según Dios produce arrepentimiento para salvación, de que no hay que arrepentirse; pero la tristeza del mundo produce muerte.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "2 Corinthians 7:10",
       "text": "For godly sorrow worketh repentance to salvation not to be repented of: but the sorrow of the world worketh death.",
@@ -576,7 +576,7 @@
         "ref": "Lucas 22:31-32",
         "text": "31 Dijo también el Señor: Simón, Simón, he aquí Satanás os ha pedido para zarandearos como a trigo; 32 pero yo he rogado por ti, que tu fe no falte; y tú, una vez vuelto, confirma a tus hermanos.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Luke 22:31–32",
       "text": "31 And the Lord said, Simon, Simon, behold, Satan hath desired to have you, that he may sift you as wheat:\n32 But I have prayed for thee, that thy faith fail not: and when thou art converted, strengthen thy brethren.",
@@ -622,7 +622,7 @@
         "ref": "Hechos 2:38",
         "text": "38 Pedro les dijo: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del Espíritu Santo.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Acts 2:38",
       "text": "Then Peter said unto them, Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins, and ye shall receive the gift of the Holy Ghost.",
@@ -682,7 +682,7 @@
         "ref": "Romanos 6:12-14",
         "text": "12 No reine, pues, el pecado en vuestro cuerpo mortal, de modo que lo obedezcáis en sus concupiscencias; 13 ni tampoco presentéis vuestros miembros al pecado como instrumentos de iniquidad, sino presentaos vosotros mismos a Dios como vivos de entre los muertos, y vuestros miembros a Dios como instrumentos de justicia. 14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Romans 6:12–14",
       "text": "12 Let not sin therefore reign in your mortal body, that ye should obey it in the lusts thereof.\n13 Neither yield ye your members as instruments of unrighteousness unto sin: but yield yourselves unto God, as those that are alive from the dead, and your members as instruments of righteousness unto God.\n14 For sin shall not have dominion over you: for ye are not under the law, but under grace.",
@@ -702,7 +702,7 @@
         "ref": "Lamentaciones 3:22-23",
         "text": "22 Por la misericordia del Señor no hemos sido consumidos, porque nunca decayeron sus misericordias. 23 Nuevas son cada mañana; grande es tu fidelidad.",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Lamentations 3:22–23",
       "text": "22 It is of the LORD'S mercies that we are not consumed, because his compassions fail not.\n23 They are new every morning: great is thy faithfulness.",
@@ -722,7 +722,7 @@
         "ref": "Romanos 5:20",
         "text": "20 Pero la ley se introdujo para que el pecado abundase; mas cuando el pecado abundó, sobreabundó la gracia;",
         "type": "verse",
-        "translationKind": "RVR1960 (nombre divino adaptado a el Señor)"
+        "translationKind": "RVR1960"
       },
       "ref": "Romans 5:20",
       "text": "Moreover the law entered, that the offence might abound. But where sin abounded, grace did much more abound:",
@@ -757,7 +757,7 @@
       "ref_es": "Romanos 6:14",
       "text_es": "14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -770,7 +770,7 @@
       "ref_es": "Génesis 4:6-7",
       "text_es": "6 Entonces el Señor dijo a Caín: ¿Por qué te has ensañado, y por qué ha decaído tu semblante? 7 Si bien hicieres, ¿no serás enaltecido? y si no hicieres bien, el pecado está a la puerta; con todo esto, a ti será su deseo, y tú te enseñorearás de él.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -782,7 +782,7 @@
       "ref_es": "Mateo 4:2-4",
       "text_es": "2 Y después de haber ayunado cuarenta días y cuarenta noches, tuvo hambre. 3 Y vino a él el tentador, y le dijo: Si eres Hijo de Dios, di que estas piedras se conviertan en pan. 4 Él respondió y dijo: Escrito está: No solo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -793,7 +793,7 @@
       "ref_es": "Lucas 4:13",
       "text_es": "13 Y cuando el diablo hubo acabado toda tentación, se apartó de él por un tiempo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -805,7 +805,7 @@
       "ref_es": "Santiago 1:14-15",
       "text_es": "14 sino que cada uno es tentado, cuando de su propia concupiscencia es atraído y seducido. 15 Entonces la concupiscencia, después que ha concebido, da a luz el pecado; y el pecado, siendo consumado, da a luz la muerte.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -817,7 +817,7 @@
       "ref_es": "Hebreos 3:13",
       "text_es": "13 antes exhortaos los unos a los otros cada día, entre tanto que se dice: Hoy; para que ninguno de vosotros se endurezca por el engaño del pecado.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -828,7 +828,7 @@
       "ref_es": "Jueces 16:20",
       "text_es": "20 Y le dijo: ¡Sansón, los filisteos sobre ti! Y luego que despertó él de su sueño, se dijo: Esta vez saldré como las otras y me escaparé. Pero él no sabía que el Señor ya se había apartado de él.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -840,7 +840,7 @@
       "ref_es": "1 Pedro 5:8-9",
       "text_es": "8 Sed sobrios, y velad; porque vuestro adversario el diablo, como león rugiente, anda alrededor buscando a quien devorar; 9 al cual resistid firmes en la fe, sabiendo que los mismos padecimientos se van cumpliendo en vuestros hermanos en todo el mundo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -851,7 +851,7 @@
       "ref_es": "Efesios 4:26-27",
       "text_es": "26 Airaos, pero no pequéis; no se ponga el sol sobre vuestro enojo, 27 ni deis lugar al diablo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -863,7 +863,7 @@
       "ref_es": "Santiago 4:7-8",
       "text_es": "7 Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros. 8 Acercaos a Dios, y él se acercará a vosotros. Pecadores, limpiad las manos; y vosotros los de doble ánimo, purificad vuestros corazones.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -875,7 +875,7 @@
       "ref_es": "Hebreos 2:14-15",
       "text_es": "14 Así que, por cuanto los hijos participaron de carne y sangre, él también participó de lo mismo, para destruir por medio de la muerte al que tenía el imperio de la muerte, esto es, al diablo, 15 y librar a todos los que por el temor de la muerte estaban durante toda la vida sujetos a servidumbre.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -886,7 +886,7 @@
       "ref_es": "1 Juan 3:8",
       "text_es": "8 El que practica el pecado es del diablo; porque el diablo peca desde el principio. Para esto apareció el Hijo de Dios, para deshacer las obras del diablo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -897,7 +897,7 @@
       "ref_es": "Romanos 6:6-7",
       "text_es": "6 sabiendo esto, que nuestro viejo hombre fue crucificado juntamente con él, para que el cuerpo del pecado sea destruido, a fin de que no sirvamos más al pecado. 7 Porque el que ha muerto, ha sido justificado del pecado.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -908,7 +908,7 @@
       "ref_es": "Romanos 8:11",
       "text_es": "11 Y si el Espíritu de aquel que levantó de los muertos a Jesús mora en vosotros, el que levantó de los muertos a Cristo Jesús vivificará también vuestros cuerpos mortales por su Espíritu que mora en vosotros.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -919,7 +919,7 @@
       "ref_es": "Gálatas 5:16",
       "text_es": "16 Digo, pues: Andad en el Espíritu, y no satisfagáis los deseos de la carne.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -932,7 +932,7 @@
       "ref_es": "1 Juan 1:9",
       "text_es": "9 Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -943,7 +943,7 @@
       "ref_es": "2 Corintios 7:10",
       "text_es": "10 Porque la tristeza que es según Dios produce arrepentimiento para salvación, de que no hay que arrepentirse; pero la tristeza del mundo produce muerte.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -955,7 +955,7 @@
       "ref_es": "Lucas 22:31-32",
       "text_es": "31 Dijo también el Señor: Simón, Simón, he aquí Satanás os ha pedido para zarandearos como a trigo; 32 pero yo he rogado por ti, que tu fe no falte; y tú, una vez vuelto, confirma a tus hermanos.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -967,7 +967,7 @@
       "ref_es": "Hechos 2:38",
       "text_es": "38 Pedro les dijo: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del Espíritu Santo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null,
@@ -980,7 +980,7 @@
       "ref_es": "Romanos 6:12-14",
       "text_es": "12 No reine, pues, el pecado en vuestro cuerpo mortal, de modo que lo obedezcáis en sus concupiscencias; 13 ni tampoco presentéis vuestros miembros al pecado como instrumentos de iniquidad, sino presentaos vosotros mismos a Dios como vivos de entre los muertos, y vuestros miembros a Dios como instrumentos de justicia. 14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -991,7 +991,7 @@
       "ref_es": "Lamentaciones 3:22-23",
       "text_es": "22 Por la misericordia del Señor no hemos sido consumidos, porque nunca decayeron sus misericordias. 23 Nuevas son cada mañana; grande es tu fidelidad.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1002,7 +1002,7 @@
       "ref_es": "Romanos 5:20",
       "text_es": "20 Pero la ley se introdujo para que el pecado abundase; mas cuando el pecado abundó, sobreabundó la gracia;",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     null
@@ -1016,7 +1016,7 @@
       "ref_es": "Romanos 6:12-14",
       "text_es": "12 No reine, pues, el pecado en vuestro cuerpo mortal, de modo que lo obedezcáis en sus concupiscencias; 13 ni tampoco presentéis vuestros miembros al pecado como instrumentos de iniquidad, sino presentaos vosotros mismos a Dios como vivos de entre los muertos, y vuestros miembros a Dios como instrumentos de justicia. 14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1027,7 +1027,7 @@
       "ref_es": "Génesis 4:6-7",
       "text_es": "6 Entonces el Señor dijo a Caín: ¿Por qué te has ensañado, y por qué ha decaído tu semblante? 7 Si bien hicieres, ¿no serás enaltecido? y si no hicieres bien, el pecado está a la puerta; con todo esto, a ti será su deseo, y tú te enseñorearás de él.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1038,7 +1038,7 @@
       "ref_es": "Mateo 4:1-4",
       "text_es": "1 Entonces Jesús fue llevado por el Espíritu al desierto, para ser tentado por el diablo. 2 Y después de haber ayunado cuarenta días y cuarenta noches, tuvo hambre. 3 Y vino a él el tentador, y le dijo: Si eres Hijo de Dios, di que estas piedras se conviertan en pan. 4 Él respondió y dijo: Escrito está: No solo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1049,7 +1049,7 @@
       "ref_es": "Lucas 4:13",
       "text_es": "13 Y cuando el diablo hubo acabado toda tentación, se apartó de él por un tiempo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1060,7 +1060,7 @@
       "ref_es": "Santiago 1:14-15",
       "text_es": "14 sino que cada uno es tentado, cuando de su propia concupiscencia es atraído y seducido. 15 Entonces la concupiscencia, después que ha concebido, da a luz el pecado; y el pecado, siendo consumado, da a luz la muerte.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1071,7 +1071,7 @@
       "ref_es": "Hebreos 3:12-13",
       "text_es": "12 Mirad, hermanos, que no haya en ninguno de vosotros corazón malo de incredulidad para apartarse del Dios vivo; 13 antes exhortaos los unos a los otros cada día, entre tanto que se dice: Hoy; para que ninguno de vosotros se endurezca por el engaño del pecado.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1082,7 +1082,7 @@
       "ref_es": "Jueces 16:20",
       "text_es": "20 Y le dijo: ¡Sansón, los filisteos sobre ti! Y luego que despertó él de su sueño, se dijo: Esta vez saldré como las otras y me escaparé. Pero él no sabía que el Señor ya se había apartado de él.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1093,7 +1093,7 @@
       "ref_es": "Efesios 4:26-27",
       "text_es": "26 Airaos, pero no pequéis; no se ponga el sol sobre vuestro enojo, 27 ni deis lugar al diablo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1104,7 +1104,7 @@
       "ref_es": "1 Pedro 5:8-9",
       "text_es": "8 Sed sobrios, y velad; porque vuestro adversario el diablo, como león rugiente, anda alrededor buscando a quien devorar; 9 al cual resistid firmes en la fe, sabiendo que los mismos padecimientos se van cumpliendo en vuestros hermanos en todo el mundo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1115,7 +1115,7 @@
       "ref_es": "2 Corintios 2:10-11",
       "text_es": "10 Y al que vosotros perdonáis, yo también; porque también yo lo que he perdonado, si algo he perdonado, por vosotros lo he hecho en presencia de Cristo, 11 para que Satanás no gane ventaja alguna sobre nosotros; pues no ignoramos sus maquinaciones.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1126,7 +1126,7 @@
       "ref_es": "Santiago 4:7-8",
       "text_es": "7 Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros. 8 Acercaos a Dios, y él se acercará a vosotros. Pecadores, limpiad las manos; y vosotros los de doble ánimo, purificad vuestros corazones.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1137,7 +1137,7 @@
       "ref_es": "1 Corintios 10:13",
       "text_es": "13 No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida, para que podáis soportar.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1148,7 +1148,7 @@
       "ref_es": "Efesios 6:10-12",
       "text_es": "10 Por lo demás, hermanos míos, fortaleceos en el Señor, y en el poder de su fuerza. 11 Vestíos de toda la armadura de Dios, para que podáis estar firmes contra las asechanzas del diablo. 12 Porque no tenemos lucha contra sangre y carne, sino contra principados, contra potestades, contra los gobernadores de las tinieblas de este siglo, contra huestes espirituales de maldad en las regiones celestes.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1159,7 +1159,7 @@
       "ref_es": "Mateo 26:41",
       "text_es": "41 Velad y orad, para que no entréis en tentación; el espíritu a la verdad está dispuesto, pero la carne es débil.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1170,7 +1170,7 @@
       "ref_es": "Hebreos 2:14-15",
       "text_es": "14 Así que, por cuanto los hijos participaron de carne y sangre, él también participó de lo mismo, para destruir por medio de la muerte al que tenía el imperio de la muerte, esto es, al diablo, 15 y librar a todos los que por el temor de la muerte estaban durante toda la vida sujetos a servidumbre.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1181,7 +1181,7 @@
       "ref_es": "1 Juan 3:8",
       "text_es": "8 El que practica el pecado es del diablo; porque el diablo peca desde el principio. Para esto apareció el Hijo de Dios, para deshacer las obras del diablo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1192,7 +1192,7 @@
       "ref_es": "Romanos 6:6-7",
       "text_es": "6 sabiendo esto, que nuestro viejo hombre fue crucificado juntamente con él, para que el cuerpo del pecado sea destruido, a fin de que no sirvamos más al pecado. 7 Porque el que ha muerto, ha sido justificado del pecado.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1203,7 +1203,7 @@
       "ref_es": "Romanos 8:1-2",
       "text_es": "1 Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu. 2 Porque la ley del Espíritu de vida en Cristo Jesús me ha librado de la ley del pecado y de la muerte.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1214,7 +1214,7 @@
       "ref_es": "Romanos 8:11",
       "text_es": "11 Y si el Espíritu de aquel que levantó de los muertos a Jesús mora en vosotros, el que levantó de los muertos a Cristo Jesús vivificará también vuestros cuerpos mortales por su Espíritu que mora en vosotros.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1225,7 +1225,7 @@
       "ref_es": "Romanos 8:37",
       "text_es": "37 Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1236,7 +1236,7 @@
       "ref_es": "Gálatas 5:16",
       "text_es": "16 Digo, pues: Andad en el Espíritu, y no satisfagáis los deseos de la carne.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1247,7 +1247,7 @@
       "ref_es": "Colosenses 2:13-15",
       "text_es": "13 Y a vosotros, estando muertos en pecados y en la incircuncisión de vuestra carne, os dio vida juntamente con él, perdonándoos todos los pecados, 14 anulando el acta de los decretos que había contra nosotros, que nos era contraria, quitándola de en medio y clavándola en la cruz, 15 y despojando a los principados y a las potestades, los exhibió públicamente, triunfando sobre ellos en la cruz.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1258,7 +1258,7 @@
       "ref_es": "1 Juan 1:9",
       "text_es": "9 Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1269,7 +1269,7 @@
       "ref_es": "2 Corintios 7:10",
       "text_es": "10 Porque la tristeza que es según Dios produce arrepentimiento para salvación, de que no hay que arrepentirse; pero la tristeza del mundo produce muerte.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1280,7 +1280,7 @@
       "ref_es": "Lucas 22:31-32",
       "text_es": "31 Dijo también el Señor: Simón, Simón, he aquí Satanás os ha pedido para zarandearos como a trigo; 32 pero yo he rogado por ti, que tu fe no falte; y tú, una vez vuelto, confirma a tus hermanos.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1291,7 +1291,7 @@
       "ref_es": "Lucas 22:61-62",
       "text_es": "61 Entonces, vuelto el Señor, miró a Pedro; y Pedro se acordó de la palabra del Señor, que le había dicho: Antes que el gallo cante, me negarás tres veces. 62 Y Pedro, saliendo fuera, lloró amargamente.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1302,7 +1302,7 @@
       "ref_es": "Juan 21:15-17",
       "text_es": "15 Cuando hubieron comido, Jesús dijo a Simón Pedro: Simón, hijo de Jonás, ¿me amas más que estos? Le respondió: Sí, Señor; tú sabes que te amo. Él le dijo: Apacienta mis corderos. 16 Volvió a decirle la segunda vez: Simón, hijo de Jonás, ¿me amas? Pedro le respondió: Sí, Señor; tú sabes que te amo. Le dijo: Pastorea mis ovejas. 17 Le dijo la tercera vez: Simón, hijo de Jonás, ¿me amas? Pedro se entristeció de que le dijese la tercera vez: ¿Me amas? y le respondió: Señor, tú lo sabes todo; tú sabes que te amo. Jesús le dijo: Apacienta mis ovejas.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1313,7 +1313,7 @@
       "ref_es": "Hechos 2:38",
       "text_es": "38 Pedro les dijo: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del Espíritu Santo.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1324,7 +1324,7 @@
       "ref_es": "Salmos 51:10-12",
       "text_es": "10 Crea en mí, oh Dios, un corazón limpio, Y renueva un espíritu recto dentro de mí. 11 No me eches de delante de ti, Y no quites de mí tu santo Espíritu. 12 Vuélveme el gozo de tu salvación, Y espíritu noble me sustente.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1335,7 +1335,7 @@
       "ref_es": "Proverbios 24:16",
       "text_es": "16 Porque siete veces cae el justo, y vuelve a levantarse; Mas los impíos caerán en el mal.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1346,7 +1346,7 @@
       "ref_es": "Lamentaciones 3:22-23",
       "text_es": "22 Por la misericordia del Señor no hemos sido consumidos, porque nunca decayeron sus misericordias. 23 Nuevas son cada mañana; grande es tu fidelidad.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1357,7 +1357,7 @@
       "ref_es": "Romanos 5:20",
       "text_es": "20 Pero la ley se introdujo para que el pecado abundase; mas cuando el pecado abundó, sobreabundó la gracia;",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1368,7 +1368,7 @@
       "ref_es": "Hebreos 4:15-16",
       "text_es": "15 Porque no tenemos un sumo sacerdote que no pueda compadecerse de nuestras debilidades, sino uno que fue tentado en todo según nuestra semejanza, pero sin pecado. 16 Acerquémonos, pues, confiadamente al trono de la gracia, para alcanzar misericordia y hallar gracia para el oportuno socorro.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1379,7 +1379,7 @@
       "ref_es": "Hebreos 12:1-2",
       "text_es": "1 Por tanto, nosotros también, teniendo en derredor nuestro tan grande nube de testigos, despojémonos de todo peso y del pecado que nos asedia, y corramos con paciencia la carrera que tenemos por delante, 2 puestos los ojos en Jesús, el autor y consumador de la fe, el cual por el gozo puesto delante de él sufrió la cruz, menospreciando el oprobio, y se sentó a la diestra del trono de Dios.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1390,7 +1390,7 @@
       "ref_es": "Miqueas 7:8",
       "text_es": "8 Tú, enemiga mía, no te alegres de mí, porque aunque caí, me levantaré; aunque more en tinieblas, el Señor será mi luz.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1401,7 +1401,7 @@
       "ref_es": "Romanos 6:14",
       "text_es": "14 Porque el pecado no se enseñoreará de vosotros; pues no estáis bajo la ley, sino bajo la gracia.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1412,7 +1412,7 @@
       "ref_es": "Mateo 4:2-4",
       "text_es": "2 Y después de haber ayunado cuarenta días y cuarenta noches, tuvo hambre. 3 Y vino a él el tentador, y le dijo: Si eres Hijo de Dios, di que estas piedras se conviertan en pan. 4 Él respondió y dijo: Escrito está: No solo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     },
     {
@@ -1423,7 +1423,7 @@
       "ref_es": "Hebreos 3:13",
       "text_es": "13 antes exhortaos los unos a los otros cada día, entre tanto que se dice: Hoy; para que ninguno de vosotros se endurezca por el engaño del pecado.",
       "spanishStatus": "ready",
-      "spanishSource": "RVR1960 (nombre divino adaptado a el Señor)",
+      "spanishSource": "RVR1960",
       "copyright": "Reina-Valera 1960 ® © Sociedades Bíblicas en América Latina, 1960. Renovado © Sociedades Bíblicas Unidas, 1988."
     }
   ],
