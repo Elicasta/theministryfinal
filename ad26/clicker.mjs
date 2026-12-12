@@ -1,5 +1,6 @@
 import {speakers,loadDeck,clampIndex,keyAction} from "./deck.mjs";
 const $=id=>document.getElementById(id), requested=new URLSearchParams(location.search).get("speaker"),speaker=Object.hasOwn(speakers,requested)?requested:"john",deck=loadDeck(localStorage,speaker);
+if(speaker==="john"){location.replace("/ad26/spiritual-growth.html");}
 let i=0,black=false,timer;
 function render(){const slide=deck[i];$("title").textContent=slide.title;$("body").textContent=slide.body;$("speaker").textContent=speakers[speaker];$("count").textContent=(i+1)+" / "+deck.length;$("stage").classList.toggle("black",black)}
 function reveal(){ $("tools").classList.add("visible");clearTimeout(timer);timer=setTimeout(()=>$("tools").classList.remove("visible"),2200)}
