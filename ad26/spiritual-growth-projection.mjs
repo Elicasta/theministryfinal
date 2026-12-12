@@ -8,7 +8,7 @@ export function separateSlide(source,number){
  let [title,subtitle,...parts]=source;
  const notes=[];
  const note=(value)=>{if(value)notes.push(value);};
- if(number===1){note(parts[0]);note(parts[2]);parts=[parts[1]];}
+ if(number===1){note(parts[0]);note(parts[2]);title="BUILT FOR\nTHE JOURNEY";subtitle="Keep Growing.\nKeep Changing.\nKeep Becoming More Like Jesus.";parts=[parts[1].replace("Two-Hour Interactive Workshop  •  ","")];}
  if(hiddenSubtitles.has(number)){note(subtitle);subtitle="";}
  if(lessonDividers.has(number)){note(subtitle);subtitle=subtitle.replace(/\s*•\s*\d+ MINUTES$/,"");}
  if(number===4){note(subtitle);subtitle="";}

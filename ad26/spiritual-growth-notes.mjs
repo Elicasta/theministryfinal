@@ -5,7 +5,7 @@ const root=document.getElementById("guide");
 const el=(tag,text,cls="")=>{const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;};
 workshop.forEach(({slide,notes},i)=>{
  const n=i+1;if(groups[n])root.append(el("h2",groups[n]));
- const row=el("section","","cue"),body=el("div",""),title=n===1?"Opening title":n===54?"Closing title":slide[0];
+ const row=el("section","","cue"),body=el("div",""),title=n===1?slide[0].replace(/\n/g," "):n===54?"Closing title":slide[0];
  row.append(el("div",String(n).padStart(2,"0"),"num"),body);body.append(el("h3",title));
  if(notes.length)for(const note of notes)body.append(el("p",note));
  else body.append(el("p","No separate facilitator cue in the original slide.","quiet"));

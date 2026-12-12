@@ -79,3 +79,8 @@
 .stages .slide-inner>.native-block:last-child,.teaching .native-body>.native-block:last-child:not(:first-child){font-size:.95em}
 .roadmap .agenda-row{grid-template-columns:1fr}
 .roadmap .agenda-row span:last-child{white-space:normal;color:#fff;font-weight:600;font-size:1em}
+
+/* Advertised session title leads; the workshop refrain is the supporting subtitle. */
+.ad26 .cover h1{font-size:2.28em;line-height:1.03;text-wrap:balance}
+.cover .hero-copy>.native-subtitle{font-size:.94em;line-height:1.32;font-weight:650;color:#ff999c;white-space:pre-line}
+.cover .hero-copy>.native-block{font-size:.62em;color:#e6b6b7}

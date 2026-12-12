@@ -7,5 +7,5 @@ Entry: /apostolic-day-2026 (also linked from /lessons).
 - Follow-up: authenticated role-specific dual-presenter interjection cues, dedicated isolated live room, shared deck uploads, real speaker slides, physical clicker and iPad rehearsal. Do not treat the working outline as a completed seminar.
 - Run npm test and verify the projector with actual display and iPads before production.
 
-## Pastor John Duran: Spiritual Growth
+## Elder John Duran: Built for the Journey
 The 54-slide workshop is bundled in ad26/spiritual-growth-deck.mjs, with all extracted text, KJV passages and facilitator directions. The native player uses the AD26 red/black/white Montserrat style and fits the original slide grouping into a 16:9 canvas. Launch via Pastor John’s card; no upload or browser-local data required. Rehearse using PageUp/PageDown, arrows, F, B, and slide-number navigation. The source roadmap totals 130 minutes although labeled 120; retained verbatim for speaker review. The original typography and animations are not reproduced. Verify every dense slide on the actual projector before promoting to production.

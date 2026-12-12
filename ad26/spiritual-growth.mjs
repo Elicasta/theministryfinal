@@ -53,7 +53,7 @@ function render(){
  const s=workshop[i].slide,kind=slideKind(spiritualGrowth[i],i,spiritualGrowth.length),[title,subtitle,...parts]=s;
  content.replaceChildren();content.className="native-content "+kind;content.dataset.kind=kind;
  const inner=make("div","","slide-inner");content.append(inner);
- if(kind==="cover"){hero(inner,subtitle,title,parts,kind);}
+ if(kind==="cover"){hero(inner,title,subtitle,parts,kind);}
  else if(kind==="closing"){hero(inner,s.slice(0,3).join("\n"),s[4],[s[3]],kind);}
  else if(kind==="section"||kind==="break"){hero(inner,title,subtitle,[],kind);}
  else {

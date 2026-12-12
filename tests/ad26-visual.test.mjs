@@ -72,3 +72,10 @@ test("slide 25 has four original steps and room for a two-by-two layout",async()
  assert.match(player,/kind==="steps"\?2:kind==="obstacles"\?3:2/);
  assert.match(css,/\.native-stage\[data-debug="true"\] \.native-content\[data-overflow="true"\]/);
 });
+
+test("advertised session title and subtitle match the opening slide",async()=>{
+ const {workshop}=await import("../ad26/spiritual-growth-projection.mjs");
+ assert.deepEqual(workshop[0].slide.slice(0,3),["BUILT FOR\nTHE JOURNEY","Keep Growing.\nKeep Changing.\nKeep Becoming More Like Jesus.","Romans 12:2 (KJV)"]);
+ assert.equal(workshop.length,54);
+ assert.deepEqual(workshop[53].slide,slides[53]);
+});
