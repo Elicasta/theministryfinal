@@ -53,10 +53,10 @@
 .section .native-subtitle,.break .native-subtitle{font-size:.83em;max-width:100%}
 .ad26 .cover h1,.ad26 .closing h1{font-size:1.96em;line-height:1.08;letter-spacing:-.045em}
 .cover .native-block,.closing .native-block{font-size:.76em}
-.motif{width:100%;max-width:260px;height:auto;aspect-ratio:1;display:block;justify-self:end;color:#ff545c;opacity:.9}
+.motif{width:100%;max-width:260px;height:auto;aspect-ratio:1;display:block;justify-self:end;color:#f3f0e9;opacity:1}
 .hero-rule{width:2.2em;height:6px;background:#ed363e;border-radius:3px}
 .break .hero-layout{grid-template-columns:minmax(0,1fr) 22%}
-.break .motif{color:#ff8588}
+.break .motif{color:#f3f0e9}
 .question .native-list{font-size:1.12em;font-weight:800}
 .question .native-list li:nth-child(-n+2){font-size:1.13em;font-weight:850;color:#fff}
 .prayer .slide-inner{max-width:96%}
