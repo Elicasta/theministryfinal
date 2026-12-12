@@ -1,41 +1,51 @@
 import {clampIndex,keyAction} from "./deck.mjs";
-import {SLIDE_COUNT,orderedSlides,validDimensions,readSlides,saveSlides} from "./original-deck.mjs";
-const $=id=>document.getElementById(id),status=message=>{$("status").textContent=message};
-let saved=null,urls=[],i=0,black=false,active=false,timer,revision=0;
-const image=$("slide");
-function reveal(){if(!active)return;$("tools").classList.add("visible");clearTimeout(timer);timer=setTimeout(()=>$("tools").classList.remove("visible"),2200);}
-function cleanup(){revision++;image.removeAttribute("src");urls.forEach(url=>URL.revokeObjectURL(url));urls=[];}
+import {spiritualGrowth} from "./spiritual-growth-deck.mjs";
+const $=id=>document.getElementById(id), content=$("content"),canvas=$("canvas");
+let i=0,black=false,timer;
+const make=(tag,text,cls="")=>{const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;};
+function block(text,kind=""){return make("p",text,"native-block "+kind);}
+function addParts(parent,parts){
+ for(const value of parts){
+  const match=/^(FACILITATOR INSTRUCTIONS|DISCUSSION \/ RESPONSE PROMPTS|TIME LIMIT|ASK|EXPLAIN|TRANSITION|FACILITATOR)\n([\s\S]*)$/.exec(value);
+  if(match){parent.append(block(match[1],"label"),block(match[2],match[1]==="TIME LIMIT"?"callout":""));continue;}
+  if(/^(DISCUSSION \/ RESPONSE PROMPTS|Old way of thinking|Transformed thinking|Obstacles [1-9][–-][1-9])$/.test(value)){parent.append(block(value,"label"));continue;}
+  parent.append(block(value,/\(KJV\)$/.test(value)&&!value.startsWith("•")?"verse":""));
+ }
+}
+function fit(){
+ content.style.fontSize="48px";
+ for(let size=48;size>=20;size--){content.style.fontSize=size+"px";if(content.scrollHeight<=content.clientHeight+1&&content.scrollWidth<=content.clientWidth+1)break;}
+}
+function scale(){canvas.style.setProperty("--slide-scale",Math.min($("stage").clientWidth/1600,$("stage").clientHeight/900));}
 function render(){
-  const current=++revision,index=i,url=urls[index];
-  $("count").textContent=(index+1)+" / "+urls.length;$("jump").value=index+1;$("stage").classList.toggle("black",black);
-  $("error").hidden=true;
-  const next=new Image();
-  next.onload=()=>{if(current!==revision)return;image.src=url;image.alt="Spiritual Growth slide "+(index+1);};
-  next.onerror=()=>{if(current!==revision)return;image.removeAttribute("src");$("error").textContent="Slide "+(index+1)+" failed to load. Reimport the original export."; $("error").hidden=false;};
-  next.src=url;
-  for(const n of [index-1,index+1])if(urls[n]){const preload=new Image();preload.src=urls[n];}
+ const s=spiritualGrowth[i];content.replaceChildren();content.className="native-content";
+ if(i===0){content.classList.add("cover");content.append(make("p",s[0],"native-subtitle"),make("h1",s[1]));addParts(content,s.slice(2));}
+ else if(i===spiritualGrowth.length-1){content.classList.add("closing");content.append(make("h1",s.slice(0,3).join("\n")));addParts(content,s.slice(3));}
+ else {
+  const [title,subtitle,...parts]=s;
+  content.append(make("h1",title),make("p",subtitle,"native-subtitle"));
+  if(parts.length===0){content.classList.add("divider");}
+  else if(parts.length===4&&/^(Old way of thinking|Obstacles 1)/.test(parts[0])){
+   const columns=make("div","","native-columns");
+   for(let n=0;n<4;n+=2){const col=make("div","","native-column");addParts(col,parts.slice(n,n+2));columns.append(col);}content.append(columns);
+  }else if(parts[0].startsWith("FACILITATOR INSTRUCTIONS\n")){
+   const columns=make("div","","native-columns"),left=make("div","","native-column"),right=make("div","","native-column");
+   addParts(left,[parts[0],...parts.filter(p=>p.startsWith("TIME LIMIT\n"))]);addParts(right,parts.slice(1).filter(p=>!p.startsWith("TIME LIMIT\n")));columns.append(left,right);content.append(columns);
+  }else if(i===2){
+   const lines=parts[0].split("\n"),columns=make("div","","native-columns");
+   for(const half of [lines.slice(0,6),lines.slice(6)]){const col=make("div","","native-column");addParts(col,[half.join("\n")]);columns.append(col);}content.append(columns);
+  }else{const body=make("div","","native-body");addParts(body,parts);content.append(body);}
+ }
+ $("count").textContent=(i+1)+" / "+spiritualGrowth.length;$("slide-number").textContent=String(i+1).padStart(2,"0")+" / "+spiritualGrowth.length;$("jump").value=i+1;$("stage").classList.toggle("black",black);fit();scale();
 }
-function start(files){cleanup();urls=files.map(file=>URL.createObjectURL(file));i=0;black=false;active=true;$("setup").hidden=true;$("stage").hidden=false;$("tools").hidden=false;render();reveal();}
-async function act(action){
- if(!active)return;
- if(action==="fullscreen"){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{reveal();}return;}
- if(action==="black"){black=!black;}else{if(action==="next")i=clampIndex(i+1,urls.length);if(action==="prev")i=clampIndex(i-1,urls.length);if(action==="first")i=0;if(action==="last")i=urls.length-1;black=false;}render();
+function reveal(){$("tools").classList.add("visible");clearTimeout(timer);timer=setTimeout(()=>$("tools").classList.remove("visible"),2200);}
+async function act(a){
+ if(a==="fullscreen"){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{reveal();}return;}
+ if(a==="black")black=!black;else{if(a==="next")i=clampIndex(i+1,spiritualGrowth.length);if(a==="prev")i=clampIndex(i-1,spiritualGrowth.length);if(a==="first")i=0;if(a==="last")i=spiritualGrowth.length-1;black=false;}render();
 }
-async function dimensions(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();return validDimensions(img.naturalWidth,img.naturalHeight);}finally{URL.revokeObjectURL(url);}}
-$("files").addEventListener("change",()=>{$("import").disabled=!$("files").files.length;});
-$("import").addEventListener("click",async()=>{
- $("import").disabled=true;$("files").disabled=true;$("resume").disabled=true;
- try{
- const files=orderedSlides($("files").files);
- for(let n=0;n<files.length;n++){status("Checking slide "+(n+1)+" / "+SLIDE_COUNT+"…");if(!await dimensions(files[n]))throw new Error("Slide "+(n+1)+" must be at least 1280 × 720 and 16:9.");}
- await saveSlides(files);saved=files;$("resume").hidden=false;status("54 slides saved on this browser.");start(files);
- }catch(e){status("Import failed: "+(e.message||"Storage unavailable")+". Previous saved slides were not replaced unless the save completed.");}
- finally{$("files").disabled=false;$("import").disabled=false;$("resume").disabled=false;}
-});
-$("resume").addEventListener("click",()=>{if(saved)start(saved);});
-$("replace").addEventListener("click",()=>{active=false;cleanup();$("tools").hidden=true;$("stage").hidden=true;$("setup").hidden=false;$("resume").hidden=!saved;});
-document.addEventListener("keydown",e=>{if(!active||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;if((e.key==="Enter"||e.key===" ")&&e.target.closest("button,a"))return;const a=keyAction(e.key);if(a){e.preventDefault();void act(a);}});
+document.addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;if((e.key==="Enter"||e.key===" ")&&e.target.closest("button,a"))return;const a=keyAction(e.key);if(a){e.preventDefault();void act(a);}});
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{void act(b.dataset.action);b.blur();}));
-$("jump").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const value=Number(e.target.value);if(Number.isInteger(value)&&value>=1&&value<=SLIDE_COUNT){i=value-1;black=false;render();e.target.blur();}else e.target.value=i+1;});
+$("jump").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const value=Number(e.target.value);if(Number.isInteger(value)&&value>=1&&value<=spiritualGrowth.length){i=value-1;black=false;render();e.target.blur();}else e.target.value=i+1;});
 document.addEventListener("pointermove",reveal,{passive:true});document.addEventListener("touchstart",reveal,{passive:true});
-try {saved=await readSlides();if(Array.isArray(saved)&&saved.length===SLIDE_COUNT&&saved.every(f=>f instanceof Blob)){status("54 slides saved on this browser.");start(saved);}else{saved=null;status("Not imported yet. Select the original Keynote slide exports.");}}catch{status("Local storage is unavailable. Enable site storage before importing.");}
+window.addEventListener("resize",scale);document.addEventListener("fullscreenchange",scale);
+render();reveal();document.fonts?.ready.then(()=>{fit();scale();});
