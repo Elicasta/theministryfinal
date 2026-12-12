@@ -26,11 +26,11 @@ const art={
  clock:'<circle cx="115" cy="115" r="85"/><path d="M115 59v56l35 22M85 14h60"/>'
 };
 function motif(name){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 230 230");svg.setAttribute("class","motif");svg.setAttribute("aria-hidden","true");svg.innerHTML='<rect x="7" y="7" width="216" height="216" rx="28" fill="#321316" stroke="#a9373d" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+art[name]+'</g>';return svg;}
-function hero(root,title,subtitle,parts,kind){const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");copy.append(make("div","","hero-rule"),make("h1",title),make("p",subtitle,"native-subtitle"));addParts(copy,parts);grid.append(copy,motif(kind==="break"?"clock":motifs[sectionFor(i)]));root.append(grid);}
+function hero(root,title,subtitle,parts,kind){const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");copy.append(make("div","","hero-rule"),make("h1",title),make("p",subtitle,"native-subtitle"));addParts(copy,parts);grid.append(copy,motif(kind==="break"?"clock":kind==="cover"||kind==="closing"?"growth":motifs[sectionFor(i)]));root.append(grid);}
 function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
- delete content.dataset.overflow;
+ delete content.dataset.overflow;inner.style.marginTop="0";
  const style=getComputedStyle(content),available=content.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
  let size=["cover","closing","section","break"].includes(content.dataset.kind)?56:44;
  for(;size>=20;size--){content.style.setProperty("--unit",size+"px");if(inner.scrollHeight<=available+1&&inner.scrollWidth<=content.clientWidth+1)break;}
