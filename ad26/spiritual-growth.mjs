@@ -32,10 +32,31 @@ const art=Object.freeze({
 function motif(name){
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
  svg.setAttribute("viewBox","0 0 230 230");svg.setAttribute("class","motif");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
- svg.innerHTML='<rect x="5" y="5" width="220" height="220" rx="12" fill="#191919" stroke="#b51f19" stroke-width="2"/><path d="M24 24h22M24 24v22M206 206h-22M206 206v-22" stroke="#e55d48" stroke-width="2.5" fill="none"/><g fill="none" stroke="#f3f0e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+(art[name]??art.journey)+'</g>';
+ svg.innerHTML='<g data-brand-accent="#b51f19" fill="none" stroke="#f3f0e9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+(art[name]??art.journey)+'</g>';
  return svg;
 }
-function hero(root,title,subtitle,parts,kind){const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");copy.append(make("div","","hero-rule"),make("h1",title==="OPENING & ICEBREAKER"?"OPENING &\nICEBREAKER":title));if(subtitle)copy.append(make("p",subtitle,"native-subtitle"));addParts(copy,parts);grid.append(copy,motif(kind==="break"?"clock":kind==="cover"||kind==="closing"?"journey":motifs[sectionFor(i)]));root.append(grid);}
+const ARTWORK_ROOT="/ad26-artwork/";
+function artworkFrame(name){
+ const frame=make("div","","hero-artwork"),fallback=motif(name);
+ frame.append(fallback);
+ const img=document.createElement("img");
+ img.className="hero-artwork-image";img.alt="";img.decoding="async";img.width=444;img.height=444;
+ img.onload=()=>{if(frame.isConnected)frame.replaceChildren(img);};
+ img.onerror=()=>{frame.dataset.fallback="true";};
+ img.src=ARTWORK_ROOT+name+".webp";
+ return frame;
+}
+function hero(root,title,subtitle,parts,kind){
+ const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");
+ const lesson=kind==="section"&&/^LESSON \d+$/.test(title)&&subtitle;
+ if(lesson)copy.append(make("p",title,"hero-kicker"));
+ copy.append(make("div","","hero-rule"),make("h1",lesson?subtitle:title==="OPENING & ICEBREAKER"?"OPENING &\nICEBREAKER":title));
+ if(subtitle&&!lesson)copy.append(make("p",subtitle,"native-subtitle"));
+ addParts(copy,parts);
+ grid.append(copy);
+ if(kind!=="cover")grid.append(artworkFrame(kind==="break"?"clock":kind==="cover"||kind==="closing"?"journey":motifs[sectionFor(i)]));
+ root.append(grid);
+}
 function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
@@ -58,7 +79,7 @@ function fit(){
 function scale(){canvas.style.setProperty("--slide-scale",Math.min($("stage").clientWidth/1600,$("stage").clientHeight/900));}
 function render(){
  const s=workshop[i].slide,kind=slideKind(spiritualGrowth[i],i,spiritualGrowth.length),[title,subtitle,...parts]=s;
- content.replaceChildren();content.className="native-content "+kind;content.dataset.kind=kind;
+ content.replaceChildren();content.className="native-content "+kind;content.dataset.kind=kind;canvas.dataset.kind=kind;
  const inner=make("div","","slide-inner");content.append(inner);
  if(kind==="cover"){hero(inner,title,subtitle,parts,kind);}
  else if(kind==="closing"){hero(inner,s.slice(0,3).join("\n"),s[4],[s[3]],kind);}
