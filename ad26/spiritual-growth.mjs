@@ -36,6 +36,73 @@ function motif(name){
  return svg;
 }
 const ARTWORK_ROOT="/ad26-artwork/";
+// Theme and artwork preferences are local to the presentation browser.
+// The public site never receives the imported image bytes.
+const THEME_KEY="ad26.journey.theme.v1",ART_KEY="ad26.journey.artwork.v3";
+const artworkNames=["cover","journey","conversation","growth","fruit","renewal","path","book","clock","stop","think","pray","respond"];
+let localArtwork={};
+function stored(key){try{return localStorage.getItem(key);}catch{return null;}}
+try{
+ const value=JSON.parse(stored(ART_KEY)||"{}");
+ for(const name of artworkNames)if(typeof value[name]==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(value[name]))localArtwork[name]=value[name];
+}catch{}
+let theme=stored(THEME_KEY)==="light"?"light":"dark";
+function applyTheme(){
+ canvas.dataset.theme=theme;
+ $("theme-toggle").textContent=theme==="dark"?"Light mode":"Dark mode";
+ $("theme-toggle").setAttribute("aria-pressed",String(theme==="light"));
+ try{localStorage.setItem(THEME_KEY,theme);}catch{}
+}
+function artworkURL(name){return localArtwork[name]||ARTWORK_ROOT+name+".webp";}
+function applyArtwork(){
+ canvas.style.setProperty("--journey-bg","url("+JSON.stringify(artworkURL("cover"))+")");
+}
+function artworkStatus(message){$("artwork-status").textContent=message;}
+function readStoredZip(buffer){
+ const v=new DataView(buffer),bytes=new Uint8Array(buffer),out=new Map(),decoder=new TextDecoder();
+ let at=0;
+ while(at+4<=v.byteLength&&v.getUint32(at,true)===0x04034b50){
+  if(at+30>v.byteLength)throw Error("Incomplete artwork archive.");
+  const flags=v.getUint16(at+6,true),method=v.getUint16(at+8,true),size=v.getUint32(at+18,true),rawSize=v.getUint32(at+22,true),nameLen=v.getUint16(at+26,true),extra=v.getUint16(at+28,true);
+  if((flags&9)||method!==0||size!==rawSize)throw Error("Use the Cinematic Artwork ZIP supplied with this presentation.");
+  const start=at+30+nameLen+extra,end=start+size;
+  if(end>bytes.length)throw Error("Incomplete artwork file.");
+  const path=decoder.decode(bytes.subarray(at+30,at+30+nameLen)),match=/^(?:ad26-artwork\/)?([a-z]+)\.webp$/.exec(path);
+  if(match&&artworkNames.includes(match[1])){
+   if(out.has(match[1])||size>1500000)throw Error("Invalid or duplicate artwork.");
+   const b=bytes.subarray(start,end);
+   if(b.length<12||String.fromCharCode(...b.subarray(0,4))!=="RIFF"||String.fromCharCode(...b.subarray(8,12))!=="WEBP")throw Error("Invalid WebP artwork.");
+   out.set(match[1],new Blob([b],{type:"image/webp"}));
+  }
+  at=end;
+ }
+ if(out.size!==artworkNames.length)throw Error("The artwork pack must contain all 13 images.");
+ return out;
+}
+async function imageData(blob){
+ const url=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(Error("Cannot read artwork."));r.readAsDataURL(blob);});
+ const img=new Image();img.src=url;await img.decode();
+ if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth>4096||img.naturalHeight>4096)throw Error("Invalid artwork dimensions.");
+ return url;
+}
+$("theme-toggle").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";applyTheme();render();reveal();$("theme-toggle").blur();});
+$("artwork-import").addEventListener("click",()=>{$("artwork-file").click();});
+$("artwork-file").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];e.target.value="";if(!file)return;
+ const button=$("artwork-import");button.disabled=true;
+ try{
+  if(file.size>5000000)throw Error("Artwork ZIP exceeds 5 MB.");
+  const entries=readStoredZip(await file.arrayBuffer()),next={};
+  for(const [name,blob] of entries)next[name]=await imageData(blob);
+  localArtwork=next;applyArtwork();render();
+  try{localStorage.setItem(ART_KEY,JSON.stringify(next));artworkStatus("13 images saved on this browser.");}
+  catch{artworkStatus("Artwork loaded for this session; browser storage unavailable.");}
+ }catch(err){artworkStatus(err.message||"Artwork import failed.");}
+ finally{button.disabled=false;reveal();}
+});
+applyTheme();applyArtwork();
+if(Object.keys(localArtwork).length===artworkNames.length)artworkStatus("13 images saved on this browser.");
+
 function artworkFrame(name){
  const frame=make("div","","hero-artwork"),fallback=motif(name);
  frame.append(fallback);
@@ -43,7 +110,7 @@ function artworkFrame(name){
  img.className="hero-artwork-image";img.alt="";img.decoding="async";img.width=444;img.height=444;
  img.onload=()=>{if(frame.isConnected)frame.replaceChildren(img);};
  img.onerror=()=>{frame.dataset.fallback="true";};
- img.src=ARTWORK_ROOT+name+".webp";
+ img.src=artworkURL(name);
  return frame;
 }
 function hero(root,title,subtitle,parts,kind){
@@ -57,7 +124,7 @@ function hero(root,title,subtitle,parts,kind){
  if(kind!=="cover")grid.append(artworkFrame(kind==="break"?"clock":kind==="cover"||kind==="closing"?"journey":motifs[sectionFor(i)]));
  root.append(grid);
 }
-function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
+function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);const photoKeys=["stop","think","pray","respond"],illustrated=kind==="flow"&&photoKeys.every(key=>localArtwork[key]);if(illustrated)grid.classList.add("has-artwork");bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");if(illustrated){const img=document.createElement("img");img.className="step-photo";img.alt="";img.src=artworkURL(photoKeys[n]);tile.append(img);}tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
  delete content.dataset.overflow;inner.style.marginTop="0";
