@@ -1,0 +1,25 @@
+.native-stage{height:100dvh;width:100%;overflow:hidden;background:#000;display:grid;place-items:center;position:relative}
+.native-slide{position:absolute;width:1600px;height:900px;padding:62px 92px 54px;transform:scale(var(--slide-scale,1));transform-origin:center;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 96% 0%,#7a1019 0%,#2c0a0f 32%,transparent 66%),linear-gradient(135deg,#090909 30%,#161010 100%);font-family:Montserrat,Arial,sans-serif;color:#faf9f6}
+.native-slide:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 7px,rgba(255,255,255,.028) 8px 9px);pointer-events:none;z-index:-1}
+.native-header,.native-footer{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:750;letter-spacing:.13em;color:#f8a3a4;flex:none}
+.native-header{border-bottom:2px solid #a92b32;padding-bottom:22px}
+.native-footer{border-top:1px solid #703137;padding-top:19px;color:#f4b1b1;font-size:19px}
+.native-content{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;gap:20px;padding:32px 0;font-size:42px;line-height:1.22}
+.ad26 .native-content h1{font-size:1.55em;line-height:1.03;font-weight:850;letter-spacing:-.055em;margin:0;max-width:none;white-space:pre-line;overflow-wrap:anywhere}
+.native-subtitle{font-size:.66em;color:#ff8387;font-weight:750;margin:0;white-space:pre-line}
+.native-body{display:flex;flex-direction:column;gap:.42em;min-width:0}
+.native-block{font-weight:550;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:1em}
+.native-block.label{font-weight:800;color:#ff8387;font-size:.67em;text-transform:uppercase;letter-spacing:.055em}
+.native-block.callout{border-left:5px solid #e32229;padding-left:.55em;color:#ffeded;font-size:.82em}
+.native-block.verse{font-weight:650;font-size:1.06em}
+.native-columns{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.native-column{display:flex;flex-direction:column;gap:.35em;min-width:0}
+.native-content.divider h1{font-size:2.8em;letter-spacing:-.065em;color:#fff}
+.native-content.divider .native-subtitle{font-size:1em;max-width:100%}
+.native-content.cover h1{font-size:2.1em;line-height:1.03}
+.native-content.cover .native-block{font-size:.65em}
+.native-content.closing h1{font-size:2.05em}
+.native-content.closing .native-block{font-size:.92em}
+.native-stage.black .native-slide{visibility:hidden}
+.ad26 .deck-tools{max-width:98vw;width:max-content;flex-wrap:wrap;justify-content:center}
+.ad26 .deck-tools input{width:65px;background:#181818;color:#fff;border:1px solid #666;padding:5px;font:inherit;text-align:center}
