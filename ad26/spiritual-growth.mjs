@@ -38,45 +38,64 @@ function motif(name){
 const ARTWORK_ROOT="/ad26-artwork/";
 // Theme and artwork preferences are local to the presentation browser.
 // The public site never receives the imported image bytes.
-const THEME_KEY="ad26.journey.theme.v1",ART_KEY="ad26.journey.artwork.v3";
+const THEME_KEY="ad26.journey.theme.v1",ART_KEY="ad26.journey.artwork.v4",LEGACY_ART_KEY="ad26.journey.artwork.v3";
 const artworkNames=["cover","journey","conversation","growth","fruit","renewal","path","book","clock","stop","think","pray","respond"];
 let localArtwork={};
 function stored(key){try{return localStorage.getItem(key);}catch{return null;}}
+function artworkKey(mode,name){return mode+"/"+name;}
+function completeArtworkModes(art){return ["dark","light"].filter(mode=>artworkNames.every(name=>art[artworkKey(mode,name)]));}
+function validArtwork(value){return typeof value==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(value);}
 try{
- const value=JSON.parse(stored(ART_KEY)||"{}");
- for(const name of artworkNames)if(typeof value[name]==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(value[name]))localArtwork[name]=value[name];
+ const value=JSON.parse(stored(ART_KEY)||"{}"),legacy=JSON.parse(stored(LEGACY_ART_KEY)||"{}");
+ for(const mode of ["dark","light"])for(const name of artworkNames){
+  const key=artworkKey(mode,name);
+  if(validArtwork(value[key]))localArtwork[key]=value[key];
+  else if(mode==="dark"&&validArtwork(legacy[name]))localArtwork[key]=legacy[name];
+ }
 }catch{}
-let theme=stored(THEME_KEY)==="light"?"light":"dark";
+let theme=stored(THEME_KEY)==="light"?"light":"dark",artworkSaved=true;
 function applyTheme(){
  canvas.dataset.theme=theme;
  $("theme-toggle").textContent=theme==="dark"?"Light mode":"Dark mode";
  $("theme-toggle").setAttribute("aria-pressed",String(theme==="light"));
  try{localStorage.setItem(THEME_KEY,theme);}catch{}
+ applyArtwork();
 }
-function artworkURL(name){return localArtwork[name]||ARTWORK_ROOT+name+".webp";}
+function artworkURL(name){
+ return localArtwork[artworkKey(theme,name)]||ARTWORK_ROOT+(theme==="dark"?"":"light/")+name+".webp";
+}
 function applyArtwork(){
  canvas.style.setProperty("--journey-bg","url("+JSON.stringify(artworkURL("cover"))+")");
+ updateArtworkStatus();
 }
 function artworkStatus(message){$("artwork-status").textContent=message;}
+function updateArtworkStatus(){
+ const ready=completeArtworkModes(localArtwork);
+ const current=theme==="dark"?"Dark":"Light";
+ artworkStatus(current+" • "+(ready.includes(theme)?"13/13 images":"Artwork not imported")+(ready.length===2?" • Both modes ready":"")+(artworkSaved?"":" • Session only"));
+}
 function readStoredZip(buffer){
  const v=new DataView(buffer),bytes=new Uint8Array(buffer),out=new Map(),decoder=new TextDecoder();
  let at=0;
  while(at+4<=v.byteLength&&v.getUint32(at,true)===0x04034b50){
   if(at+30>v.byteLength)throw Error("Incomplete artwork archive.");
   const flags=v.getUint16(at+6,true),method=v.getUint16(at+8,true),size=v.getUint32(at+18,true),rawSize=v.getUint32(at+22,true),nameLen=v.getUint16(at+26,true),extra=v.getUint16(at+28,true);
-  if((flags&9)||method!==0||size!==rawSize)throw Error("Use the Cinematic Artwork ZIP supplied with this presentation.");
+  if((flags&9)||method!==0||size!==rawSize)throw Error("Use the original uncompressed Artwork ZIP.");
   const start=at+30+nameLen+extra,end=start+size;
   if(end>bytes.length)throw Error("Incomplete artwork file.");
-  const path=decoder.decode(bytes.subarray(at+30,at+30+nameLen)),match=/^(?:ad26-artwork\/)?([a-z]+)\.webp$/.exec(path);
-  if(match&&artworkNames.includes(match[1])){
-   if(out.has(match[1])||size>1500000)throw Error("Invalid or duplicate artwork.");
+  const path=decoder.decode(bytes.subarray(at+30,at+30+nameLen));
+  const match=/^(?:ad26-artwork\/)?(?:(dark|light)\/)?([a-z]+)\.webp$/.exec(path);
+  if(match&&artworkNames.includes(match[2])){
+   const key=artworkKey(match[1]||"dark",match[2]);
+   if(out.has(key)||size>1500000)throw Error("Invalid or duplicate artwork.");
    const b=bytes.subarray(start,end);
    if(b.length<12||String.fromCharCode(...b.subarray(0,4))!=="RIFF"||String.fromCharCode(...b.subarray(8,12))!=="WEBP")throw Error("Invalid WebP artwork.");
-   out.set(match[1],new Blob([b],{type:"image/webp"}));
+   out.set(key,new Blob([b],{type:"image/webp"}));
   }
   at=end;
  }
- if(out.size!==artworkNames.length)throw Error("The artwork pack must contain all 13 images.");
+ const modes=["dark","light"].filter(mode=>artworkNames.every(name=>out.has(artworkKey(mode,name))));
+ if(!modes.length||out.size!==modes.length*artworkNames.length)throw Error("Each imported theme must contain all 13 images.");
  return out;
 }
 async function imageData(blob){
@@ -94,14 +113,14 @@ $("artwork-file").addEventListener("change",async e=>{
   if(file.size>5000000)throw Error("Artwork ZIP exceeds 5 MB.");
   const entries=readStoredZip(await file.arrayBuffer()),next={};
   for(const [name,blob] of entries)next[name]=await imageData(blob);
-  localArtwork=next;applyArtwork();render();
-  try{localStorage.setItem(ART_KEY,JSON.stringify(next));artworkStatus("13 images saved on this browser.");}
-  catch{artworkStatus("Artwork loaded for this session; browser storage unavailable.");}
+  localArtwork={...localArtwork,...next};
+  try{localStorage.setItem(ART_KEY,JSON.stringify(localArtwork));artworkSaved=true;try{localStorage.removeItem(LEGACY_ART_KEY);}catch{}}
+  catch{artworkSaved=false;}
+  applyArtwork();render();
  }catch(err){artworkStatus(err.message||"Artwork import failed.");}
  finally{button.disabled=false;reveal();}
 });
-applyTheme();applyArtwork();
-if(Object.keys(localArtwork).length===artworkNames.length)artworkStatus("13 images saved on this browser.");
+applyTheme();
 
 function artworkFrame(name){
  const frame=make("div","","hero-artwork"),fallback=motif(name);
@@ -124,7 +143,7 @@ function hero(root,title,subtitle,parts,kind){
  if(kind!=="cover")grid.append(artworkFrame(kind==="break"?"clock":kind==="cover"||kind==="closing"?"journey":motifs[sectionFor(i)]));
  root.append(grid);
 }
-function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);const photoKeys=["stop","think","pray","respond"],illustrated=kind==="flow"&&photoKeys.every(key=>localArtwork[key]);if(illustrated)grid.classList.add("has-artwork");bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");if(illustrated){const img=document.createElement("img");img.className="step-photo";img.alt="";img.src=artworkURL(photoKeys[n]);tile.append(img);}tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
+function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);const photoKeys=["stop","think","pray","respond"],illustrated=kind==="flow"&&photoKeys.every(key=>localArtwork[artworkKey(theme,key)]);if(illustrated)grid.classList.add("has-artwork");bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");if(illustrated){const img=document.createElement("img");img.className="step-photo";img.alt="";img.onerror=()=>img.remove();img.src=artworkURL(photoKeys[n]);tile.append(img);}tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
  delete content.dataset.overflow;inner.style.marginTop="0";
