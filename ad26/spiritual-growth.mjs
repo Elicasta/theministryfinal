@@ -4,6 +4,7 @@ import {workshop} from "./spiritual-growth-projection.mjs";
 import {slideKind,bulletLines,splitLabel,sectionFor,motifs,baseSizeFor,titleLineLimit,prayerText} from "./spiritual-growth-layout.mjs";
 const $=id=>document.getElementById(id), content=$("content"),canvas=$("canvas");
 let i=0,black=false,timer;
+if(new URLSearchParams(location.search).get("debug")==="1")$("stage").dataset.debug="true";
 const make=(tag,text="",cls="")=>{const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;};
 const block=(text,kind="")=>make("p",text,"native-block "+kind);
 function list(value){const ul=make("ul","","native-list");for(const line of bulletLines(value))ul.append(make("li",line));return ul;}
@@ -63,7 +64,7 @@ function render(){
   const prompts=make("div","","audience-prompts");addParts(prompts,parts);inner.append(prompts);
  }else if(kind==="comparison"){const g=make("div","","native-columns");g.append(panel(parts.slice(0,2)),panel(parts.slice(2),true));inner.append(g);}
  else if(kind==="stages"||kind==="steps"||kind==="traits"||kind==="obstacles"){
-  const value=kind==="obstacles"?parts[1]+"\n"+parts[3]:parts[0];const columns=kind==="stages"?3:kind==="steps"?4:kind==="obstacles"?3:2;inner.append(tiles(value,kind==="stages"?"stairs":kind==="steps"?"flow":"",columns));if(kind!=="obstacles")addParts(inner,parts.slice(1));else {const groups=make("p",parts[0]+"  /  "+parts[2],"native-subtitle");inner.append(groups);}
+  const value=kind==="obstacles"?parts[1]+"\n"+parts[3]:parts[0];const columns=kind==="stages"?3:kind==="steps"?2:kind==="obstacles"?3:2;inner.append(tiles(value,kind==="stages"?"stairs":kind==="steps"?"flow":"",columns));if(kind!=="obstacles")addParts(inner,parts.slice(1));else {const groups=make("p",parts[0]+"  /  "+parts[2],"native-subtitle");inner.append(groups);}
  }else if(kind==="scripture"){
   const card=make("div","","scripture-card"),verse=parts[0],at=verse.lastIndexOf("\n");card.append(make("p",at<0?verse:verse.slice(0,at),"verse-text"));if(at>=0)card.append(make("div",verse.slice(at+1),"verse-ref"));inner.append(card);addParts(inner,parts.slice(1));
  }else if(kind==="passages"){

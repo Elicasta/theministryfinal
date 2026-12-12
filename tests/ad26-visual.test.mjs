@@ -57,3 +57,18 @@ test("audience projection retains slide numbers and excludes facilitator instruc
  assert.ok(workshop[52].notes.some(n=>n.startsWith("Read slowly")));
  assert.equal(workshop[52].slide[2],slides[52][2]);
 });
+
+test("slide 25 has four original steps and room for a two-by-two layout",async()=>{
+ const {workshop}=await import("../ad26/spiritual-growth-projection.mjs");
+ const projected=workshop[24].slide;
+ assert.equal(projected[0],"Pause Before You React");
+ assert.deepEqual(bulletLines(projected[2]).map(line=>splitLabel(line)[0]),["STOP","THINK","PRAY","RESPOND"]);
+ assert.equal(baseSizeFor("steps"),44);
+ const {readFileSync}=await import("node:fs");
+ const css=readFileSync(new URL("../ad26/spiritual-growth.css",import.meta.url),"utf8");
+ const player=readFileSync(new URL("../ad26/spiritual-growth.mjs",import.meta.url),"utf8");
+ assert.match(css,/\.steps \.native-grid\.flow\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.doesNotMatch(css,/\.native-grid\.flow[^\n]*:after/);
+ assert.match(player,/kind==="steps"\?2:kind==="obstacles"\?3:2/);
+ assert.match(css,/\.native-stage\[data-debug="true"\] \.native-content\[data-overflow="true"\]/);
+});

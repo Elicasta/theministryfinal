@@ -29,8 +29,11 @@
 .native-grid.stairs .native-tile{border-top-width:5px}
 .native-grid.stairs .native-tile:nth-child(2){border-top-color:#ff777a}
 .native-grid.stairs .native-tile:nth-child(3){border-top-color:#ffb1b3}
-.native-grid.flow .native-tile{position:relative}
-.native-grid.flow .native-tile:not(:last-child):after{content:"›";position:absolute;right:-.36em;top:45%;color:#ff7378;background:#0b0b0d;font-size:1.15em;line-height:.8;z-index:1}
+.steps .native-grid.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.62em;margin-top:.18em}
+.steps .native-grid.flow .native-tile{display:grid;grid-template-columns:1.45em minmax(0,1fr);column-gap:.45em;row-gap:.18em;align-content:center;align-items:baseline;padding:.65em .80em;min-height:3.7em;border-top-width:4px}
+.steps .flow .tile-number{grid-row:1 / span 2;font-size:.88em;align-self:start;padding-top:.14em}
+.steps .flow .tile-title{font-size:1.15em;line-height:1.12}
+.steps .flow .tile-desc{grid-column:2;font-size:.94em;line-height:1.28}
 .roadmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:.24em .55em}
 .agenda-row{display:grid;grid-template-columns:1fr auto;gap:.3em;align-items:center;padding:.25em .35em;border-bottom:1px solid #ffffff24;font-size:.82em;line-height:1.18}
 .agenda-row span:last-child{white-space:nowrap;font-weight:800;color:#ff8f92;font-size:.83em}
@@ -63,7 +66,7 @@
 .native-content .native-block,.native-list li,.tile-title,.tile-desc{hyphens:none;word-break:normal}
 @media (orientation:portrait){.ad26 .deck-tools{bottom:max(12px,env(safe-area-inset-bottom))}}
 .native-stage.black .native-slide{visibility:hidden}
-.native-content[data-overflow="true"]{outline:2px solid #ff6666;outline-offset:-2px}
+.native-stage[data-debug="true"] .native-content[data-overflow="true"]{outline:2px solid #ff6666;outline-offset:-2px}
 .ad26 .deck-tools{max-width:98vw;width:max-content;flex-wrap:wrap;justify-content:center;pointer-events:none;visibility:hidden}
 .ad26 .deck-tools.visible,.ad26 .deck-tools:focus-within{pointer-events:auto;visibility:visible}
 .ad26 .deck-tools input{width:65px;background:#181818;color:#fff;border:1px solid #666;padding:5px;font:inherit;text-align:center}
