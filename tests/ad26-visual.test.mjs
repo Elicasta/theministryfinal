@@ -40,3 +40,20 @@ test("closing prayer retains every sentence as one prose block",()=>{
  assert.match(prose,/Lord Jesus,/);
  assert.match(prose,/Amen\.$/);
 });
+
+test("audience projection retains slide numbers and excludes facilitator instructions",async()=>{
+ const {workshop}=await import("../ad26/spiritual-growth-projection.mjs");
+ assert.equal(workshop.length,54);
+ for(const [i,{slide,notes}] of workshop.entries()){
+  assert.ok(slide.length>=2);assert.ok(Array.isArray(notes));
+  assert.doesNotMatch(slide.join("\n"),/^(FACILITATOR INSTRUCTIONS|TIME LIMIT|EXPLAIN|TRANSITION|FACILITATOR|ASK)\b/m);
+  assert.doesNotMatch(slide.join("\n"),/^•\s*(Ask|Explain):/m);
+  if([5,18,28,30,40,48].includes(i)){assert.ok(notes.some(n=>n.startsWith("FACILITATOR INSTRUCTIONS")));assert.ok(notes.some(n=>n.startsWith("TIME LIMIT")));assert.ok(slide[2].startsWith("•"));}
+ }
+ assert.equal(workshop[9].slide[0],"Three Stages of Spiritual Growth");
+ assert.match(workshop[9].slide.join(" "),/Which stage best describes/);
+ assert.ok(workshop[51].notes.some(n=>n.includes("Invite everyone")));
+ assert.ok(!workshop[51].slide.join(" ").includes("Invite everyone"));
+ assert.ok(workshop[52].notes.some(n=>n.startsWith("Read slowly")));
+ assert.equal(workshop[52].slide[2],slides[52][2]);
+});

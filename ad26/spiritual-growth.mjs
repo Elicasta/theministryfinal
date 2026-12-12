@@ -1,5 +1,6 @@
 import {clampIndex,keyAction} from "./deck.mjs";
 import {spiritualGrowth} from "./spiritual-growth-deck.mjs";
+import {workshop} from "./spiritual-growth-projection.mjs";
 import {slideKind,bulletLines,splitLabel,sectionFor,motifs,baseSizeFor,titleLineLimit,prayerText} from "./spiritual-growth-layout.mjs";
 const $=id=>document.getElementById(id), content=$("content"),canvas=$("canvas");
 let i=0,black=false,timer;
@@ -26,7 +27,7 @@ const art={
  clock:'<circle cx="115" cy="115" r="85"/><path d="M115 59v56l35 22M85 14h60"/>'
 };
 function motif(name){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 230 230");svg.setAttribute("class","motif");svg.setAttribute("aria-hidden","true");svg.innerHTML='<rect x="7" y="7" width="216" height="216" rx="28" fill="#321316" stroke="#a9373d" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+art[name]+'</g>';return svg;}
-function hero(root,title,subtitle,parts,kind){const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");copy.append(make("div","","hero-rule"),make("h1",title==="OPENING & ICEBREAKER"?"OPENING &\nICEBREAKER":title),make("p",subtitle,"native-subtitle"));addParts(copy,parts);grid.append(copy,motif(kind==="break"?"clock":kind==="cover"||kind==="closing"?"growth":motifs[sectionFor(i)]));root.append(grid);}
+function hero(root,title,subtitle,parts,kind){const grid=make("div","","hero-layout"),copy=make("div","","hero-copy");copy.append(make("div","","hero-rule"),make("h1",title==="OPENING & ICEBREAKER"?"OPENING &\nICEBREAKER":title));if(subtitle)copy.append(make("p",subtitle,"native-subtitle"));addParts(copy,parts);grid.append(copy,motif(kind==="break"?"clock":kind==="cover"||kind==="closing"?"growth":motifs[sectionFor(i)]));root.append(grid);}
 function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
@@ -48,18 +49,18 @@ function fit(){
 }
 function scale(){canvas.style.setProperty("--slide-scale",Math.min($("stage").clientWidth/1600,$("stage").clientHeight/900));}
 function render(){
- const s=spiritualGrowth[i],kind=slideKind(s,i,spiritualGrowth.length),[title,subtitle,...parts]=s;
+ const s=workshop[i].slide,kind=slideKind(spiritualGrowth[i],i,spiritualGrowth.length),[title,subtitle,...parts]=s;
  content.replaceChildren();content.className="native-content "+kind;content.dataset.kind=kind;
  const inner=make("div","","slide-inner");content.append(inner);
  if(kind==="cover"){hero(inner,subtitle,title,parts,kind);}
  else if(kind==="closing"){hero(inner,s.slice(0,3).join("\n"),s[4],[s[3]],kind);}
  else if(kind==="section"||kind==="break"){hero(inner,title,subtitle,[],kind);}
  else {
- inner.append(make("h1",title),make("p",subtitle,"native-subtitle"));
+ inner.append(make("h1",title));if(subtitle)inner.append(make("p",subtitle,"native-subtitle"));
  if(kind==="roadmap"){
-  const g=make("div","","roadmap-grid"),columns=[make("div"),make("div")],lines=bulletLines(parts[0]);lines.forEach((line,n)=>{const [label,time]=splitLabel(line),r=make("div","","agenda-row"+(/^BREAK/.test(label)?" break-row":""));r.append(make("span",label),make("span",time));columns[n<6?0:1].append(r);});g.append(...columns);inner.append(g);
+  const g=make("div","","roadmap-grid"),columns=[make("div"),make("div")],lines=bulletLines(parts[0]);lines.forEach((line,n)=>{const [label,time]=splitLabel(line),name=label||time,r=make("div","","agenda-row"+(/^BREAK/.test(name)?" break-row":""));r.append(make("span",name));if(label)r.append(make("span",time));columns[n<6?0:1].append(r);});g.append(...columns);inner.append(g);
  }else if(kind==="activity"){
-  const g=make("div","","native-columns");g.append(panel([parts[0]]),panel(parts.slice(1).filter(p=>!p.startsWith("TIME LIMIT\n")),true));inner.append(g);const time=parts.find(p=>p.startsWith("TIME LIMIT\n"));if(time){const t=make("div","","time-strip");addParts(t,[time]);inner.append(t);}
+  const prompts=make("div","","audience-prompts");addParts(prompts,parts);inner.append(prompts);
  }else if(kind==="comparison"){const g=make("div","","native-columns");g.append(panel(parts.slice(0,2)),panel(parts.slice(2),true));inner.append(g);}
  else if(kind==="stages"||kind==="steps"||kind==="traits"||kind==="obstacles"){
   const value=kind==="obstacles"?parts[1]+"\n"+parts[3]:parts[0];const columns=kind==="stages"?3:kind==="steps"?4:kind==="obstacles"?3:2;inner.append(tiles(value,kind==="stages"?"stairs":kind==="steps"?"flow":"",columns));if(kind!=="obstacles")addParts(inner,parts.slice(1));else {const groups=make("p",parts[0]+"  /  "+parts[2],"native-subtitle");inner.append(groups);}
@@ -68,7 +69,8 @@ function render(){
  }else if(kind==="passages"){
   const g=make("div","","native-columns");g.style.gridTemplateColumns="repeat("+Math.min(bulletLines(parts[0]).length,2)+", minmax(0,1fr))";for(const line of bulletLines(parts[0])){const [label,desc]=splitLabel(line),p=panel([],true);p.append(block(label,"label"),block(desc));g.append(p);}inner.append(g);
  }else if(kind==="prayer"){inner.append(make("p",prayerText(parts),"prayer-copy"));}
- else {const body=make("div","","native-body");addParts(body,parts);inner.append(body);}
+ else if(kind==="question"){inner.append(make("p",parts.join(" "),"audience-question"));}
+ else {const body=make("div","","native-body"+(i===6?" debrief":""));addParts(body,parts);inner.append(body);}
  }
  $("count").textContent=(i+1)+" / "+spiritualGrowth.length;$("slide-number").textContent=String(i+1).padStart(2,"0")+" / "+spiritualGrowth.length;$("jump").value=i+1;$("stage").classList.toggle("black",black);fit();scale();
 }
