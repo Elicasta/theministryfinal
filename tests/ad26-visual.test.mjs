@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {spiritualGrowth as slides} from "../ad26/spiritual-growth-deck.mjs";
-import {slideKind,bulletLines,splitLabel,sectionFor,motifs} from "../ad26/spiritual-growth-layout.mjs";
+import {slideKind,bulletLines,splitLabel,sectionFor,motifs,baseSizeFor,titleLineLimit,prayerText,layoutSizes} from "../ad26/spiritual-growth-layout.mjs";
 test("all 54 slides classify into expected teaching layouts",()=>{
  const kinds=slides.map((s,i)=>slideKind(s,i,slides.length));
  assert.equal(kinds.length,54);
@@ -17,4 +17,26 @@ test("illustrations preserve labels and descriptions",()=>{
  assert.equal(bulletLines(slides[36][3]).length+bulletLines(slides[36][5]).length,6);
  assert.equal(bulletLines(slides[44][2]).length,5);
  assert.deepEqual(splitLabel("A — B — C"),["A","B — C"]);
+});
+
+test("all 54 slides use explicit size caps and title line rules",()=>{
+ for(const [i,s] of slides.entries()){
+ const kind=slideKind(s,i,slides.length);
+ assert.ok(Object.hasOwn(layoutSizes,kind),kind);
+ assert.ok(baseSizeFor(kind)>=34&&baseSizeFor(kind)<=48);
+ assert.ok(titleLineLimit(kind,s[0])>=2);
+ }
+ assert.equal(titleLineLimit("section","OPENING & ICEBREAKER"),2);
+ assert.equal(titleLineLimit("cover",slides[0][1]),4);
+ assert.equal(baseSizeFor("section"),48);
+});
+test("closing prayer retains every sentence as one prose block",()=>{
+ const parts=slides[52].slice(2);
+ const expected=parts.flatMap(bulletLines);
+ const prose=prayerText(parts);
+ assert.equal(prose,expected.join(" "));
+ assert.ok(!prose.includes("•"));
+ assert.ok(!prose.includes("\n"));
+ assert.match(prose,/Lord Jesus,/);
+ assert.match(prose,/Amen\.$/);
 });
