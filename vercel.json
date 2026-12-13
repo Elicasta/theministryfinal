@@ -152,6 +152,14 @@
       "dest": "/kingdom-evidence-week2-online.html"
     },
     {
+      "src": "/apostolic-day-2026/?",
+      "dest": "/ad26/index.html"
+    },
+    {
+      "src": "/apostolic-day-2026/clicker/?",
+      "dest": "/ad26/clicker.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
