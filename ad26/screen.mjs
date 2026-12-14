@@ -19,6 +19,7 @@ else{
  if(outputKey!==lastOutput){applyColor(document,document.getElementById("output-stage"),output.color,output.bypass);lastOutput=outputKey;}
  document.getElementById("standby").hidden=mode!=="standby";document.getElementById("chart").hidden=mode!=="chart";
  black.hidden=!state.black&&(mode!=="slides"||!!state.lesson&&ready);
+ const offAir=state.black||mode!=="slides";if(frame.inert!==offAir){frame.inert=offAir;if(offAir){frame.blur();document.body.focus({preventScroll:true});}}
  const deck=state.lesson==="word"&&status?cleanWordDeck(player()?.deck?.()):null;
  if(deck)lastDeck=deck;
  const signature=JSON.stringify([state.revision,ready,status,output]);

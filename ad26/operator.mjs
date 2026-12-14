@@ -62,8 +62,8 @@ function takeSlide(index){if(browse!==state.lesson||!canControl()||!validSlideIn
 function action(a){if(!canControl()||!validAction(a))return;link.send({kind:"action",launch:state.launch,id:randomId(),action:a});}
 document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.lesson;if(!Object.hasOwn(LESSONS,id))return;browse=id;$("browse-lesson").value=id;
- if(state.lesson===id){if(state.mode!=="slides"||state.black)update(nextState(state,id,false,state.launch,{mode:"slides"}));else render();return;}
- update(nextState(state,id,false,randomId(),{mode:"slides"}));
+ if(state.lesson===id){if(state.mode!=="slides")update(nextState(state,id,state.black,state.launch,{mode:"slides"}));else render();return;}
+ update(nextState(state,id,state.black,randomId(),{mode:"slides"}));
 }));
 $("browse-lesson").addEventListener("change",e=>{if(Object.hasOwn(LESSONS,e.target.value)){browse=e.target.value;render();}});
 $("grid-size").addEventListener("change",e=>{if(["small","medium","large"].includes(e.target.value)){$("slide-grid").dataset.size=e.target.value;save("ad26.grid.size",e.target.value);}});
