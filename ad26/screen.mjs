@@ -13,7 +13,7 @@ else{
    const next=message.state;if(state&&next.revision<state.revision)return;
    if(state&&next.revision===state.revision){ack();return}
    const changed=!state||state.launch!==next.launch||state.lesson!==next.lesson;state=next;
-   black.hidden=!!state.lesson&&!state.black;
+   black.hidden=!!state.lesson&&!state.black&&ready&&!changed;
    if(changed){
     ready=false;seen.clear();loading=state.launch;
     if(state.lesson){frame.hidden=false;frame.src=LESSONS[state.lesson].url;}
@@ -23,7 +23,7 @@ else{
   }
   if(message.kind==="action"&&state&&ready&&message.launch===state.launch&&!state.black&&state.lesson&&LESSONS[state.lesson].clicker&&validAction(message.action)&&typeof message.id==="string"&&!seen.has(message.id)){
    seen.add(message.id);if(seen.size>256)seen.delete(seen.values().next().value);
-   try{frame.contentDocument?.querySelector('[data-action="'+message.action+'"]')?.click()}catch{}
+   try{const key={next:"PageDown",prev:"PageUp",first:"Home",last:"End"}[message.action];const doc=frame.contentDocument;doc?.body?.dispatchEvent(new frame.contentWindow.KeyboardEvent("keydown",{key,bubbles:true,cancelable:true}));}catch{}
   }
  }
  frame.addEventListener("load",()=>{if(!state?.lesson||loading!==state.launch)return;
@@ -33,6 +33,7 @@ else{
    if(state.lesson==="relationships"&&actual.pathname!=="/projector")return;
    ready=state.lesson==="relationships"||!!frame.contentDocument?.querySelector("[data-action=next]");
   }catch{ready=false}
+  black.hidden=ready&&!!state.lesson&&!state.black;
   ack();
  });
  setInterval(()=>{hello();ack()},2500);hello();

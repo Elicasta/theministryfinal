@@ -8,10 +8,10 @@ const stateKey=TOKEN_KEY+".state."+token;
 let state;try{state=JSON.parse(read(stateKey)||"null")}catch{}
 if(!validState(state))state=nextState(null,null,false,randomId());
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
-let lastAck=0,ready=false,displayCount=0;
+let lastAck=0,ready=false;
 const link=connect(token,message=>{
  if(message.kind==="hello")publish();
- if(message.kind==="ack"&&message.revision===state.revision){lastAck=Date.now();ready=message.ready===true;displayCount=Number(message.count)||0;render();}
+ if(message.kind==="ack"&&message.revision===state.revision){lastAck=Date.now();ready=message.ready===true;render();}
 },status=>{$("network").textContent=status;publish();});
 function publish(){link.send({kind:"state",state});}
 function update(next){state=next;ready=false;lastAck=0;save(stateKey,JSON.stringify(state));render();publish();}
