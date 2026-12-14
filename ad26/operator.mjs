@@ -13,7 +13,7 @@ state={...state,color:normalizeColor(state.color),mode:normalizeMode(state.mode)
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
 let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",gridKey="",pending=null,receiverWord=null;
 $("browse-lesson").value=browse;
-let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="";const outputAcks=new Map();
+let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="";const selected={word:0,relationships:0,journey:0};let previewEnabled=true,previewLesson=null,previewWordKey="",previewIndex=-1,previewLoad=0,previewTimer=null;const outputAcks=new Map();
 const link=connect(token,message=>{
  if(message.kind==="hello")publish();
  if(message.kind!=="ack"||message.revision!==state.revision||typeof message.receiver!=="string"||!Number.isSafeInteger(message.seq))return;
@@ -21,7 +21,7 @@ const link=connect(token,message=>{
  if(receiver===message.receiver&&message.seq<=ackSeq)return;
  receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
  if(state.lesson==="word"){const deck=cleanWordDeck(message.wordDeck);if(deck){receiverWord=deck;const signature=JSON.stringify(deck);if(signature!==wordSignature){wordSignature=signature;decks.word=wordSlides(deck);gridKey="";}}}
- if(pending&&live?.index===pending.index)pending=null;
+ if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending)selected[state.lesson]=live.index;
  sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
 function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;link.send(m);}}
@@ -46,8 +46,8 @@ function renderGrid(){
  $("deck-title").textContent=LESSONS[browse].title;
  const active=browse===state.lesson,can=active&&canControl();
  $("slide-status").textContent=active&&live?"Slide "+(live.index+1)+" / "+live.count+(state.black||live.black?" · Blackout":state.mode!=="slides"?" · Off air":" · On projector"):items.length?items.length+" slides · "+(active?"Waiting for projector":"Preview only"):"No slides loaded";
- $("grid-note").textContent=!items.length?"Slide content could not be loaded. Reload the operator app.":!active?"Preview only. Select Take live above to enable slide buttons.":!can?"Slide controls unlock when the projector is ready and blackout is cleared.":pending?"Taking slide "+(pending.index+1)+"…":"Click any slide to take it directly to the projector.";
- document.querySelectorAll(".slide-tile").forEach(b=>{const index=Number(b.dataset.index),on=active&&connected()&&ready&&state.mode==="slides"&&!state.black&&!live?.black&&live?.index===index,waiting=active&&pending?.index===index;b.disabled=!can||!validSlideIndex(index,live?.count);b.classList.toggle("on-air",on);b.classList.toggle("pending",waiting);b.setAttribute("aria-pressed",String(on));b.querySelector(".live-flag").textContent=on?"LIVE":waiting?"TAKING":"";});
+ $("grid-note").textContent=!items.length?"Slide content could not be loaded. Reload the operator app.":!active?"Click to preview any slide. Take the lesson live to send to ScreenCast.":!can?"Local rehearsal: click slides to preview. Open ScreenCast’s internal monitor or projector to send cues.":pending?"Taking slide "+(pending.index+1)+"…":"Click any slide to take it directly to the projector.";
+ document.querySelectorAll(".slide-tile").forEach(b=>{const index=Number(b.dataset.index),on=active&&connected()&&ready&&state.mode==="slides"&&!state.black&&!live?.black&&live?.index===index,waiting=active&&pending?.index===index;const chosen=selected[browse]===index;b.disabled=!validSlideIndex(index,items.length);b.classList.toggle("on-air",on);b.classList.toggle("pending",waiting);b.classList.toggle("selected",chosen);b.setAttribute("aria-pressed",String(chosen));b.querySelector(".live-flag").textContent=waiting?"TAKING":on?"LIVE":chosen?"SELECTED":"";});
  $("find-live").disabled=!(active&&live&&connected()&&ready);
 }
 function render(){
@@ -61,9 +61,16 @@ function render(){
  $("black").textContent=state.black?"Clear blackout":"Blackout";$("black").setAttribute("aria-pressed",String(state.black));
  document.querySelectorAll("[data-lesson]").forEach(b=>{const active=b.dataset.lesson===state.lesson;b.classList.toggle("active",active);b.textContent=active?"On output":"Take live";b.setAttribute("aria-pressed",String(active));});
  document.querySelectorAll("[data-action]").forEach(b=>b.disabled=!canControl());
- renderGrid();
+ renderGrid();renderProgram();
 }
-function takeSlide(index){if(browse!==state.lesson||!canControl()||!validSlideIndex(index,live.count))return;if(index===live.index&&!live.black)return;pending={index,at:Date.now()};link.send({kind:"goto",launch:state.launch,id:randomId(),index});render();}
+function takeSlide(index){if(!validSlideIndex(index,decks[browse]?.length))return;selected[browse]=index;if(browse!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black){pending=null;render();return;}pending={index,at:Date.now()};render();link.send({kind:"goto",launch:state.launch,id:randomId(),index});}
+function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships")url.searchParams.set("ad26Preview","1");if(lesson==="word"&&receiverWord){url.searchParams.set("ad26Mirror","1");}return url.href;}
+function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer,s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
+function renderProgram(){const chosen=selected[browse]??0,items=decks[browse]||[];$("program-title").textContent=items[chosen]?.title||LESSONS[browse].title;const liveHere=browse===state.lesson&&connected()&&ready&&live?.index===chosen&&!state.black&&state.mode==="slides"&&!live.black;$("program-state").textContent=(pending&&browse===state.lesson?"Cue pending":liveHere?"Receiver confirmed · slide "+(chosen+1):"Local preview · slide "+(chosen+1))+" / "+(items.length||"…");$("program-flag").textContent=liveHere?"RECEIVER CONFIRMED":"LOCAL PREVIEW";$("program-monitor").dataset.confirmed=String(!!liveHere);$("program-monitor").hidden=!previewEnabled;if(!previewEnabled)return;const wordKey=browse==="word"&&receiverWord?JSON.stringify(receiverWord):"";if(previewLesson!==browse||wordKey!==previewWordKey){previewLesson=browse;previewWordKey=wordKey;previewIndex=-1;if(wordKey)try{sessionStorage.setItem("ad26.mirror.word.deck",wordKey)}catch{}$("program-cover").textContent="Loading slide preview…";$("program-cover").style.display="grid";$("program-frame").src=previewURL(browse);}syncPreview();}
+$("program-toggle").addEventListener("click",()=>{previewEnabled=!previewEnabled;$("program-toggle").setAttribute("aria-pressed",String(previewEnabled));$("program-toggle").textContent=previewEnabled?"Hide preview":"Show preview";if(!previewEnabled){$("program-frame").removeAttribute("src");previewLesson=null;previewIndex=-1;}renderProgram();});
+$("program-frame").addEventListener("load",()=>{previewIndex=-1;syncPreview();});
+setInterval(syncPreview,250);
+
 function action(a){if(!canControl()||!validAction(a))return;link.send({kind:"action",launch:state.launch,id:randomId(),action:a});}
 document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.lesson;if(!Object.hasOwn(LESSONS,id))return;browse=id;$("browse-lesson").value=id;

@@ -19,6 +19,7 @@ const pathView={
 }[path];
 const view=queryView||pathView||'remote';
 const ad26Screen=view==='projector'&&new URLSearchParams(location.search).get('ad26Screen')==='1'&&new URLSearchParams(location.search).get('lesson')==='ad26-built-for-relationships';
+const ad26Preview=ad26Screen&&new URLSearchParams(location.search).get('ad26Preview')==='1';
 
 let library=null, lesson=null, questions=[], votes=[], bc=null, sbUrl='', sbKey='', sbClient=null, rtChannel=null, lastTs=0;
 let queuedSyncState=null,syncWriteBusy=false;
@@ -314,7 +315,7 @@ async function loadLesson(id,{broadcast=false,reset=false}={}){
   const target=id||library?.latest;
   const next=await window.MinistryLessonLoader.get(target);
   lesson=next; state.lessonId=next.id; theme();
-  try{localStorage.setItem('ministry_engine_lesson',next.id)}catch(e){}
+  if(!ad26Preview)try{localStorage.setItem('ministry_engine_lesson',next.id)}catch(e){}
   document.title=next.title+' · The Ministry';
   if(reset){
     state.started=false;state.slide=0;state.overlay=state.activePoll=state.activeQuestion=null;
@@ -335,6 +336,7 @@ async function bootstrap(){
   const preferred=qLesson||localStorage.getItem('ministry_engine_lesson')||library.latest;
   await loadLesson(preferred);
   showView();
+  if(ad26Preview){await loadLesson(qLesson,{reset:true});const localGo=index=>{if(!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;state.started=true;state.slide=index;state.overlay=state.activePoll=state.activeQuestion=null;state.black=false;render();return true;};localGo(0);window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.slide,count:slides().length,black:false}),go:localGo});return;}
   startLocal();
   await syncServerClock();
   await initNetwork();
