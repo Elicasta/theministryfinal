@@ -1,3 +1,4 @@
+import {DISPLAY_MODELS,ROOM_MODES,outputCount,outputSlot,normalizeDisplays,activeProfile,changeDisplay,mirrorCue} from "./output-config.mjs";
 import {COLOR_CONTROLS,NEUTRAL_COLOR,normalizeColor,normalizeMode,isNeutralColor,sameColor,applyColor} from "./output-color.mjs";
 import {LESSONS,TOKEN_KEY,validToken,validState,validAction,validPlayerStatus,validSlideIndex,randomId,screenURL,nextState} from "./screencast-contract.mjs";
 import {connect} from "./screencast-link.mjs";
@@ -8,21 +9,24 @@ function save(key,value){try{localStorage.setItem(key,value);return true}catch{r
 let token=read(TOKEN_KEY);if(!validToken(token)){token=randomId();if(!save(TOKEN_KEY,token))$("setup-status").textContent="Browser storage blocked. Pairing will change when the app closes."}
 const stateKey=TOKEN_KEY+".state."+token;let state;try{state=JSON.parse(read(stateKey)||"null")}catch{}
 if(!validState(state))state=nextState(null,null,false,randomId());
-state={...state,color:normalizeColor(state.color),mode:normalizeMode(state.mode),bypass:state.bypass===true};
+state={...state,color:normalizeColor(state.color),mode:normalizeMode(state.mode),bypass:state.bypass===true,outputCount:outputCount(state.outputCount),displays:normalizeDisplays(state)};
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
 let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",gridKey="",pending=null,receiverWord=null;
 $("browse-lesson").value=browse;
+let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="";const outputAcks=new Map();
 const link=connect(token,message=>{
  if(message.kind==="hello")publish();
  if(message.kind!=="ack"||message.revision!==state.revision||typeof message.receiver!=="string"||!Number.isSafeInteger(message.seq))return;
+ const slot=outputSlot(message.slot??1);if(slot>state.outputCount)return;const prevAck=outputAcks.get(slot);if(prevAck?.receiver===message.receiver&&message.seq<=prevAck.seq)return;outputAcks.set(slot,{...message,at:Date.now()});if(slot!==1){renderOutputs();renderColor();return;}
  if(receiver===message.receiver&&message.seq<=ackSeq)return;
  receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
  if(state.lesson==="word"){const deck=cleanWordDeck(message.wordDeck);if(deck){receiverWord=deck;const signature=JSON.stringify(deck);if(signature!==wordSignature){wordSignature=signature;decks.word=wordSlides(deck);gridKey="";}}}
  if(pending&&live?.index===pending.index)pending=null;
- render();
+ sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
-function publish(){if(sendTimer!==null){clearTimeout(sendTimer);sendTimer=null;}link.send({kind:"state",state});}
-function update(next,{throttle=false}={}){const changed=next.launch!==state.launch||next.lesson!==state.lesson;state=next;if(changed){ready=false;live=null;pending=null;}save(stateKey,JSON.stringify(state));render();if(throttle){if(sendTimer===null)sendTimer=setTimeout(publish,100);}else publish();}
+function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;link.send(m);}}
+function publish(){if(sendTimer!==null){clearTimeout(sendTimer);sendTimer=null;}link.send({kind:"state",state});sendMirror(true);}
+function update(next,{throttle=false}={}){const changed=next.launch!==state.launch||next.lesson!==state.lesson;state=next;if(changed){ready=false;live=null;pending=null;receiverWord=null;mirrorKey="";}if(calibrationSlot>state.outputCount)calibrationSlot=1;save(stateKey,JSON.stringify(state));render();if(throttle){if(sendTimer===null)sendTimer=setTimeout(publish,100);}else publish();}
 function outputUpdate(patch,throttle=false){update(nextState(state,state.lesson,state.black,state.launch,patch),{throttle});}
 function connected(){return Date.now()-lastAck<8500}
 function canControl(){return connected()&&ready&&state.mode==="slides"&&!!state.lesson&&!!live&&!state.black}
@@ -47,6 +51,7 @@ function renderGrid(){
  $("find-live").disabled=!(active&&live&&connected()&&ready);
 }
 function render(){
+ renderOutputs();
  const online=connected();
  $("connection").textContent=online?(ready?"ScreenCast ready":"ScreenCast loading"):"Waiting for ScreenCast";
  $("connection").dataset.live=String(online&&ready);
@@ -78,11 +83,32 @@ let promptEvent;window.addEventListener("beforeinstallprompt",e=>{e.preventDefau
 $("install").addEventListener("click",async()=>{if(!promptEvent)return;await promptEvent.prompt();promptEvent=null;$("install").hidden=true;});
 window.addEventListener("appinstalled",()=>{$("install").hidden=true;});
 const colorInputs={};
-for(const [key,meta] of Object.entries(COLOR_CONTROLS)){const row=document.createElement("label");row.className="color-row";const name=document.createElement("span");name.textContent=meta.label;const value=document.createElement("output");const input=document.createElement("input");input.type="range";input.min=meta.min;input.max=meta.max;input.step=meta.step;input.setAttribute("aria-label",meta.label);input.addEventListener("input",()=>outputUpdate({color:{...state.color,[key]:Number(input.value)}},true));input.addEventListener("change",publish);row.append(name,value,input);$("color-controls").append(row);colorInputs[key]={input,value,meta};}
-function renderColor(){const c=normalizeColor(state.color);for(const [key,{input,value,meta}] of Object.entries(colorInputs)){input.value=c[key];value.textContent=(c[key]>0&&meta.neutral===0?"+":"")+c[key]+meta.unit;}
- $("color-bypass").setAttribute("aria-pressed",String(state.bypass));$("color-bypass").textContent=state.bypass?"Enable correction":"Bypass";$("color-summary").textContent=state.bypass?"Bypassed":isNeutralColor(c)?"Neutral":"Custom / Active";
- applyColor(document,$("color-reference"),c,state.bypass);
- const ok=connected()&&confirmedRevision===state.revision&&confirmedOutput?.mode===state.mode&&confirmedOutput?.bypass===state.bypass&&sameColor(confirmedOutput?.color,c);$("color-ack").textContent=ok?"Projector settings confirmed":connected()?"Waiting for projector confirmation…":"Projector offline · settings saved locally";}
-$("color-reset").addEventListener("click",()=>outputUpdate({color:NEUTRAL_COLOR,bypass:false}));$("color-bypass").addEventListener("click",()=>outputUpdate({bypass:!state.bypass}));
+for(const [key,meta] of Object.entries(COLOR_CONTROLS)){const row=document.createElement("label");row.className="color-row";const name=document.createElement("span");name.textContent=meta.label;const value=document.createElement("output");const input=document.createElement("input");input.type="range";input.min=meta.min;input.max=meta.max;input.step=meta.step;input.setAttribute("aria-label",meta.label);input.addEventListener("input",()=>displayUpdate({color:{...activeProfile(state,calibrationSlot).color,[key]:Number(input.value)}},true));input.addEventListener("change",publish);row.append(name,value,input);$("color-controls").append(row);colorInputs[key]={input,value,meta};}
+function displayUpdate(patch,throttle=false){outputUpdate({displays:changeDisplay(state,calibrationSlot,patch)},throttle);}
+function renderOutputs(){
+ const count=state.outputCount;$("output-count").value=count;$("output-count-label").textContent=count===1?"Single projector output":count+" audience outputs";
+ $("display-summary").textContent=count===1?"1 output / Main projector":count+" outputs / Audience mirrors";
+ if(outputListKey!==String(count)){
+  outputListKey=String(count);const list=$("output-list"),select=$("calibration-output");list.replaceChildren();select.replaceChildren();
+  for(let slot=1;slot<=count;slot++){
+   const label=slot===1?"Main projector":"Audience mirror "+slot,opt=document.createElement("option");opt.value=slot;opt.textContent=String(slot).padStart(2,"0")+" · "+label;select.append(opt);
+   const row=document.createElement("div");row.className="output-device";row.dataset.slot=slot;const title=document.createElement("strong");title.textContent=String(slot).padStart(2,"0")+" / "+label;const status=document.createElement("small");status.className="output-device-status";const copy=document.createElement("button");copy.textContent="Copy URL";copy.addEventListener("click",async()=>{const value=screenURL(location.origin,token,slot);try{await navigator.clipboard.writeText(value);$("setup-status").textContent=label+" URL copied.";}catch{window.prompt("Copy "+label+" URL",value);}});const open=document.createElement("a");open.href=screenURL(location.origin,token,slot);open.target="ad26-screencast-projector-"+slot;open.textContent="Open output";row.append(title,status,copy,open);list.append(row);
+  }
+ }
+ $("calibration-output").value=calibrationSlot;
+ document.querySelectorAll(".output-device").forEach(row=>{const slot=Number(row.dataset.slot),a=outputAcks.get(slot),p=activeProfile(state,slot),online=a&&Date.now()-a.at<8500;row.querySelector(".output-device-status").textContent=DISPLAY_MODELS[p.model].name+" · "+(online?(a.ready?"Ready":"Loading"):"Not connected");});
+}
+function renderColor(){const p=activeProfile(state,calibrationSlot),c=p.color;for(const [key,{input,value,meta}] of Object.entries(colorInputs)){input.value=c[key];value.textContent=(c[key]>0&&meta.neutral===0?"+":"")+c[key]+meta.unit;}
+ $("color-output-label").textContent="OUTPUT / "+String(calibrationSlot).padStart(2,"0");$("projector-model").value=p.model;$("room-profile").value=p.room;$("projector-spec").textContent=DISPLAY_MODELS[p.model].spec;
+ if(guideKey!==p.model){guideKey=p.model;const model=DISPLAY_MODELS[p.model],list=$("projector-guide");list.replaceChildren();for(const line of model.guide){const li=document.createElement("li");li.textContent=line;list.append(li);}for(const [id,key] of [["projector-source","source"],["projector-manual","manual"]]){const a=$(id);a.hidden=!model[key];if(model[key])a.href=model[key];else a.removeAttribute("href");}}
+ $("color-bypass").setAttribute("aria-pressed",String(p.bypass));$("color-bypass").textContent=p.bypass?"Enable correction":"Bypass";$("color-summary").textContent=p.bypass?"Bypassed":isNeutralColor(c)?"Neutral":"Custom / Active";
+ applyColor(document,$("color-reference"),c,p.bypass);
+ const a=outputAcks.get(calibrationSlot),online=a&&Date.now()-a.at<8500,confirmedRevision=a?.revision,confirmedOutput=a?.output;
+ const ok=online&&confirmedRevision===state.revision&&confirmedOutput?.mode===state.mode&&confirmedOutput?.bypass===p.bypass&&sameColor(confirmedOutput?.color,c);$("color-ack").textContent=ok?"Output settings confirmed":online?"Waiting for output confirmation…":"Output offline · settings saved locally";}
+$("output-count").addEventListener("change",e=>outputUpdate({outputCount:outputCount(Number(e.target.value))}));
+$("calibration-output").addEventListener("change",e=>{calibrationSlot=outputSlot(Number(e.target.value));renderColor();});
+$("projector-model").addEventListener("change",e=>{const model=e.target.value;if(!Object.hasOwn(DISPLAY_MODELS,model))return;const p=activeProfile(state,calibrationSlot);if(model===p.model)return;if(!window.confirm("Changing projector model resets both room profiles for this output. Continue?")){renderColor();return;}displayUpdate({model});});
+$("room-profile").addEventListener("change",e=>{if(Object.hasOwn(ROOM_MODES,e.target.value))displayUpdate({room:e.target.value});});
+$("color-reset").addEventListener("click",()=>displayUpdate({color:NEUTRAL_COLOR,bypass:false}));$("color-bypass").addEventListener("click",()=>displayUpdate({bypass:!activeProfile(state,calibrationSlot).bypass}));
 loadPreviews(localStorage).then(result=>{decks=result;if(receiverWord)decks.word=wordSlides(receiverWord);gridKey="";render();});
 setInterval(()=>{if(pending&&Date.now()-pending.at>3500){pending=null;$("setup-status").textContent="Slide confirmation timed out. Verify the projector connection before trying again.";}publish();render();},2500);render();publish();

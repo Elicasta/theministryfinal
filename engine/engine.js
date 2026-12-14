@@ -345,8 +345,9 @@ async function bootstrap(){
     await loadLesson(qLesson,{reset:true});go(0);
   }
   if(ad26Screen){
-    await loadLesson(qLesson,{reset:true});go(0);
-    window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.started?state.slide:0,count:slides().length,black:!!state.black}),go:index=>{if(lesson?.id!==qLesson||!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;go(index);return true;}});
+    const mirror=new URLSearchParams(location.search).get('ad26Mirror')==='1';
+    if(!mirror){await loadLesson(qLesson,{reset:true});go(0);}
+    window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.started?state.slide:0,count:slides().length,black:!!state.black}),go:index=>{if(mirror||lesson?.id!==qLesson||!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;go(index);return true;}});
   }
   if(view==='class')initClass();
   if((view==='remote'||view==='presenter')&&!isMirroredSermon()&&lesson?.audienceParticipation!==false)loadAudienceData();
