@@ -196,3 +196,5 @@ document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click"
 $("jump").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const value=Number(e.target.value);if(Number.isInteger(value)&&value>=1&&value<=spiritualGrowth.length){i=value-1;black=false;render();e.target.blur();}else e.target.value=i+1;});
 document.addEventListener("pointermove",reveal,{passive:true});document.addEventListener("touchstart",reveal,{passive:true});
 window.addEventListener("resize",scale);document.addEventListener("fullscreenchange",scale);render();reveal();document.fonts?.ready.then(()=>{fit();scale();});
+
+window.AD26ScreenPlayer=Object.freeze({status:()=>({index:i,count:spiritualGrowth.length,black}),go:index=>{if(!Number.isSafeInteger(index)||index<0||index>=spiritualGrowth.length)return false;i=index;black=false;render();return true;}});
