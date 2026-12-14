@@ -19,9 +19,9 @@ const link=connect(token,message=>{
  if(message.kind!=="ack"||message.revision!==state.revision||typeof message.receiver!=="string"||!Number.isSafeInteger(message.seq))return;
  const slot=outputSlot(message.slot??1);if(slot>state.outputCount)return;const prevAck=outputAcks.get(slot);if(prevAck?.receiver===message.receiver&&message.seq<=prevAck.seq)return;outputAcks.set(slot,{...message,at:Date.now()});if(slot!==1){renderOutputs();renderColor();return;}
  if(receiver===message.receiver&&message.seq<=ackSeq)return;
- receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
+ const previousIndex=live?.index,wasPending=!!pending;receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
  if(state.lesson==="word"){const deck=cleanWordDeck(message.wordDeck);if(deck){receiverWord=deck;const signature=JSON.stringify(deck);if(signature!==wordSignature){wordSignature=signature;decks.word=wordSlides(deck);gridKey="";}}}
- if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending)selected[state.lesson]=live.index;
+ if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending&&(wasPending||previousIndex!==live.index)&&!state.black&&!live.black&&state.mode==="slides")selected[state.lesson]=live.index;
  sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
 function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;link.send(m);}}
