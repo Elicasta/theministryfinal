@@ -18,6 +18,7 @@ const pathView={
   '/confidence':'confidence','/obsslides':'obsslides','/obslowerthirds':'obslowerthirds','/class':'class','/presenter':'presenter'
 }[path];
 const view=queryView||pathView||'remote';
+const ad26Screen=view==='projector'&&new URLSearchParams(location.search).get('ad26Screen')==='1'&&new URLSearchParams(location.search).get('lesson')==='ad26-built-for-relationships';
 
 let library=null, lesson=null, questions=[], votes=[], bc=null, sbUrl='', sbKey='', sbClient=null, rtChannel=null, lastTs=0;
 let queuedSyncState=null,syncWriteBusy=false;
@@ -342,6 +343,11 @@ async function bootstrap(){
   if(view==='remote'&&qLesson==='ad26-built-for-relationships'&&new URLSearchParams(location.search).get('ad26Launch')==='1'){
     const url=new URL(location.href);url.searchParams.delete('ad26Launch');history.replaceState(null,'',url);
     await loadLesson(qLesson,{reset:true});go(0);
+  }
+  if(ad26Screen){
+    const mirror=new URLSearchParams(location.search).get('ad26Mirror')==='1';
+    if(!mirror){await loadLesson(qLesson,{reset:true});go(0);}
+    window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.started?state.slide:0,count:slides().length,black:!!state.black}),go:index=>{if(mirror||lesson?.id!==qLesson||!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;go(index);return true;}});
   }
   if(view==='class')initClass();
   if((view==='remote'||view==='presenter')&&!isMirroredSermon()&&lesson?.audienceParticipation!==false)loadAudienceData();
@@ -696,7 +702,7 @@ async function initNetwork(){
 function markSync(ok,label){if($('conf-sync')){$('conf-sync').textContent=label;$('conf-sync').dataset.live=ok?'yes':'no'}if($('ipad-sync')){$('ipad-sync').textContent=label;$('ipad-sync').dataset.live=ok?'yes':'no'}if($('r-dot'))$('r-dot').classList.toggle('live',ok);if($('r-sync'))$('r-sync').textContent=label;if($('class-dot'))$('class-dot').classList.toggle('live',ok);if($('class-sync'))$('class-sync').textContent=label}
 async function handle(msg){
   if(msg?.type!==TYPE||msg.room!==ROOM)return;
-  const incoming=msg.state||msg,ts=Number(incoming.ts||msg.ts)||0;if(ts&&lastTs&&ts<=lastTs)return;lastTs=Math.max(lastTs,ts);
+  const incoming=msg.state||msg;if(ad26Screen&&incoming.lessonId!=='ad26-built-for-relationships')return;const ts=Number(incoming.ts||msg.ts)||0;if(ts&&lastTs&&ts<=lastTs)return;lastTs=Math.max(lastTs,ts);
   const nextLesson=incoming.lessonId||state.lessonId;
   state={...state,...incoming,type:TYPE,room:ROOM};
   if(nextLesson&&nextLesson!==lesson?.id)await loadLesson(nextLesson);

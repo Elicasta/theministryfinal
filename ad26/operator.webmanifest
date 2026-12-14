@@ -1,0 +1,24 @@
+{
+  "id": "/ad26/operator.html",
+  "name": "Apostolic Day ScreenCast",
+  "short_name": "AD26 ScreenCast",
+  "start_url": "/ad26/operator.html",
+  "scope": "/ad26/",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "/ad26/operator-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/ad26/operator-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
