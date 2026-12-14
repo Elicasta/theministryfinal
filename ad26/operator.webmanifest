@@ -1,12 +1,12 @@
 {
   "id": "/ad26/operator.html",
-  "name": "Apostolic Day Media Control",
-  "short_name": "AD26 Media",
+  "name": "Apostolic Day ScreenCast",
+  "short_name": "AD26 ScreenCast",
   "start_url": "/ad26/operator.html",
   "scope": "/ad26/",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "background_color": "#090909",
+  "theme_color": "#090909",
   "icons": [
     {
       "src": "/ad26/operator-192.svg",
