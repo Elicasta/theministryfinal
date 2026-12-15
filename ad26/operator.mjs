@@ -1,3 +1,5 @@
+import {normalizeReadingMode,scriptureBank,readingReference,scripturePages,topicReadings,lookupKJV,validScripture,drawScripture} from "./scripture-control.mjs";
+import {wordDeckFor,wordPreviewDeck} from "./built-on-the-word-deck.mjs";
 import {DISPLAY_MODELS,ROOM_MODES,outputCount,outputSlot,normalizeDisplays,activeProfile,changeDisplay,mirrorCue} from "./output-config.mjs";
 import {COLOR_CONTROLS,NEUTRAL_COLOR,normalizeColor,normalizeMode,isNeutralColor,sameColor,applyColor} from "./output-color.mjs";
 import {LESSONS,TOKEN_KEY,validToken,validState,validAction,validPlayerStatus,validSlideIndex,randomId,screenURL,nextState} from "./screencast-contract.mjs";
@@ -9,7 +11,7 @@ function save(key,value){try{localStorage.setItem(key,value);return true}catch{r
 let token=read(TOKEN_KEY);if(!validToken(token)){token=randomId();if(!save(TOKEN_KEY,token))$("setup-status").textContent="Browser storage blocked. Pairing will change when the app closes."}
 const stateKey=TOKEN_KEY+".state."+token;let state;try{state=JSON.parse(read(stateKey)||"null")}catch{}
 if(!validState(state))state=nextState(null,null,false,randomId());
-state={...state,color:normalizeColor(state.color),mode:normalizeMode(state.mode),bypass:state.bypass===true,outputCount:outputCount(state.outputCount),displays:normalizeDisplays(state)};
+state={...state,readingMode:normalizeReadingMode(state.readingMode),scripture:validScripture(state.scripture)&&state.lesson==="word"&&state.mode==="slides"?state.scripture:null,color:normalizeColor(state.color),mode:normalizeMode(state.mode),bypass:state.bypass===true,outputCount:outputCount(state.outputCount),displays:normalizeDisplays(state)};
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
 let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",gridKey="",pending=null,receiverWord=null;
 $("browse-lesson").value=browse;
@@ -19,9 +21,9 @@ const link=connect(token,message=>{
  if(message.kind!=="ack"||message.revision!==state.revision||typeof message.receiver!=="string"||!Number.isSafeInteger(message.seq))return;
  const slot=outputSlot(message.slot??1);if(slot>state.outputCount)return;const prevAck=outputAcks.get(slot);if(prevAck?.receiver===message.receiver&&message.seq<=prevAck.seq)return;outputAcks.set(slot,{...message,at:Date.now()});if(slot!==1){renderOutputs();renderColor();return;}
  if(receiver===message.receiver&&message.seq<=ackSeq)return;
- const previousIndex=live?.index,wasPending=!!pending;receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
+ const previousIndex=live?.index,previousCount=live?.count,wasPending=!!pending;receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
  if(state.lesson==="word"){const deck=cleanWordDeck(message.wordDeck);if(deck){receiverWord=deck;const signature=JSON.stringify(deck);if(signature!==wordSignature){wordSignature=signature;decks.word=wordSlides(deck);gridKey="";}}}
- if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending&&(wasPending||previousIndex!==live.index)&&!state.black&&!live.black&&state.mode==="slides")selected[state.lesson]=live.index;
+ if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending&&(wasPending||previousIndex!==live.index||previousCount!==live.count)&&!state.black&&!live.black&&state.mode==="slides")selected[state.lesson]=live.index;
  sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
 function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;link.send(m);}}
@@ -29,7 +31,7 @@ function publish(){if(sendTimer!==null){clearTimeout(sendTimer);sendTimer=null;}
 function update(next,{throttle=false}={}){const changed=next.launch!==state.launch||next.lesson!==state.lesson;state=next;if(changed){ready=false;live=null;pending=null;receiverWord=null;mirrorKey="";}if(calibrationSlot>state.outputCount)calibrationSlot=1;save(stateKey,JSON.stringify(state));render();if(throttle){if(sendTimer===null)sendTimer=setTimeout(publish,100);}else publish();}
 function outputUpdate(patch,throttle=false){update(nextState(state,state.lesson,state.black,state.launch,patch),{throttle});}
 function connected(){return Date.now()-lastAck<8500}
-function canControl(){return connected()&&ready&&state.mode==="slides"&&!!state.lesson&&!!live&&!state.black}
+function canControl(){return connected()&&ready&&state.mode==="slides"&&!!state.lesson&&!!live&&!state.black&&!state.scripture&&(state.lesson!=="word"||live.readingMode===state.readingMode)}
 function renderGrid(){
  const items=decks[browse]||[],key=browse+":"+items.length+":"+wordSignature;
  if(gridKey!==key){
@@ -55,18 +57,18 @@ function render(){
  const online=connected();
  $("connection").textContent=online?(ready?"ScreenCast ready":"ScreenCast loading"):"Waiting for ScreenCast";
  $("connection").dataset.live=String(online&&ready);
- $("current").textContent=state.black?"Blackout":state.mode==="chart"?"Test pattern":state.mode==="standby"?"Established / Standby":live?.black?"Blackout":state.lesson?LESSONS[state.lesson].title:"Black / Idle";
- for(const [id,mode] of [["standby","standby"],["chart","chart"],["return-slides","slides"]])$(id).setAttribute("aria-pressed",String(state.mode===mode));
+ $("current").textContent=state.black?"Blackout":state.mode==="chart"?"Test pattern":state.mode==="standby"?"Established / Standby":state.scripture?"Scripture · "+state.scripture.reference:live?.black?"Blackout":state.lesson?LESSONS[state.lesson].title:"Black / Idle";
+ for(const [id,mode] of [["standby","standby"],["chart","chart"],["return-slides","slides"]])$(id).setAttribute("aria-pressed",String(state.mode===mode&&!state.scripture));
  renderColor();
  $("black").textContent=state.black?"Clear blackout":"Blackout";$("black").setAttribute("aria-pressed",String(state.black));
  document.querySelectorAll("[data-lesson]").forEach(b=>{const active=b.dataset.lesson===state.lesson;b.classList.toggle("active",active);b.textContent=active?"On output":"Take live";b.setAttribute("aria-pressed",String(active));});
  document.querySelectorAll("[data-action]").forEach(b=>b.disabled=!canControl());
- renderGrid();renderProgram();
+ renderGrid();renderProgram();renderScriptureBank();
 }
-function takeSlide(index){if(!validSlideIndex(index,decks[browse]?.length))return;selected[browse]=index;if(browse!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black){pending=null;render();return;}pending={index,at:Date.now()};render();link.send({kind:"goto",launch:state.launch,id:randomId(),index});}
-function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships")url.searchParams.set("ad26Preview","1");if(lesson==="word"&&receiverWord){url.searchParams.set("ad26Mirror","1");}return url.href;}
-function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer,s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
-function renderProgram(){const chosen=selected[browse]??0,items=decks[browse]||[];$("program-title").textContent=items[chosen]?.title||LESSONS[browse].title;const liveHere=browse===state.lesson&&connected()&&ready&&live?.index===chosen&&!state.black&&state.mode==="slides"&&!live.black;$("program-state").textContent=(pending&&browse===state.lesson?"Cue pending":liveHere?"Receiver confirmed · slide "+(chosen+1):"Local preview · slide "+(chosen+1))+" / "+(items.length||"…");$("program-flag").textContent=liveHere?"RECEIVER CONFIRMED":"LOCAL PREVIEW";$("program-monitor").dataset.confirmed=String(!!liveHere);$("program-monitor").hidden=!previewEnabled;if(!previewEnabled)return;const wordKey=browse==="word"&&receiverWord?JSON.stringify(receiverWord):"";if(previewLesson!==browse||wordKey!==previewWordKey){previewLesson=browse;previewWordKey=wordKey;previewIndex=-1;if(wordKey)try{sessionStorage.setItem("ad26.mirror.word.deck",wordKey)}catch{}$("program-cover").textContent="Loading slide preview…";$("program-cover").style.display="grid";$("program-frame").src=previewURL(browse);}syncPreview();}
+function takeSlide(index){if(state.scripture&&browse===state.lesson)return;if(!validSlideIndex(index,decks[browse]?.length))return;selected[browse]=index;if(browse!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black){pending=null;render();return;}pending={index,at:Date.now()};render();link.send({kind:"goto",launch:state.launch,id:randomId(),index});}
+function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships")url.searchParams.set("ad26Preview","1");if(lesson==="word"){url.searchParams.set("readingMode",state.readingMode);if(receiverWord)url.searchParams.set("ad26Mirror","1");}return url.href;}
+function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer;if(browse==="word")p?.setReadingMode?.(state.readingMode);const s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
+function renderProgram(){const chosen=selected[browse]??0,items=decks[browse]||[];$("program-title").textContent=items[chosen]?.title||LESSONS[browse].title;const liveHere=browse===state.lesson&&connected()&&ready&&live?.index===chosen&&!state.black&&state.mode==="slides"&&!live.black&&!state.scripture;$("program-state").textContent=(pending&&browse===state.lesson?"Cue pending":liveHere?"Receiver confirmed · slide "+(chosen+1):"Local preview · slide "+(chosen+1))+" / "+(items.length||"…");$("program-flag").textContent=liveHere?"RECEIVER CONFIRMED":"LOCAL PREVIEW";$("program-monitor").dataset.confirmed=String(!!liveHere);$("program-monitor").hidden=!previewEnabled;if(!previewEnabled)return;const wordKey=browse==="word"&&receiverWord?JSON.stringify(receiverWord):"";if(previewLesson!==browse||wordKey!==previewWordKey){previewLesson=browse;previewWordKey=wordKey;previewIndex=-1;if(wordKey)try{sessionStorage.setItem("ad26.mirror.word.deck",wordKey)}catch{}$("program-cover").textContent="Loading slide preview…";$("program-cover").style.display="grid";$("program-frame").src=previewURL(browse);}syncPreview();}
 $("program-toggle").addEventListener("click",()=>{previewEnabled=!previewEnabled;$("program-toggle").setAttribute("aria-pressed",String(previewEnabled));$("program-toggle").textContent=previewEnabled?"Hide preview":"Show preview";if(!previewEnabled){$("program-frame").removeAttribute("src");previewLesson=null;previewIndex=-1;}renderProgram();});
 $("program-frame").addEventListener("load",()=>{previewIndex=-1;syncPreview();});
 setInterval(syncPreview,250);
@@ -74,7 +76,7 @@ setInterval(syncPreview,250);
 function action(a){if(!canControl()||!validAction(a))return;link.send({kind:"action",launch:state.launch,id:randomId(),action:a});}
 document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.lesson;if(!Object.hasOwn(LESSONS,id))return;browse=id;$("browse-lesson").value=id;
- if(state.lesson===id){if(state.mode!=="slides")update(nextState(state,id,state.black,state.launch,{mode:"slides"}));else render();return;}
+ if(state.lesson===id){if(state.mode!=="slides"||state.scripture)update(nextState(state,id,state.black,state.launch,{mode:"slides",scripture:null}));else render();return;}
  update(nextState(state,id,state.black,randomId(),{mode:"slides"}));
 }));
 $("browse-lesson").addEventListener("change",e=>{if(Object.hasOwn(LESSONS,e.target.value)){browse=e.target.value;render();}});
@@ -82,7 +84,7 @@ $("grid-size").addEventListener("change",e=>{if(["small","medium","large"].inclu
 const size=read("ad26.grid.size");if(["small","medium","large"].includes(size)){$("grid-size").value=size;$("slide-grid").dataset.size=size;}
 $("find-live").addEventListener("click",()=>document.querySelector(".slide-tile.on-air")?.scrollIntoView({block:"center",behavior:"smooth"}));
 $("black").addEventListener("click",()=>update(nextState(state,state.lesson,!state.black,state.launch)));
-for(const [id,mode] of [["standby","standby"],["chart","chart"],["return-slides","slides"]])$(id).addEventListener("click",()=>outputUpdate({mode}));
+for(const [id,mode] of [["standby","standby"],["chart","chart"],["return-slides","slides"]])$(id).addEventListener("click",()=>outputUpdate({mode,scripture:null}));
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>action(b.dataset.action)));
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.closest("input,select,textarea,[contenteditable]"))return;if(e.key===" "&&e.target.closest("button,a"))return;const a=({"ArrowRight":"next","PageDown":"next","ArrowLeft":"prev","PageUp":"prev"," ":"next","Home":"first","End":"last"})[e.key];if(a&&canControl()){e.preventDefault();action(a);}});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);$("setup-status").textContent="Paired URL copied."}catch{$("url").select();$("setup-status").textContent="Press Ctrl+C or Cmd+C to copy the selected URL."}});
@@ -117,5 +119,37 @@ $("calibration-output").addEventListener("change",e=>{calibrationSlot=outputSlot
 $("projector-model").addEventListener("change",e=>{const model=e.target.value;if(!Object.hasOwn(DISPLAY_MODELS,model))return;const p=activeProfile(state,calibrationSlot);if(model===p.model)return;if(!window.confirm("Changing projector model resets both room profiles for this output. Continue?")){renderColor();return;}displayUpdate({model});});
 $("room-profile").addEventListener("change",e=>{if(Object.hasOwn(ROOM_MODES,e.target.value))displayUpdate({room:e.target.value});});
 $("color-reset").addEventListener("click",()=>displayUpdate({color:NEUTRAL_COLOR,bypass:false}));$("color-bypass").addEventListener("click",()=>displayUpdate({bypass:!activeProfile(state,calibrationSlot).bypass}));
-loadPreviews(localStorage).then(result=>{decks=result;if(receiverWord)decks.word=wordSlides(receiverWord);gridKey="";render();});
+
+let bankPages=[],bankIndex=0,bankRequest=0,bankRenderKey="";
+const bankSelect=$("scripture-select");
+for(const [index,r] of scriptureBank.entries()){const option=document.createElement("option");option.value=String(index);option.textContent=readingReference(r);bankSelect.append(option);}
+function currentWordPage(){if(state.lesson!=="word"||!live||live.readingMode!==state.readingMode)return null;return wordDeckFor(state.readingMode)[live.index]?.page??null;}
+function setBank(readings){bankPages=readings.flatMap(scripturePages);bankIndex=0;bankRenderKey="";$("scripture-error").textContent="";renderScriptureBank();}
+function renderScriptureBank(){
+ const word=state.lesson==="word",page=currentWordPage(),enabled=word&&connected()&&ready&&!!live&&state.mode==="slides"&&!state.black&&live.readingMode===state.readingMode,active=word&&!!state.scripture,passage=bankPages[bankIndex];
+ $("mode-manual").setAttribute("aria-pressed",String(state.readingMode==="manual"));$("mode-inline").setAttribute("aria-pressed",String(state.readingMode==="inline"));
+ for(const id of ["mode-manual","mode-inline"])$(id).disabled=!enabled||active;
+ $("scripture-topic").disabled=!page||!topicReadings(page).length;
+ $("scripture-show").disabled=!enabled||!validScripture(passage);
+ $("scripture-return").disabled=!active;
+ $("scripture-prev").disabled=bankIndex<=0;$("scripture-next").disabled=bankIndex>=bankPages.length-1;
+ $("scripture-context").textContent=word&&live?"Current teaching slide "+(page??"…")+" · "+(state.readingMode==="manual"?"27 teaching slides":"76 slides including KJV readings"): "Take Built on the Word live to enable Scripture controls.";
+ $("scripture-live").textContent=active?(state.black?"Scripture held by blackout":confirmedRevision===state.revision&&confirmedOutput?.scriptureRef===state.scripture.reference?"On air · "+state.scripture.reference:"Waiting for output confirmation · "+state.scripture.reference)+" · Return to slide "+((live?.index??0)+1):"No manual Scripture on air";
+ const key=JSON.stringify(passage??null);if(key!==bankRenderKey){bankRenderKey=key;const box=$("scripture-preview");box.replaceChildren();if(passage){const h=document.createElement("strong");h.textContent=passage.reference+" (KJV)";box.append(h);for(const v of passage.verses){const p=document.createElement("p");p.textContent=v.number+" "+v.text;box.append(p);}}else box.textContent="Choose a passage to preview before taking it live.";}
+ $("scripture-page").textContent=bankPages.length?(bankIndex+1)+" / "+bankPages.length:"0 / 0";
+ const overlay=$("program-scripture");const on=active&&!state.black&&state.mode==="slides";const previewKey=on?JSON.stringify(state.scripture):"";if(overlay.dataset.key!==previewKey){overlay.dataset.key=previewKey;drawScripture(overlay,on?state.scripture:null);}overlay.hidden=!on;
+ try{overlay.dataset.theme=$("program-frame").contentDocument?.getElementById("canvas")?.dataset.theme==="light"?"light":"dark";}catch{}
+}
+function changeReadingMode(mode){if(!canControl()||state.lesson!=="word"||state.readingMode===mode)return;pending=null;outputUpdate({readingMode:mode,scripture:null});}
+$("mode-manual").onclick=()=>changeReadingMode("manual");
+$("mode-inline").onclick=()=>changeReadingMode("inline");
+bankSelect.onchange=()=>{bankRequest++;if(bankSelect.value!=="")setBank([scriptureBank[Number(bankSelect.value)]]);};
+$("scripture-topic").onclick=()=>{bankRequest++;setBank(topicReadings(currentWordPage()));};
+$("scripture-search").addEventListener("submit",async e=>{e.preventDefault();const request=++bankRequest;$("scripture-error").textContent="Looking up KJV…";try{const r=await lookupKJV($("scripture-query").value);if(request!==bankRequest)return;setBank([r]);}catch(err){if(request===bankRequest)$("scripture-error").textContent=err.message;}});
+$("scripture-show").onclick=()=>{const passage=bankPages[bankIndex];if($("scripture-show").disabled||!validScripture(passage))return;outputUpdate({scripture:passage});};
+function bankMove(delta){const next=bankIndex+delta;if(next<0||next>=bankPages.length)return;bankIndex=next;renderScriptureBank();}
+$("scripture-prev").onclick=()=>bankMove(-1);$("scripture-next").onclick=()=>bankMove(1);
+$("scripture-return").onclick=()=>outputUpdate({scripture:null});
+
+loadPreviews(localStorage).then(result=>{decks=result;decks.word=wordSlides(receiverWord||wordPreviewDeck(wordDeckFor(state.readingMode)));gridKey="";render();});
 setInterval(()=>{if(pending&&Date.now()-pending.at>3500){pending=null;$("setup-status").textContent="Slide confirmation timed out. Verify the projector connection before trying again.";}publish();render();},2500);render();publish();
