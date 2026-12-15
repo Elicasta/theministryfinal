@@ -1,7 +1,7 @@
 import {outputCount,outputSlot,normalizeDisplays,activeProfile,changeDisplay} from "./output-config.mjs";
 import {normalizeColor,normalizeMode} from "./output-color.mjs";
 export const LESSONS=Object.freeze({
- word:{title:"Built on the Word",url:"/apostolic-day-2026/clicker?speaker=thornton",clicker:true},
+ word:{title:"Built on the Word",url:"/ad26/built-on-the-word.html",clicker:true},
  relationships:{title:"Built for Relationships",url:"/projector?lesson=ad26-built-for-relationships&ad26Screen=1",clicker:false,remote:"/remote?lesson=ad26-built-for-relationships&ad26Launch=1"},
  journey:{title:"Built for the Journey",url:"/ad26/spiritual-growth.html",clicker:true}
 });

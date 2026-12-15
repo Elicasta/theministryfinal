@@ -160,6 +160,10 @@
       "dest": "/ad26/clicker.html"
     },
     {
+      "src": "/apostolic-day-2026/built-on-the-word/?",
+      "dest": "/ad26/built-on-the-word.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }

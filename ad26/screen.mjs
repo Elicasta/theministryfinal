@@ -11,7 +11,7 @@ else{
  const link=connect(token,receive,()=>hello());
  function hello(){link.send({kind:"hello",slot});}
  function player(){if(!loaded||!state?.lesson||!enabledOutput(state,slot))return null;try{const actual=new URL(frame.contentWindow.location.href);if(actual.origin!==location.origin)return null;
- if(state.lesson==="word"&&actual.searchParams.get("speaker")!=="thornton")return null;
+ if(state.lesson==="word"&&actual.pathname!=="/ad26/built-on-the-word.html")return null;
  if(state.lesson==="journey"&&actual.pathname!=="/ad26/spiritual-growth.html")return null;
  if(state.lesson==="relationships"&&(actual.pathname!=="/projector"||actual.searchParams.get("ad26Screen")!=="1"))return null;
  return frame.contentWindow.AD26ScreenPlayer||null;}catch{return null;}}
