@@ -1,6 +1,8 @@
 import {wordDeck,wordGroup,wordPreviewDeck} from "./built-on-the-word-deck.mjs";
 import {clampIndex,keyAction} from "./deck.mjs";
+import {wordLayout} from "./built-on-the-word-layout.mjs";
 const $=id=>document.getElementById(id),canvas=$("canvas"),content=$("content"),stage=$("stage"),tools=$("tools");
+if(new URLSearchParams(location.search).get("debug")==="1")stage.dataset.debug="true";
 const names=["cover","prayer","fasting","holiness","discipleship","fellowship","mission","word","foundation"];
 const ART_KEY="ad26.word.artwork.v1",THEME_KEY="ad26.word.theme.v1";
 function stored(key){try{return localStorage.getItem(key)}catch{return null}}
@@ -12,12 +14,31 @@ function art(keys){const n=node("div","","word-art");for(const k of keys)n.appen
 function list(values){const n=node("ul","","word-list");for(const text of values)n.append(node("li",text));return n}
 function applyTheme(){canvas.dataset.theme=theme;$("theme-toggle").textContent=theme==="dark"?"Light mode":"Dark mode";$("theme-toggle").setAttribute("aria-pressed",String(theme==="light"));try{localStorage.setItem(THEME_KEY,theme)}catch{}}
 function artStatus(extra=""){const count=names.filter(k=>images[k]).length;$("artwork-status").textContent=count+"/9 artwork images"+(extra?" • "+extra:"");canvas.dataset.art=String(!!images.cover);if(images.cover)canvas.style.setProperty("--word-cover","url("+JSON.stringify(images.cover)+")")}
-function fit(){const inner=content.firstElementChild;if(!inner)return;inner.style.marginTop="0";const cs=getComputedStyle(content),available=content.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-12;let size=wordDeck[i].kind==="cover"||wordDeck[i].kind==="closing"?48:wordDeck[i].kind==="section"?47:wordDeck[i].kind==="cards"?43:42;const fits=()=>inner.scrollHeight<=available+1&&inner.scrollWidth<=inner.clientWidth+1&&![...inner.querySelectorAll("h1,.word-card,.word-copy,.word-callout")].some(n=>n.scrollWidth>n.clientWidth+2);for(;size>23;size--){content.style.setProperty("--unit",size+"px");if(fits())break}content.style.setProperty("--unit",size+"px");content.dataset.overflow=String(!fits());inner.style.marginTop=Math.max(0,(available-inner.offsetHeight)/2)+"px"}
+function fit(){
+ const inner=content.firstElementChild;if(!inner)return;
+ const layout=wordLayout(wordDeck[i]);inner.style.marginTop="0";
+ delete content.dataset.overflow;delete content.dataset.belowMinimum;
+ const cs=getComputedStyle(content),available=content.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-12;
+ const title=inner.querySelector("h1");
+ const fits=()=> {
+  if(inner.scrollHeight>available+1||inner.scrollWidth>inner.clientWidth+1)return false;
+  if(title){const lh=parseFloat(getComputedStyle(title).lineHeight);if(title.scrollWidth>title.clientWidth+2||title.offsetHeight>lh*2+3)return false;}
+  return ![...inner.querySelectorAll(".word-card,.word-card h2,.word-card p,.word-copy,.word-callout,.word-art,.word-cover-sub,.word-takeaway,.word-list li")].some(n=>n.scrollWidth>n.clientWidth+2);
+ };
+ let size=layout.max;
+ for(;size>layout.min;size--){content.style.setProperty("--unit",size+"px");if(fits())break}
+ content.style.setProperty("--unit",size+"px");
+ // Prefer the projector minimum. Emergency fit is explicit and measurable, not silent.
+ if(!fits()){for(size=layout.min-1;size>=23;size--){content.style.setProperty("--unit",size+"px");if(fits())break;}size=Math.max(23,size);content.style.setProperty("--unit",size+"px");content.dataset.belowMinimum="true";}
+ content.dataset.fontSize=String(size);
+ if(!fits())content.dataset.overflow="true";
+ inner.style.marginTop=Math.max(0,(available-inner.offsetHeight)/2)+"px";
+}
 function scale(){canvas.style.setProperty("--slide-scale",Math.min(stage.clientWidth/1600,stage.clientHeight/900))}
-function render(){const s=wordDeck[i];canvas.classList.add("word-show");canvas.dataset.kind=s.kind;content.className="native-content word-"+s.kind;content.replaceChildren();const inner=node("div","","slide-inner");content.append(inner);
+function render(){const s=wordDeck[i];canvas.classList.add("word-show");canvas.dataset.kind=s.kind;content.className="native-content word-kind-"+s.kind;content.dataset.density=wordLayout(s).density;content.replaceChildren();const inner=node("div","","slide-inner");content.append(inner);
  if(s.kind==="cover"||s.kind==="closing"){inner.append(node("p",s.kind==="cover"?"APOSTOLIC DAY 2026 / SESSION 01":"ESTABLISHED","word-ey"),node("div","","hero-rule"),node("h1",s.title,"word-heading word-cover-title"));if(s.subtitle)inner.append(node("p",s.subtitle,"word-cover-sub"))}
  else if(s.kind==="section"){const main=node("div","","word-main illustrated"),copy=node("div","","word-copy");copy.append(node("p",({2:"I.",10:"II.",19:"III."})[s.page],"word-ey"),node("div","","hero-rule"),node("h1",s.title,"word-heading"),node("p",s.subtitle,"word-sub"));main.append(copy,art(s.art));inner.append(main)}
- else {inner.append(node("h1",s.title,"word-heading"));if(s.subtitle)inner.append(node("p",s.subtitle,"word-sub"));if(s.cards.length){const grid=node("div","","word-cards");grid.style.setProperty("--cols",s.cards.length===2?2:s.cards.length===4?4:3);s.cards.forEach(([label,body],n)=>{const c=node("article","","word-card");c.append(node("span",String(n+1).padStart(2,"0"),"num"),node("h2",label),node("p",body));grid.append(c)});inner.append(grid);if(s.callout)inner.append(node("p",s.callout,"word-takeaway"))}
+ else {inner.append(node("h1",s.title,"word-heading"));if(s.subtitle)inner.append(node("p",s.subtitle,"word-sub"));if(s.cards.length){const grid=node("div","","word-card-grid");grid.style.setProperty("--cols",String(wordLayout(s).columns));s.cards.forEach(([label,body],n)=>{const c=node("article","","word-card");c.append(node("span",String(n+1).padStart(2,"0"),"num"),node("h2",label),node("p",body));grid.append(c)});inner.append(grid);if(s.callout)inner.append(node("p",s.callout,"word-takeaway"))}
  else{const showArt=s.art.length>0&&s.art.every(k=>images[k]);const main=node("div","","word-main"+(showArt?" illustrated":"")),copy=node("div","","word-copy");if(s.kind==="statement"&&s.callout)copy.append(node("p",s.callout,"word-callout"));if(s.body.length)copy.append(list(s.body));if(s.kind!=="statement"&&s.callout)copy.append(node("p",s.callout,"word-takeaway"));main.append(copy);if(showArt)main.append(art(s.art));inner.append(main)}}
  $("count").textContent=(i+1)+" / "+wordDeck.length;$("slide-number").textContent=String(i+1).padStart(2,"0")+" / "+wordDeck.length;$("jump").value=i+1;stage.classList.toggle("black",black);fit();scale()}
 function reveal(){tools.classList.add("visible");clearTimeout(timer);timer=setTimeout(()=>tools.classList.remove("visible"),2200)}

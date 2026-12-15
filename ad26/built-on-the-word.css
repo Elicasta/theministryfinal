@@ -18,10 +18,10 @@
 .word-show .word-takeaway{font-size:.84em;line-height:1.32;font-weight:650;margin:0;border-left:4px solid var(--word-accent);padding:.46em .65em;background:var(--word-card)}
 .word-show .word-art{display:grid;gap:.25em;align-content:center}
 .word-show .word-art img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:12px;border:1px solid #b51f19}
-.word-show .word-section .word-main{grid-template-columns:minmax(0,1fr) minmax(0,37%);gap:.85em}
-.word-show .word-section .word-heading{font-size:2.05em!important}
-.word-show .word-section .word-sub{font-size:.92em}
-.word-show .word-cards{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:.47em}
+.word-show .word-kind-section .word-main{grid-template-columns:minmax(0,1fr) minmax(0,37%);gap:.85em}
+.word-show .word-kind-section .word-heading{font-size:2.05em!important}
+.word-show .word-kind-section .word-sub{font-size:.92em}
+.word-show .word-card-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:.47em}
 .word-show .word-card{display:flex;flex-direction:column;justify-content:center;gap:.30em;min-width:0;padding:.60em;background:var(--word-card);border:1px solid #b51f1980;border-top:4px solid var(--word-accent);border-radius:12px}
 .word-show .word-card .num{font-size:.56em;font-weight:850;color:var(--word-accent);letter-spacing:.1em}
 .word-show .word-card h2{font-size:1.02em;font-weight:850;line-height:1.15;letter-spacing:-.02em;overflow-wrap:normal}
@@ -33,3 +33,49 @@
 .word-show[data-theme="light"] .word-art img{filter:brightness(1.15) saturate(.78)}
 .word-show .word-cover-title,.word-show .word-heading{hyphens:none;overflow-wrap:normal;word-break:normal}
 .ad26 .deck-tools{max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center}
+
+/* AD26 projector layout v2. Kind classes and actual grid classes never overlap. */
+.word-show .native-content{display:block;width:100%;min-width:0;padding:30px 0;--unit:40px}
+.word-show .slide-inner{width:100%;max-width:none;min-width:0;gap:24px;align-items:stretch}
+.word-show .word-heading{font-size:1.52em!important;line-height:1.10!important;max-width:100%;text-wrap:balance;letter-spacing:-.035em}
+.word-show .word-sub{font-size:.75em;line-height:1.32;max-width:100%;margin-top:-10px;overflow-wrap:normal}
+.word-show .word-kind-cover .slide-inner,.word-show .word-kind-closing .slide-inner{gap:22px}
+.word-show .word-cover-title{font-size:1.98em!important;line-height:1.05!important;max-width:76%!important;text-wrap:initial;white-space:pre-line}
+.word-show .word-cover-sub{font-size:.76em;line-height:1.48;max-width:70%}
+.word-show .word-kind-section .word-main{grid-template-columns:minmax(0,1fr) minmax(0,31%);gap:42px}
+.word-show .word-kind-section .word-copy{gap:22px}
+.word-show .word-kind-section .word-heading{font-size:2.10em!important;line-height:1.04!important}
+.word-show .word-kind-section .word-sub{font-size:.91em;margin-top:0}
+.word-show .word-kind-section .word-art{grid-template-rows:repeat(2, minmax(0,1fr));gap:14px;height:470px;min-height:0}
+.word-show .word-kind-section .word-art img,.word-show .word-kind-section .word-art-fallback{width:100%;height:100%;min-height:0;max-height:228px;aspect-ratio:auto;object-fit:cover;object-position:center}
+.word-show .word-main{gap:32px}
+.word-show .word-main.illustrated{grid-template-columns:minmax(0,1fr) minmax(0,28%)}
+.word-show .word-main:not(.illustrated){max-width:1280px}
+.word-show .word-copy{gap:24px}
+.word-show .word-art{min-width:0}
+.word-show .word-art img{aspect-ratio:1.5;width:100%;max-height:270px;object-fit:cover;object-position:center}
+.word-show .word-list{font-size:.97em;line-height:1.34;gap:.46em}
+.word-show .word-callout{font-size:1.13em;line-height:1.27;padding:.50em .67em}
+.word-show .word-takeaway{font-size:.86em;line-height:1.36;padding:.52em .72em}
+.word-show .word-card-grid{display:grid;width:100%;min-width:0;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:22px;align-items:stretch}
+.word-show .word-card{min-width:0;min-height:4.6em;padding:.63em .72em;justify-content:center;gap:.27em}
+.word-show .word-card h2{font-size:1.08em;line-height:1.16;letter-spacing:-.025em;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;margin:0}
+.word-show .word-card p{font-size:.90em;line-height:1.32;overflow-wrap:normal;word-break:normal;hyphens:none}
+.word-show .word-card .num{font-size:.56em}
+.word-show [data-density="two"] .word-card{min-height:5.0em}
+.word-show [data-density="three"] .word-card{min-height:5.1em}
+.word-show [data-density="four"] .word-card{min-height:2.85em;padding:.42em .66em}
+.word-show [data-density="dense"] .word-card{min-height:3.2em;padding:.43em .55em}
+.word-show [data-density="dense"] .word-card-grid{gap:18px}
+.word-show [data-density="dense"] .word-card p{font-size:.84em}
+.word-show [data-density="dense"] .word-card h2{font-size:.98em}
+.word-show [data-density="dense"] .slide-inner{gap:19px}
+.word-show .native-header,.word-show .native-footer{flex:none}
+.native-slide.word-show[data-art="true"]{background-image:linear-gradient(90deg,rgba(10,10,10,.98),rgba(10,10,10,.95) 60%,rgba(10,10,10,.90)),var(--word-cover)}
+.native-slide.word-show[data-art="true"][data-kind="section"]{background-image:linear-gradient(90deg,rgba(10,10,10,.97),rgba(10,10,10,.90) 64%,rgba(10,10,10,.78)),var(--word-cover)}
+.native-slide.word-show[data-art="true"][data-kind="cover"],.native-slide.word-show[data-art="true"][data-kind="closing"]{background-image:linear-gradient(90deg,#101010fa 0%,#101010e8 45%,#10101038 88%),var(--word-cover)}
+.native-slide.word-show[data-theme="light"][data-art="true"]{background-image:linear-gradient(90deg,#f3f0e9ff,#f3f0e9fa 60%,#f3f0e9f2),var(--word-cover)}
+.native-slide.word-show[data-theme="light"][data-art="true"][data-kind="section"]{background-image:linear-gradient(90deg,#f3f0e9ff,#f3f0e9f7 64%,#f3f0e9e3),var(--word-cover)}
+.native-slide.word-show[data-theme="light"][data-art="true"][data-kind="cover"],.native-slide.word-show[data-theme="light"][data-art="true"][data-kind="closing"]{background-image:linear-gradient(90deg,#f3f0e9ff,#f3f0e9f9 48%,#f3f0e999 80%),var(--word-cover)}
+.native-stage[data-debug="true"] .word-show .native-content[data-below-minimum="true"]{outline:2px dashed #ffb057;outline-offset:-2px}
+.native-stage[data-debug="true"] .word-show .native-content[data-overflow="true"]{outline:3px solid #f44;outline-offset:-3px}
