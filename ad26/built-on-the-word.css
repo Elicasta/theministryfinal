@@ -79,3 +79,15 @@
 .native-slide.word-show[data-theme="light"][data-art="true"][data-kind="cover"],.native-slide.word-show[data-theme="light"][data-art="true"][data-kind="closing"]{background-image:linear-gradient(90deg,#f3f0e9ff,#f3f0e9f9 48%,#f3f0e999 80%),var(--word-cover)}
 .native-stage[data-debug="true"] .word-show .native-content[data-below-minimum="true"]{outline:2px dashed #ffb057;outline-offset:-2px}
 .native-stage[data-debug="true"] .word-show .native-content[data-overflow="true"]{outline:3px solid #f44;outline-offset:-3px}
+
+/* KJV reading slides, full safe area, no decorative image behind the verse. */
+.word-show .word-kind-scripture .slide-inner{gap:20px;max-width:1370px}
+.word-show .word-kind-scripture .word-ey{font-size:.57em}
+.word-show .word-kind-scripture .word-heading{font-size:1.63em!important;line-height:1.1!important}
+.word-show .word-kind-scripture .hero-rule{width:2.1em;height:5px}
+.word-show .word-scripture{display:grid;gap:.40em;min-width:0;border-left:5px solid var(--word-accent);background:var(--word-card);padding:.48em .60em;border-radius:0 12px 12px 0}
+.word-show .word-verse{display:grid;grid-template-columns:1.05em minmax(0,1fr);gap:.35em;align-items:baseline;min-width:0}
+.word-show .word-verse-number{font-size:.60em;color:var(--word-accent);font-weight:850;line-height:1.4}
+.word-show .word-verse-text{font-size:1.03em;line-height:1.30;margin:0;color:var(--word-ink);font-weight:550;overflow-wrap:normal;word-break:normal;hyphens:none}
+.native-slide.word-show[data-art="true"][data-kind="scripture"]{background-image:linear-gradient(90deg,#101010fc,#101010f8 65%,#101010f0),var(--word-cover)}
+.native-slide.word-show[data-theme="light"][data-art="true"][data-kind="scripture"]{background-image:linear-gradient(90deg,#f3f0e9ff,#f3f0e9fc 65%,#f3f0e9f8),var(--word-cover)}

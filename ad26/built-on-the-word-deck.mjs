@@ -1,5 +1,6 @@
 // Source: established-built-on-the-word-v3.pdf, pages 1–27. One source page per cue.
-export const wordDeck = [
+import {wordScriptureReadings,readingSlides} from './built-on-the-word-scripture.mjs';
+export const wordTeachingDeck = [
   {
     "title": "ESTABLISHED AND\nBUILT ON THE WORD",
     "subtitle": "PRAYER AND FASTING • HOLINESS AND DISCIPLESHIP • FELLOWSHIP AND MISSION",
@@ -450,5 +451,15 @@ export const wordDeck = [
     "page": 27
   }
 ];
-export const wordGroup=i=>i===0?"Opening":i<9?"Prayer and fasting":i<18?"Holiness and discipleship":i<26?"Fellowship and mission":"Closing";
-export const wordPreviewDeck=()=>wordDeck.map(s=>({title:s.title.replace(/\n/g," "),body:[s.subtitle,s.callout,...s.body,...s.cards.map(c=>c.join(": "))].filter(Boolean).join(" ").slice(0,600)}));
+export const wordDeck=wordTeachingDeck.flatMap(slide=>[...wordScriptureReadings.filter(r=>r.page===slide.page).flatMap(readingSlides),slide]);
+export const normalizeReadingMode=mode=>mode==="manual"?"manual":"inline";
+export const wordDeckFor=mode=>normalizeReadingMode(mode)==="manual"?wordTeachingDeck:wordDeck;
+export function mappedWordIndex(previous,index,mode){
+ const current=previous[index],next=wordDeckFor(mode);
+ if(!current)return 0;
+ const exact=next.indexOf(current);if(exact>=0)return exact;
+ const teaching=next.findIndex(s=>s.page===current.page&&s.kind!=="scripture");
+ return Math.max(0,teaching);
+}
+export const wordGroup=(i,deck=wordDeck)=>{const page=deck[i]?.page;return page===1?"Opening":page<=9?"Prayer and fasting":page<=18?"Holiness and discipleship":page<=26?"Fellowship and mission":"Closing";};
+export const wordPreviewDeck=(deck=wordDeck)=>deck.map(s=>({title:s.title.replace(/\n/g," "),body:(s.kind==="scripture"?s.verses.map(v=>v.number+" "+v.text).join(" "):[s.subtitle,s.callout,...s.body,...s.cards.map(c=>c.join(": "))].filter(Boolean).join(" ")).slice(0,600)}));
