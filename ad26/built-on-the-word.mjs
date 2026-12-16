@@ -11,8 +11,8 @@ function stored(key){try{return localStorage.getItem(key)}catch{return null}}
 let images={},packagedArtwork=new Set(),i=0,black=false,timer,theme=stored(THEME_KEY)==="light"?"light":"dark";
 try{const data=JSON.parse(stored(ART_KEY)||"{}");for(const k of names)if(typeof data[k]==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(data[k]))images[k]=data[k]}catch{}
 const node=(tag,text="",cls="")=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
-function packagedURL(k){return "/ad26-word-artwork/"+k+".webp"}
-function artworkURL(k){return images[k]||(packagedArtwork.has(k)?packagedURL(k):"")}
+function packagedURL(k){return "/ad26-word-artwork/"+k+".webp?v=ad26-embedded-v1"}
+function artworkURL(k){return packagedArtwork.has(k)?packagedURL(k):(images[k]||"")}
 function photo(k){if(!artworkURL(k))return node("div",k.toUpperCase(),"word-art-fallback");const img=document.createElement("img");img.alt="";img.src=artworkURL(k);img.onerror=()=>img.replaceWith(node("div",k.toUpperCase(),"word-art-fallback"));return img}
 function art(keys){const n=node("div","","word-art");for(const k of keys)n.append(photo(k));return n}
 function list(values){const n=node("ul","","word-list");for(const text of values)n.append(node("li",text));return n}

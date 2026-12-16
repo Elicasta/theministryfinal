@@ -62,9 +62,9 @@ function applyTheme(){
  try{localStorage.setItem(THEME_KEY,theme);}catch{}
  applyArtwork();
 }
-function packagedURL(mode,name){return ARTWORK_ROOT+(mode==="dark"?"":"light/")+name+".webp";}
+function packagedURL(mode,name){return ARTWORK_ROOT+(mode==="dark"?"":"light/")+name+".webp?v=ad26-embedded-v1";}
 function hasArtwork(mode,name){return !!localArtwork[artworkKey(mode,name)]||packagedArtwork.has(artworkKey(mode,name));}
-function artworkURL(name){return localArtwork[artworkKey(theme,name)]||packagedURL(theme,name);}
+function artworkURL(name){const key=artworkKey(theme,name);return packagedArtwork.has(key)?packagedURL(theme,name):(localArtwork[key]||packagedURL(theme,name));}
 function applyArtwork(){
  canvas.style.setProperty("--journey-bg","url("+JSON.stringify(artworkURL("cover"))+")");
  updateArtworkStatus();
