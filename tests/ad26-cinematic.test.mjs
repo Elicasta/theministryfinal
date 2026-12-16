@@ -33,7 +33,12 @@ test("theme-specific artwork routing and compatibility",async()=>{
  assert.ok(parser(zip(names.map(n=>"ad26-artwork/"+n+".webp"))).has("dark/cover"));
  assert.throws(()=>parser(zip([...dark,...light.slice(1)])),/all 13/);
  assert.throws(()=>parser(zip([...dark,dark[0]])),/duplicate/);
- assert.match(player,/localArtwork\[artworkKey\(theme,name\)\]/);
+ const source=player.slice(player.indexOf("function packagedURL("),player.indexOf("function packagedURL(")+player.slice(player.indexOf("function packagedURL(")).indexOf("\n"))+"\n"+player.split("\n").find(line=>line.startsWith("function artworkURL("));
+ const ctx={ARTWORK_ROOT:"/ad26-artwork/",theme:"dark",artworkKey:(mode,name)=>mode+"/"+name,packagedArtwork:new Set(["dark/cover"]),localArtwork:{"dark/cover":"old-dark","light/cover":"old-light"}};
+ const resolve=runInNewContext(source+"\nartworkURL;",ctx);
+ assert.match(resolve("cover"),/^\/ad26-artwork\/cover\.webp\?v=/);
+ ctx.theme="light";assert.equal(resolve("cover"),"old-light");
+ ctx.packagedArtwork.add("light/cover");assert.match(resolve("cover"),/^\/ad26-artwork\/light\/cover\.webp\?v=/);
  assert.match(player,/photoKeys\.every\(key=>hasArtwork\(theme,key\)\)/);
  assert.match(player,/function hasArtwork\(mode,name\)\{return !!localArtwork\[artworkKey\(mode,name\)\]\|\|packagedArtwork\.has\(artworkKey\(mode,name\)\)/);
  assert.match(player,/LEGACY_ART_KEY/);
