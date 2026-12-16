@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-16",
   "latest": "breaking-the-cycles-2026-11-12",
   "rules": {
     "stableBuildsAreImmutable": true,
@@ -375,19 +375,21 @@
     {
       "id": "ad26-built-for-relationships",
       "series": "Apostolic Day 2026",
-      "sequence": "Adult seminar · draft",
+      "sequence": "Adult seminar",
       "title": "Built for Relationships",
       "scripture": "Colossians 2:7",
       "taughtAt": null,
-      "status": "draft",
+      "status": "ready",
       "knownGood": false,
       "artifacts": {
-        "presentation": "/presenter?lesson=ad26-built-for-relationships",
-        "projector": "/projector?lesson=ad26-built-for-relationships",
-        "manuscript": "/presenter?lesson=ad26-built-for-relationships",
+        "presentation": "/ad26/relationships.html",
+        "projector": "/ad26/relationships.html?view=audience",
+        "manuscript": "/ad26/relationships.html",
         "student": "/class?lesson=ad26-built-for-relationships",
-        "controller": "/remote?lesson=ad26-built-for-relationships",
-        "confidence": "/confidence?lesson=ad26-built-for-relationships"
+        "controller": "/ad26/relationships.html",
+        "confidence": "/ad26/relationships.html?view=floor",
+        "legacyPresentation": "/presenter?lesson=ad26-built-for-relationships",
+        "legacyProjector": "/projector?lesson=ad26-built-for-relationships"
       },
       "engineSource": "/content/ad26-built-for-relationships.json",
       "manuscriptType": "native",

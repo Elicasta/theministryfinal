@@ -3,121 +3,1028 @@
   "slug": "ad26-built-for-relationships",
   "seriesSlug": "apostolic-day-2026",
   "series": "Apostolic Day 2026",
-  "sequence": "Adult seminar · draft",
+  "sequence": "Adult seminar",
   "title": "Built for Relationships",
   "scripture": "Colossians 2:7",
   "theme": "ad26",
-  "hideAudienceQr": false,
-  "audienceParticipation": true,
+  "hideAudienceQr": true,
+  "audienceParticipation": false,
   "slides": [
     {
       "type": "cover",
       "kicker": "Apostolic Day 2026 · Established",
       "title": "Built for Relationships",
-      "sub": "Eli Castaneda & Brother Nigel",
+      "sub": "Elder Eli Castaneda & Brother Nigel Derico",
       "ref": "Colossians 2:7"
     },
     {
-      "type": "statement",
-      "kicker": "01 / Introduction · Eli + Nigel",
-      "title": "Built for relationships",
-      "notes": "Draft introduction. Develop the joint opening."
+      "type": "verse",
+      "kicker": "Introduction",
+      "ref": "Colossians 2:7",
+      "text": "Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving."
     },
     {
       "type": "statement",
-      "kicker": "02 / Foundation · Eli",
-      "title": "The foundation",
-      "notes": "15-minute foundation. Manuscript to be written."
+      "kicker": "Introduction",
+      "title": "You must be built for relationships.",
+      "sub": ""
     },
     {
       "type": "statement",
-      "kicker": "03 / Point one · Nigel",
-      "title": "Point one",
-      "notes": "Draft teaching block. Eli may interject."
+      "kicker": "Introduction",
+      "title": "You must build real relationships.",
+      "sub": "Away with surface-level relationships."
     },
     {
       "type": "statement",
-      "kicker": "04 / Point two · Eli",
-      "title": "Point two",
-      "notes": "Draft teaching block. Nigel may interject."
+      "kicker": "Introduction",
+      "title": "You must not just build the right relationships. You must build relationships right.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "Biblical Foundation",
+      "ref": "Genesis 2:18",
+      "text": "And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him."
+    },
+    {
+      "type": "verse",
+      "kicker": "Biblical Foundation",
+      "ref": "Romans 12:4–5",
+      "text": "For as we have many members in one body, and all members have not the same office: So we, being many, are one body in Christ, and every one members one of another."
+    },
+    {
+      "type": "verse",
+      "kicker": "Biblical Foundation",
+      "ref": "Ephesians 4:16",
+      "text": "From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love."
     },
     {
       "type": "statement",
-      "kicker": "05 / Combined argument",
-      "title": "Bring it together",
-      "notes": "Joint teaching block. Final argument to be developed."
+      "kicker": "Biblical Foundation",
+      "title": "We are not only built to receive. We are built to supply.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "Real relationships are built on true honesty, true trust and true love.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "You can be honest and still be deceptive.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "You can be honest and still hurt someone.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Honesty",
+      "ref": "Proverbs 12:18",
+      "text": "There is that speaketh like the piercings of a sword: but the tongue of the wise is health."
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Honesty",
+      "ref": "Ephesians 4:15",
+      "text": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:"
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "You can be honest and still remain unchanged.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Honesty",
+      "ref": "James 1:22",
+      "text": "But be ye doers of the word, and not hearers only, deceiving your own selves."
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "Self-awareness is not a substitute for repentance.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "Distinguish what happened, what we experienced, what we intended, and what we concluded.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Honesty",
+      "ref": "Proverbs 18:13",
+      "text": "He that answereth a matter before he heareth it, it is folly and shame unto him."
     },
     {
       "type": "prompt",
-      "kicker": "06 / Icebreaker",
-      "title": "Let's talk.",
-      "sub": "What makes a relationship worth building?"
+      "kicker": "I. Real Relationships / True Honesty",
+      "title": "How can we acknowledge someone’s experience without necessarily agreeing with their interpretation of what happened?"
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Trust",
+      "title": "Trust must be built. Trust can be broken. Trust must be protected.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Trust",
+      "ref": "Luke 16:10",
+      "text": "He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Trust",
+      "ref": "Proverbs 11:13",
+      "text": "A talebearer revealeth secrets: but he that is of a faithful spirit concealeth the matter."
+    },
+    {
+      "type": "statement",
+      "kicker": "I. Real Relationships / True Trust",
+      "title": "Forgiveness does not eliminate our responsibility to rebuild trust.",
+      "sub": ""
     },
     {
       "type": "prompt",
-      "kicker": "07 / Discussion",
-      "title": "Questions & conversation",
-      "sub": "Submit your questions through the live class portal."
+      "kicker": "I. Real Relationships / True Trust",
+      "title": "What is the difference between a mistake that we can work through and a pattern that we must address?"
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Love",
+      "ref": "1 Corinthians 13:1–3",
+      "text": "Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.\nAnd though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.\nAnd though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing."
+    },
+    {
+      "type": "statement",
+      "kicker": "Corinthians in Reverse · Expanded biblical rendering",
+      "title": "4 Love is not impatient or unkind; it is slow to anger and responds with a gentle answer. Love rejoices with those who rejoice and lets another man's lips praise its accomplishments. Love does not seek the highest seat but willingly takes the lowest.",
+      "sub": "1 Corinthians 13:4–8 · 1/5"
+    },
+    {
+      "type": "statement",
+      "kicker": "Corinthians in Reverse · Expanded biblical rendering",
+      "title": "5 Love treats others as it would want to be treated. It makes room for the desires of others, looking not only to its own interests but also to theirs. Love seeks to serve rather than to be served. It is quick to hear, slow to speak, and slow to anger. It considers it an honor to overlook an offense and forgives others as it has been forgiven.",
+      "sub": "1 Corinthians 13:4–8 · 2/5"
+    },
+    {
+      "type": "statement",
+      "kicker": "Corinthians in Reverse · Expanded biblical rendering",
+      "title": "6 Love does not call evil good or good evil. It grieves over wrongdoing and does not rejoice even when its enemy falls. It refuses to celebrate falsehood but finds its joy in what is right and true.",
+      "sub": "1 Corinthians 13:4–8 · 3/5"
+    },
+    {
+      "type": "statement",
+      "kicker": "Corinthians in Reverse · Expanded biblical rendering",
+      "title": "7 Love carries the burdens of others and does not abandon them when those burdens become heavy. It does not assume the worst but is willing to hear before passing judgment. It rejoices in hope, remains patient in tribulation, and does not grow weary in doing good. It loves at all times, even in adversity.",
+      "sub": "1 Corinthians 13:4–8 · 4/5"
+    },
+    {
+      "type": "statement",
+      "kicker": "Corinthians in Reverse · Expanded biblical rendering",
+      "title": "8 Love does not expire. It remains faithful unto the end",
+      "sub": "1 Corinthians 13:4–8 · 5/5"
+    },
+    {
+      "type": "prompt",
+      "kicker": "I. Real Relationships / True Love",
+      "title": "If we removed the word love from this passage and replaced it with your name, how much of it would still be true?"
+    },
+    {
+      "type": "verse",
+      "kicker": "I. Real Relationships / True Love",
+      "ref": "John 13:35",
+      "text": "By this shall all men know that ye are my disciples, if ye have love one to another."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Influence",
+      "title": "You must not just build the right relationships. You must build relationships right.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Right Influence",
+      "ref": "Proverbs 13:20",
+      "text": "He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Influence",
+      "title": "Who influences you? Is it right?",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Influence",
+      "title": "Who do they influence? Is their sphere moving in the right direction?",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Influence",
+      "title": "What do they influence you to do? Is it right?",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Right Influence",
+      "ref": "1 Corinthians 15:33",
+      "text": "Be not deceived: evil communications corrupt good manners."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Influence",
+      "title": "Why are you in relationship with them?",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "ref": "Romans 12:2",
+      "text": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "title": "What mindset do the people you are in relationship with have?",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "title": "How do you think when they are around?",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "title": "Are you maturing?",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "ref": "Philippians 2:5",
+      "text": "Let this mind be in you, which was also in Christ Jesus:"
+    },
+    {
+      "type": "prompt",
+      "kicker": "II. Right Relationships / Right Mindset",
+      "title": "What changes in the way you think when you spend time with certain people?"
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "title": "The right relationships will expose your deficiencies.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "title": "The right relationships will challenge your deficiencies.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "title": "The right relationships will help you address your deficiencies.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "ref": "Proverbs 27:17",
+      "text": "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "ref": "Proverbs 27:6",
+      "text": "Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships / Deficiencies",
+      "ref": "Galatians 6:1",
+      "text": "Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships Built Wrong",
+      "title": "Right influence, wrong intentions.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships Built Wrong",
+      "title": "Right mindset, wrong disposition.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships Built Wrong",
+      "ref": "Galatians 5:26",
+      "text": "Let us not be desirous of vain glory, provoking one another, envying one another."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Right Relationships Built Wrong",
+      "title": "Revealing deficiencies without restoration.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Right Relationships Built Wrong",
+      "ref": "2 Corinthians 10:8",
+      "text": "For though I should boast somewhat more of our authority, which the Lord hath given us for edification, and not for your destruction, I should not be ashamed:"
+    },
+    {
+      "type": "prompt",
+      "kicker": "II. Right Relationships Built Wrong",
+      "title": "What is the difference between a relationship that challenges us and one that keeps us dependent?"
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Communication",
+      "title": "Communication. Consistency. Clarity.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Communication",
+      "ref": "James 1:19–20",
+      "text": "Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Communication",
+      "ref": "Proverbs 15:1",
+      "text": "A soft answer turneth away wrath: but grievous words stir up anger."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Communication",
+      "title": "We must be careful not to create more things that require reconciliation while attempting to reconcile.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Communication",
+      "ref": "Matthew 18:15",
+      "text": "Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother."
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Communication",
+      "ref": "Ephesians 4:29",
+      "text": "Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers."
+    },
+    {
+      "type": "prompt",
+      "kicker": "II. Building Relationships Right / Communication",
+      "title": "What am I attempting to accomplish through this conversation?"
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Consistency",
+      "ref": "Proverbs 17:17",
+      "text": "A friend loveth at all times, and a brother is born for adversity."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Consistency",
+      "title": "Consistency is not constant availability. It is dependable character.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "title": "Clarity of intentions.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "title": "Clarity of expectations.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "title": "Clarity of boundaries.",
+      "sub": ""
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "ref": "Galatians 6:2",
+      "text": "Bear ye one another’s burdens, and so fulfil the law of Christ."
+    },
+    {
+      "type": "verse",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "ref": "Galatians 6:5",
+      "text": "For every man shall bear his own burden."
+    },
+    {
+      "type": "statement",
+      "kicker": "II. Building Relationships Right / Clarity",
+      "title": "Clarity of responsibility.",
+      "sub": ""
+    },
+    {
+      "type": "prompt",
+      "kicker": "Interaction Time",
+      "title": "What is something concerning relationships that you understand differently now than you did before this session?"
+    },
+    {
+      "type": "statement",
+      "kicker": "Interaction Time",
+      "title": "Speak to the principle, not against a person.",
+      "sub": ""
+    },
+    {
+      "type": "statement",
+      "kicker": "Closing & Prayer",
+      "title": "Let us build real relationships. Let us build the right relationships. And let us build those relationships right.",
+      "sub": ""
     }
   ],
   "manuscript": [
     {
-      "title": "Apostolic Day 2026 · Established",
-      "html": "<p>Draft working outline for the two-speaker seminar.</p>",
+      "title": "Built for Relationships",
+      "html": "<p>150-minute seminar. Eli leads the teaching. Nigel joins at optional invitations. Use the dedicated speaker manuscript for live control.</p>",
       "refs": [
         "Colossians 2:7"
       ]
     },
     {
-      "title": "01 / Introduction · Eli + Nigel",
-      "html": "<p>Draft introduction. Develop the joint opening.</p>",
+      "title": "Introduction",
+      "html": "<blockquote>Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving.</blockquote><p>Throughout this weekend, we are discussing what it means to be established. What we are built upon, what we are being built into, and what we are being built for. And this morning, I want us to consider something that is not secondary to our development as believers: we must be built for relationships.</p>",
+      "refs": [
+        "Colossians 2:7"
+      ]
+    },
+    {
+      "title": "Introduction",
+      "html": "<p><strong>You must be built for relationships.</strong></p><p>We desire to be understood, but have we learned to understand? We desire to be trusted, but have we developed the character that can be trusted? We desire to be loved, but have we learned to love? We desire relationships that can withstand difficult circumstances, but have we developed the maturity to sustain them when those circumstances come?</p><p>It is possible to desire something that we are not yet prepared to sustain. We often concern ourselves with finding the right people without concerning ourselves with becoming the right person. And I want to establish two things that I believe will help us examine the way we relate to one another.</p>",
       "refs": []
     },
     {
-      "title": "02 / Foundation · Eli",
-      "html": "<p>15-minute foundation. Manuscript to be written.</p>",
+      "title": "Introduction",
+      "html": "<p><strong>You must build real relationships.</strong></p><p>Away with surface-level relationships.</p>",
       "refs": []
     },
     {
-      "title": "03 / Point one · Nigel",
-      "html": "<p>Draft teaching block. Eli may interject.</p>",
+      "title": "Introduction",
+      "html": "<p><strong>You must not just build the right relationships. You must build relationships right.</strong></p><aside><strong>Optional Nigel invitation</strong><p>Nigel, when you think about the relationships people desire, what do you think we tend to overlook about ourselves?</p><ul><li>The difference between wanting connection and being prepared for it.</li><li>What we expect to receive versus what we are prepared to give.</li><li>How maturity affects our capacity to relate.</li></ul><p>Scripture: Colossians 2:7</p><p>Follow-up: What would it look like to prepare ourselves for the relationships we desire?</p><p>Return: Establish why relationships are part of God’s design.</p></aside><p>Before we get into what those principles mean, I want to establish why this matters biblically. Because we are not just talking about becoming better at getting along with people.</p>",
       "refs": []
     },
     {
-      "title": "04 / Point two · Eli",
-      "html": "<p>Draft teaching block. Nigel may interject.</p>",
+      "title": "Biblical Foundation",
+      "html": "<blockquote>And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him.</blockquote><p>It is interesting that this statement is made before the fall. The immediate context concerns the creation of woman and marriage, but the need for relationship is not introduced as a consequence of sin. I am not saying that everyone must be married to be complete. I am saying that God did not design us to live in isolation from one another.</p>",
+      "refs": [
+        "Genesis 2:18"
+      ]
+    },
+    {
+      "title": "Biblical Foundation",
+      "html": "<blockquote>For as we have many members in one body, and all members have not the same office: So we, being many, are one body in Christ, and every one members one of another.</blockquote><p>Consider the number of things that we are commanded to do toward one another. Love one another. Bear one another’s burdens. Forgive one another. Comfort one another. Exhort one another. Serve one another. There are aspects of our spiritual maturity that cannot be fully expressed in isolation because they require another person.</p>",
+      "refs": [
+        "Romans 12:4–5"
+      ]
+    },
+    {
+      "title": "Biblical Foundation",
+      "html": "<blockquote>From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love.</blockquote><p>Notice that the body grows through that which every joint supplies. We are not merely positioned in the body to receive from it. We are positioned in the body to supply something to it. God is building us to serve, strengthen, encourage and edify one another.</p>",
+      "refs": [
+        "Ephesians 4:16"
+      ]
+    },
+    {
+      "title": "Biblical Foundation",
+      "html": "<p><strong>We are not only built to receive. We are built to supply.</strong></p><aside><strong>Optional Nigel invitation</strong><p>Nigel, what does that interdependence look like practically in the church?</p><ul><li>Participation versus merely attending.</li><li>Receiving from others and supplying what God has given us.</li><li>Why isolation can conceal areas in which we need to mature.</li></ul><p>Scripture: Ephesians 4:16</p><p>Follow-up: What are we contributing to the people around us?</p><p>Return: Introduce the first foundation: real relationships.</p></aside><p>So when we consider relationships, I want us to move away from the surface. I want us to examine what we are actually building.</p><p>It is possible to have contact with someone without having a real relationship with them. You can speak to someone every day and still not be known by them. You can live in the same household and become strangers to one another. You can become so concerned with preserving the appearance of a relationship that you never address the condition of the relationship.</p>",
       "refs": []
     },
     {
-      "title": "05 / Combined argument",
-      "html": "<p>Joint teaching block. Final argument to be developed.</p>",
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>Real relationships are built on true honesty, true trust and true love.</strong></p><p>I want us to consider what it actually means to be honest. Because I think sometimes we have reduced honesty to the absence of a lie. And while the absence of a lie is certainly necessary, biblical honesty demands more of us than that.</p>",
       "refs": []
     },
     {
-      "title": "06 / Icebreaker",
-      "html": "<p>Draft icebreaker prompt. Confirm before the event.</p>",
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>You can be honest and still be deceptive.</strong></p><p>There is a difference between saying something that is true and presenting something truthfully. If I selectively communicate the facts of a situation in such a way that you arrive at a conclusion that favors me, have I really been honest with you? Consider Ananias and Sapphira in Acts 5. The issue was not simply the amount they gave, but the false impression they presented. What was I attempting to accomplish through the information I gave you? Was I trying to communicate the truth, or was I trying to control your perception?</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, how do we distinguish between being factually correct and actually being truthful?</p><ul><li>Selective facts can produce a misleading impression.</li><li>Intention matters: informing someone versus managing their perception.</li><li>How protecting our image can distort what we communicate.</li></ul><p>Scripture: Acts 5:3–4</p><p>Follow-up: What does it cost us to present the whole truth fairly?</p><p>Return: Move from deceptive honesty to hurtful honesty.</p></aside>",
       "refs": []
     },
     {
-      "title": "07 / Discussion",
-      "html": "<p>Invite questions. Review submissions before showing them.</p>",
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>You can be honest and still hurt someone.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<blockquote>There is that speaketh like the piercings of a sword: but the tongue of the wise is health.</blockquote>",
+      "refs": [
+        "Proverbs 12:18"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<blockquote>But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:</blockquote><p>Paul does not present truth and love as two opposing principles. He presents them as principles that must operate together. Sometimes the truth will hurt. But there is a difference between communicating a difficult truth in love and using the truth as an instrument to hurt someone. What is my objective in communicating it? Is it to help them, or is it to make them feel what I feel?</p>",
+      "refs": [
+        "Ephesians 4:15"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>You can be honest and still remain unchanged.</strong></p><p>We have become quite comfortable acknowledging things about ourselves. I know I am impatient. I know I have a temper. I know I do not communicate well. But what have I done about it? If my acknowledgment becomes the reason you are expected to tolerate my behavior, then my honesty has become an excuse rather than a step toward change.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<blockquote>But be ye doers of the word, and not hearers only, deceiving your own selves.</blockquote>",
+      "refs": [
+        "James 1:22"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>Self-awareness is not a substitute for repentance.</strong></p><aside><strong>Optional Nigel invitation</strong><p>Nigel, how can we tell when acknowledging a deficiency has become an excuse for it?</p><ul><li>Recognizing a problem versus taking responsibility.</li><li>Confession versus repentance.</li><li>What genuine change looks like over time.</li></ul><p>Scripture: James 1:22</p><p>Follow-up: What does accountability look like after we admit a problem?</p><p>Return: Return to honesty and the desire to be right.</p></aside><p>And there is another difficulty I want us to consider. How do we balance our desire to be honest with our desire to be right? Two people can be sincere in describing an experience and still arrive at different conclusions. Your honesty about your intentions does not invalidate another person’s experience. And their honesty about their experience does not necessarily establish that your intentions were wrong.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p><strong>Distinguish what happened, what we experienced, what we intended, and what we concluded.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<blockquote>He that answereth a matter before he heareth it, it is folly and shame unto him.</blockquote>",
+      "refs": [
+        "Proverbs 18:13"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Honesty",
+      "html": "<p>How can we acknowledge someone’s experience without necessarily agreeing with their interpretation of what happened?</p><p>Are we attempting to understand the truth or to prove that we are right?</p><p>The objective of biblical honesty is not to establish that I am right. It is to walk in truth. And that kind of honesty is essential to the next thing we must build.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Trust",
+      "html": "<p><strong>Trust must be built. Trust can be broken. Trust must be protected.</strong></p><p>Sometimes we expect trust to be given simply because of the relationship we occupy. But trust is built through what we demonstrate. It is built in the small things, the commitments we keep, the way we handle information, the consistency between what we say and what we do.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Trust",
+      "html": "<blockquote>He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much.</blockquote><p>We must also understand that trust can be broken. I do not believe trust requires perfection. If it did, none of us could have a relationship in which trust exists. But the way we respond to our mistakes tells people something about our character. Sometimes what breaks trust is not simply the original mistake, but everything we do afterward to avoid taking responsibility for that mistake.</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, can someone make a mistake and actually strengthen trust by how they respond to it?</p><ul><li>Ownership rather than concealment or blame.</li><li>A sincere apology accompanied by changed conduct.</li><li>Distinguishing an isolated failure from a recurring pattern.</li></ul><p>Scripture: Luke 16:10</p><p>Follow-up: What evidence would help someone begin to trust again?</p><p>Return: Trust must be protected.</p></aside><p>And trust must be protected. When someone trusts you enough to become vulnerable with you, what do you do with that vulnerability? Do you use it against them when you are offended? Do you communicate it to someone who has no business knowing it?</p>",
+      "refs": [
+        "Luke 16:10"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Trust",
+      "html": "<blockquote>A talebearer revealeth secrets: but he that is of a faithful spirit concealeth the matter.</blockquote><p>Protecting confidence does not mean concealing abuse or danger. It means we do not treat another person’s vulnerability as material for gossip, leverage or retaliation. Sometimes protecting a relationship requires having a difficult conversation rather than avoiding it.</p><p>We must distinguish between forgiveness and restored trust. Forgiveness is not permission to avoid the work of rebuilding what has been damaged. Restoration requires honesty, faithfulness, accountability and time. We should never use another person’s obligation to forgive as a way to escape our own responsibility to change.</p>",
+      "refs": [
+        "Proverbs 11:13"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Trust",
+      "html": "<p><strong>Forgiveness does not eliminate our responsibility to rebuild trust.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Trust",
+      "html": "<p>What is the difference between a mistake that we can work through and a pattern that we must address?</p><p>How do we demonstrate that we are becoming trustworthy?</p><p>And if we are going to build relationships on honesty and trust, we must understand the nature of love.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<blockquote>Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.\nAnd though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.\nAnd though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing.</blockquote><p>Paul takes some of the things that we would associate with extraordinary spiritual accomplishment and tells us what they amount to in the absence of love. I want us to consider love not merely by the things it refuses to do, but by the conduct it produces in us. This is an expanded biblical rendering of the principles in 1 Corinthians 13:4–8, drawing on other passages of Scripture. It is not a Bible translation.</p>",
+      "refs": [
+        "1 Corinthians 13:1–3"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>4 Love is not impatient or unkind; it is slow to anger and responds with a gentle answer. Love rejoices with those who rejoice and lets another man&#39;s lips praise its accomplishments. Love does not seek the highest seat but willingly takes the lowest.</p>",
+      "refs": [
+        "1 Corinthians 13:4–8"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>5 Love treats others as it would want to be treated. It makes room for the desires of others, looking not only to its own interests but also to theirs. Love seeks to serve rather than to be served. It is quick to hear, slow to speak, and slow to anger. It considers it an honor to overlook an offense and forgives others as it has been forgiven.</p>",
+      "refs": [
+        "1 Corinthians 13:4–8"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>6 Love does not call evil good or good evil. It grieves over wrongdoing and does not rejoice even when its enemy falls. It refuses to celebrate falsehood but finds its joy in what is right and true.</p>",
+      "refs": [
+        "1 Corinthians 13:4–8"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>7 Love carries the burdens of others and does not abandon them when those burdens become heavy. It does not assume the worst but is willing to hear before passing judgment. It rejoices in hope, remains patient in tribulation, and does not grow weary in doing good. It loves at all times, even in adversity.</p>",
+      "refs": [
+        "1 Corinthians 13:4–8"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>8 Love does not expire. It remains faithful unto the end</p>",
+      "refs": [
+        "1 Corinthians 13:4–8"
+      ]
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<p>If we removed the word love from this passage and replaced it with your name, how much of it would still be true?</p><p>Allow a quiet moment for personal examination.</p><p>I am not asking you to replace the word love with your spouse’s name, or the name of the friend who offended you. I am asking you to replace it with yours. Can I rejoice when someone receives the thing I have been praying for? Can I consider it an honor to overlook an offense? Can I make room for the desires of another person when it inconveniences me? Can I love someone while refusing to approve of what is wrong? Love does not demand that we abandon wise boundaries.</p>",
+      "refs": []
+    },
+    {
+      "title": "I. Real Relationships / True Love",
+      "html": "<blockquote>By this shall all men know that ye are my disciples, if ye have love one to another.</blockquote><aside><strong>Optional Nigel invitation</strong><p>Nigel, what do you think reveals the condition of our love when a relationship becomes difficult?</p><ul><li>Love is demonstrated in conduct, not only affection.</li><li>Disagreement and correction without retaliation.</li><li>Loving people without approving wrongdoing or abandoning boundaries.</li></ul><p>Scripture: John 13:35</p><p>Follow-up: Which part of this rendering is most challenging to live out?</p><p>Return: Transition from real relationships to right relationships.</p></aside><p>We must be built for real relationships. But I want us to consider something else. The fact that someone is sincere toward us does not necessarily mean they should occupy every place of influence in our lives. And the fact that someone is the right person to relate to does not necessarily mean we are relating to them rightly.</p>",
+      "refs": [
+        "John 13:35"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<p><strong>You must not just build the right relationships. You must build relationships right.</strong></p><p>There are two different matters here. We must be able to identify the right relationships, and we must understand how to build those relationships right. I want us to consider three things that the right relationships will bring into our lives: right influence, right mindset, and the revelation of our deficiencies.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<blockquote>He that walketh with wise men shall be wise: but a companion of fools shall be destroyed.</blockquote><p>Notice that this passage does not simply describe the people we are walking with. It describes what happens to us as a consequence of walking with them. We begin to normalize certain behaviors, desires, and ways of thinking.</p>",
+      "refs": [
+        "Proverbs 13:20"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<p><strong>Who influences you? Is it right?</strong></p><p>I am not asking who you know. I am asking whose words carry weight with you, whose approval matters to you, whose example influences your decisions.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<p><strong>Who do they influence? Is their sphere moving in the right direction?</strong></p><p>What is being produced in the people around them? Maturity? Faithfulness? Responsibility? Or dependence on their approval? Jesus associated with sinners; we are not speaking about refusing to relate to those who need the Lord. We are speaking about discerning whose influence we allow to shape us.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<p><strong>What do they influence you to do? Is it right?</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<blockquote>Be not deceived: evil communications corrupt good manners.</blockquote><p>What do you find yourself pursuing, abandoning or tolerating because of that relationship? Are your convictions strengthened or weakened?</p>",
+      "refs": [
+        "1 Corinthians 15:33"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Right Influence",
+      "html": "<p><strong>Why are you in relationship with them?</strong></p><aside><strong>Optional Nigel invitation</strong><p>Nigel, how can we distinguish between being around people and actually allowing them to shape our direction?</p><ul><li>Whose opinion changes our decisions?</li><li>What fruit is produced in their sphere?</li><li>Being available to others without surrendering discernment.</li></ul><p>Scripture: Proverbs 13:20</p><p>Follow-up: What kind of influence are we becoming for other people?</p><p>Return: Right relationships also affect how we think.</p></aside><p>The questions are not simply about identifying bad people. They are about examining the direction of the relationship. And influence is closely connected to the next matter: mindset.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<blockquote>And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.</blockquote><p>Consider the conversations we have concerning marriage, ministry, authority, finances or offense. Have you ever entered a conversation content with something and left it dissatisfied? Not because your circumstances changed, but because the way you were encouraged to think about your circumstances changed?</p>",
+      "refs": [
+        "Romans 12:2"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<p><strong>What mindset do the people you are in relationship with have?</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<p><strong>How do you think when they are around?</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<p><strong>Are you maturing?</strong></p><p>Are you becoming more discerning, teachable, responsible and Christlike? Or are you becoming more suspicious, ambitious, competitive and dissatisfied? The right mindset is not simply the mindset of a successful person. We are commanded to have the mind of Christ.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<blockquote>Let this mind be in you, which was also in Christ Jesus:</blockquote>",
+      "refs": [
+        "Philippians 2:5"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Right Mindset",
+      "html": "<p>What changes in the way you think when you spend time with certain people?</p><p>Does that change help you mature in Christ?</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<p><strong>The right relationships will expose your deficiencies.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<p><strong>The right relationships will challenge your deficiencies.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<p><strong>The right relationships will help you address your deficiencies.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<blockquote>Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.</blockquote>",
+      "refs": [
+        "Proverbs 27:17"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<blockquote>Faithful are the wounds of a friend; but the kisses of an enemy are deceitful.</blockquote><p>Sometimes we interpret affirmation as love and correction as the absence of love. But Scripture tells us that the wounds of a friend can be faithful and the kisses of an enemy deceitful. A relationship in which I am never challenged may not be doing for me what I think it is doing.</p>",
+      "refs": [
+        "Proverbs 27:6"
+      ]
+    },
+    {
+      "title": "II. Right Relationships / Deficiencies",
+      "html": "<blockquote>Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted.</blockquote><p>Notice the objective: restore. Notice the disposition: meekness. Notice the warning: considering thyself. The objective is not to establish my superiority over you. The objective is not to humiliate you or expose you. The objective is to help you address the deficiency.</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, what separates correction that helps someone mature from correction that merely makes them feel inadequate?</p><ul><li>The objective is restoration rather than superiority.</li><li>Meekness and awareness of our own deficiencies.</li><li>Practical support after identifying the problem.</li></ul><p>Scripture: Galatians 6:1</p><p>Follow-up: What responsibility do we have after we expose a deficiency?</p><p>Return: Right relationships can still be built wrong.</p></aside><p>But here is where I want us to be careful. We can identify some of the right qualities in a relationship and still build that relationship wrongly.</p>",
+      "refs": [
+        "Galatians 6:1"
+      ]
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<p><strong>Right influence, wrong intentions.</strong></p><p>The individual may have the right influence, but our intentions in pursuing that individual may be wrong. Am I pursuing a relationship or am I pursuing access? Am I interested in the person, or am I interested in the connections, position and opportunities the person can provide? If those things were removed, would I still want the relationship? James 2 warns us about partiality. Greed, ego, ambition and the love of this world can corrupt our intentions even when the sphere of influence is right.</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, how do we distinguish genuinely desiring mentorship from desiring access to someone’s influence?</p><ul><li>Value the person beyond the opportunity.</li><li>Receive correction, not only endorsement.</li><li>Examine what happens when there is no personal advantage.</li></ul><p>Scripture: James 2:1</p><p>Follow-up: Would the relationship still matter if it did not advance our plans?</p><p>Return: Move to right mindset, wrong disposition.</p></aside>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<p><strong>Right mindset, wrong disposition.</strong></p><p>I can surround myself with people who have the right mindset and still respond to their progress with the wrong disposition. Rather than learning from them, I begin comparing myself to them. Rather than rejoicing with them, I become envious or jealous. Rather than allowing their growth to encourage mine, I become dissatisfied with the process God has me in.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<blockquote>Let us not be desirous of vain glory, provoking one another, envying one another.</blockquote>",
+      "refs": [
+        "Galatians 5:26"
+      ]
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<p><strong>Revealing deficiencies without restoration.</strong></p><p>There are relationships that continually reveal deficiencies but never help the individual address them. The person is constantly reminded of what is wrong with them. Their inadequacy becomes a means of keeping them dependent. We must distinguish accountability from emotional abuse, discipleship from coercive control, and correction from humiliation.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<blockquote>For though I should boast somewhat more of our authority, which the Lord hath given us for edification, and not for your destruction, I should not be ashamed:</blockquote><p>When fear, dependency and humiliation become the means by which a relationship is sustained, growth is stunted. Enduring abuse is not a measure of maturity. Harmful situations may require intervention, boundaries or distance. Authority is given for edification, not destruction.</p>",
+      "refs": [
+        "2 Corinthians 10:8"
+      ]
+    },
+    {
+      "title": "II. Right Relationships Built Wrong",
+      "html": "<p>What is the difference between a relationship that challenges us and one that keeps us dependent?</p><p>What fruit should genuine correction produce?</p><p>So it is not enough to identify the right relationships. We must concern ourselves with building relationships right.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<p><strong>Communication. Consistency. Clarity.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<blockquote>Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God.</blockquote><p>Notice the order. Swift to hear, slow to speak, slow to wrath. How often do we reverse that order? We become angry, we speak, and then we may or may not listen. Are we listening to understand the individual, or are we listening for an opportunity to respond?</p>",
+      "refs": [
+        "James 1:19–20"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<blockquote>A soft answer turneth away wrath: but grievous words stir up anger.</blockquote><p>Consider the manner in which we communicate. We are discussing one issue, and now we have introduced five other issues. We begin addressing the character of the person instead of the matter at hand.</p>",
+      "refs": [
+        "Proverbs 15:1"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<p><strong>We must be careful not to create more things that require reconciliation while attempting to reconcile.</strong></p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<blockquote>Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother.</blockquote><p>The objective is to gain your brother. Why is it that sometimes the last person to hear about the offense is the person who offended us? Seeking wise counsel is not the same as gossip, and no one is required to confront an abusive person privately or unsafely. But where direct conversation is appropriate, we must consider whether we are pursuing reconciliation.</p>",
+      "refs": [
+        "Matthew 18:15"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<blockquote>Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers.</blockquote>",
+      "refs": [
+        "Ephesians 4:29"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Communication",
+      "html": "<p>What am I attempting to accomplish through this conversation?</p><p>Do I want to understand, be understood, reconcile, or simply be proven right?</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, what practical things help us communicate when emotions are high?</p><ul><li>Listen before responding.</li><li>Address the matter instead of attacking character.</li><li>Choose the timing and manner that serve reconciliation.</li></ul><p>Scripture: James 1:19–20</p><p>Follow-up: How do we keep a difficult conversation from creating new offenses?</p><p>Return: Move from communication to consistency.</p></aside>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Consistency",
+      "html": "<blockquote>A friend loveth at all times, and a brother is born for adversity.</blockquote><p>Relationships are not established through moments alone. They are established through continual contribution. Sometimes we desire the depth of a relationship that we have never invested in. We want someone to be dependable toward us, but what have we demonstrated toward them?</p>",
+      "refs": [
+        "Proverbs 17:17"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Consistency",
+      "html": "<p><strong>Consistency is not constant availability. It is dependable character.</strong></p><p>There are different seasons of life. Marriage, children, ministry and other responsibilities affect the time we can give. We should communicate realistic commitments rather than making commitments we cannot sustain. Let your yea be yea and your nay be nay. Are we consistent when there is no immediate benefit to us?</p><p>Sometimes the offense we have experienced concerns an expectation that was never communicated. We have two people in the same relationship with two different understandings of what the relationship is. We must learn to establish clarity.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<p><strong>Clarity of intentions.</strong></p><p>What are we pursuing through this relationship? If one person is pursuing marriage and another is pursuing companionship, those are not the same intentions. We should not receive the benefits of a relationship under false assumptions.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<p><strong>Clarity of expectations.</strong></p><p>The expectations within marriage are not the same as those within a friendship. The responsibilities of a family member are not identical to the responsibilities of a spiritual leader. Not every relationship grants unrestricted access to every part of our lives.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<p><strong>Clarity of boundaries.</strong></p><p>Love does not mean unrestricted access. Jesus withdrew himself into the wilderness and prayed. There are responsibilities God has given us that require us to establish limitations. We must respect the boundaries of others as well as communicate our own.</p>",
+      "refs": []
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<blockquote>Bear ye one another’s burdens, and so fulfil the law of Christ.</blockquote>",
+      "refs": [
+        "Galatians 6:2"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<blockquote>For every man shall bear his own burden.</blockquote>",
+      "refs": [
+        "Galatians 6:5"
+      ]
+    },
+    {
+      "title": "II. Building Relationships Right / Clarity",
+      "html": "<p><strong>Clarity of responsibility.</strong></p><p>We are commanded to bear one another’s burdens, and we are also told that every man shall bear his own burden. Supporting someone is not the same as assuming every responsibility that belongs to them. We want to help people mature, not establish relationships that require perpetual dependence.</p><aside><strong>Optional Nigel invitation</strong><p>Nigel, how do we communicate expectations and boundaries without becoming selfish or indifferent?</p><ul><li>Communicate what you can faithfully commit to.</li><li>Respect the responsibilities of the other person.</li><li>Help people carry burdens without taking over their responsibility.</li></ul><p>Scripture: Galatians 6:2, 5</p><p>Follow-up: What expectation in a relationship needs to be communicated rather than assumed?</p><p>Return: Transition to interaction time.</p></aside><p>The objective is not simply to identify the principles of healthy relationships. The objective is to become people who are capable of building them.</p><p>We have considered two foundations: building real relationships, and building the right relationships right. I want to give us an opportunity now to consider how these principles apply to the circumstances we actually encounter.</p>",
+      "refs": []
+    },
+    {
+      "title": "Interaction Time",
+      "html": "<p>What is something concerning relationships that you understand differently now than you did before this session?</p><p>Invite a few responses before moving to the next discussion.</p><p>As we discuss, we are not going to expose individuals, settle personal disputes publicly, or disclose private circumstances involving people who are not here. We can disagree while demonstrating the very principles we have been discussing.</p>",
+      "refs": []
+    },
+    {
+      "title": "Interaction Time",
+      "html": "<p><strong>Speak to the principle, not against a person.</strong></p><p>Reserved for Eli’s final interaction activities, scenarios and moderated questions. Use the question bank and free-conversation control if needed.</p><p>You must be built for relationships. God is not simply concerned with the people we are in relationship with. He is concerned with the character, the understanding and the conduct we bring into those relationships.</p>",
+      "refs": []
+    },
+    {
+      "title": "Closing & Prayer",
+      "html": "<p><strong>Let us build real relationships. Let us build the right relationships. And let us build those relationships right.</strong></p><p>Closing prayer: ask God to address our own character, give us wisdom and humility, and help us to love, serve, restore and edify one another.</p>",
       "refs": []
     }
   ],
-  "verses": [],
-  "polls": [
+  "verses": [
     {
-      "id": "ad26-relationships-icebreaker",
-      "cueSlide": 6,
-      "question": "What is hardest to build in relationships?",
-      "options": [
-        "Trust",
-        "Communication",
-        "Consistency",
-        "Forgiveness"
-      ],
-      "anonymous": true
+      "ref": "Colossians 2:7",
+      "text": "Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving."
+    },
+    {
+      "ref": "Genesis 2:18",
+      "text": "And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him."
+    },
+    {
+      "ref": "Romans 12:4–5",
+      "text": "For as we have many members in one body, and all members have not the same office: So we, being many, are one body in Christ, and every one members one of another."
+    },
+    {
+      "ref": "Ephesians 4:16",
+      "text": "From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love."
+    },
+    {
+      "ref": "Proverbs 12:18",
+      "text": "There is that speaketh like the piercings of a sword: but the tongue of the wise is health."
+    },
+    {
+      "ref": "Ephesians 4:15",
+      "text": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:"
+    },
+    {
+      "ref": "James 1:22",
+      "text": "But be ye doers of the word, and not hearers only, deceiving your own selves."
+    },
+    {
+      "ref": "Proverbs 18:13",
+      "text": "He that answereth a matter before he heareth it, it is folly and shame unto him."
+    },
+    {
+      "ref": "Luke 16:10",
+      "text": "He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."
+    },
+    {
+      "ref": "Proverbs 11:13",
+      "text": "A talebearer revealeth secrets: but he that is of a faithful spirit concealeth the matter."
+    },
+    {
+      "ref": "1 Corinthians 13:1–3",
+      "text": "Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.\nAnd though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.\nAnd though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing."
+    },
+    {
+      "ref": "John 13:35",
+      "text": "By this shall all men know that ye are my disciples, if ye have love one to another."
+    },
+    {
+      "ref": "Proverbs 13:20",
+      "text": "He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."
+    },
+    {
+      "ref": "1 Corinthians 15:33",
+      "text": "Be not deceived: evil communications corrupt good manners."
+    },
+    {
+      "ref": "Romans 12:2",
+      "text": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."
+    },
+    {
+      "ref": "Philippians 2:5",
+      "text": "Let this mind be in you, which was also in Christ Jesus:"
+    },
+    {
+      "ref": "Proverbs 27:17",
+      "text": "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."
+    },
+    {
+      "ref": "Proverbs 27:6",
+      "text": "Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."
+    },
+    {
+      "ref": "Galatians 6:1",
+      "text": "Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted."
+    },
+    {
+      "ref": "Galatians 5:26",
+      "text": "Let us not be desirous of vain glory, provoking one another, envying one another."
+    },
+    {
+      "ref": "2 Corinthians 10:8",
+      "text": "For though I should boast somewhat more of our authority, which the Lord hath given us for edification, and not for your destruction, I should not be ashamed:"
+    },
+    {
+      "ref": "James 1:19–20",
+      "text": "Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."
+    },
+    {
+      "ref": "Proverbs 15:1",
+      "text": "A soft answer turneth away wrath: but grievous words stir up anger."
+    },
+    {
+      "ref": "Matthew 18:15",
+      "text": "Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother."
+    },
+    {
+      "ref": "Ephesians 4:29",
+      "text": "Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers."
+    },
+    {
+      "ref": "Proverbs 17:17",
+      "text": "A friend loveth at all times, and a brother is born for adversity."
+    },
+    {
+      "ref": "Galatians 6:2",
+      "text": "Bear ye one another’s burdens, and so fulfil the law of Christ."
+    },
+    {
+      "ref": "Galatians 6:5",
+      "text": "For every man shall bear his own burden."
     }
   ],
+  "polls": [],
   "prompts": []
 }
