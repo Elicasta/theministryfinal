@@ -34,7 +34,8 @@ test("theme-specific artwork routing and compatibility",async()=>{
  assert.throws(()=>parser(zip([...dark,...light.slice(1)])),/all 13/);
  assert.throws(()=>parser(zip([...dark,dark[0]])),/duplicate/);
  assert.match(player,/localArtwork\[artworkKey\(theme,name\)\]/);
- assert.match(player,/photoKeys\.every\(key=>localArtwork\[artworkKey\(theme,key\)\]\)/);
+ assert.match(player,/photoKeys\.every\(key=>hasArtwork\(theme,key\)\)/);
+ assert.match(player,/function hasArtwork\(mode,name\)\{return !!localArtwork\[artworkKey\(mode,name\)\]\|\|packagedArtwork\.has\(artworkKey\(mode,name\)\)/);
  assert.match(player,/LEGACY_ART_KEY/);
  assert.match(player,/function applyTheme\(\)[\s\S]*?applyArtwork\(\);/);
 });
