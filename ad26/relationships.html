@@ -5,168 +5,827 @@
 .nigel-guide .chapter{scroll-margin-top:160px}.nigel-guide .cue.nigel{margin:20px 0;background:color-mix(in srgb,var(--blue) 9%,var(--surface));border-left:4px solid var(--blue)}
 .nigel-guide .cue.nigel h3{font-size:1.35em}.nigel-guide .cue.nigel li{margin:8px 0}.nigel-guide .notes{font-size:var(--reading);line-height:1.55}.nigel-guide .verse-note{margin:14px 0;padding:12px 16px;border-left:2px solid var(--red);background:var(--bg)}.nigel-guide .verse-note b{display:block;color:var(--red);font-size:13px;letter-spacing:.06em}.nigel-guide details.eli-part{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:12px 16px}.nigel-guide summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}.nigel-guide summary::before{content:'＋';color:var(--muted)}.nigel-guide details[open]>summary::before{content:'−'}.nigel-guide .chapter.current{outline:2px solid var(--green);outline-offset:5px;border-radius:8px}.nigel-guide .cue.nigel.current{outline:2px solid var(--blue)}.nigel-guide .now{font-size:14px;color:var(--green);font-weight:700}.request-banner{margin:10px auto 0;max-width:1100px;padding:12px 16px;border:1px solid var(--blue);background:var(--surface);border-radius:10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.request-banner[hidden]{display:none}.pairing{max-width:700px;margin:8vh auto;padding:28px;line-height:1.5}.pairing input{width:100%;margin:8px 0 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.mark-section{margin:0 0 14px}.pair-note{font-size:13px;color:var(--muted)}
 </style></head><body><div id="app"><p style="padding:24px">Loading Built for Relationships…</p></div><script>// Teaching manuscript: Eli leads; Nigel invitations do not advance the lesson.
-const P=(text)=>({type:'p',text});
-const K=(text,sub='')=>({type:'key',text,sub});
-const S=(ref,text)=>({type:'scripture',ref,text});
-const N=(title,ask,points,ref,follow,returnTo)=>({type:'nigel',title,ask,points,ref,follow,returnTo});
-const Q=(text,follow='')=>({type:'question',text,follow});
-const sections=[
-{id:'opening',title:'Introduction',minutes:10,blocks:[
-S('Colossians 2:7','Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving.'),
-P('Throughout this weekend, we are discussing what it means to be established. What we are built upon, what we are being built into, and what we are being built for. And this morning, I want us to consider something that is not secondary to our development as believers: we must be built for relationships.'),
-K('You must be built for relationships.'),
-P('We desire to be understood, but have we learned to understand? We desire to be trusted, but have we developed the character that can be trusted? We desire to be loved, but have we learned to love? We desire relationships that can withstand difficult circumstances, but have we developed the maturity to sustain them when those circumstances come?'),
-P('It is possible to desire something that we are not yet prepared to sustain. We often concern ourselves with finding the right people without concerning ourselves with becoming the right person. And I want to establish two things that I believe will help us examine the way we relate to one another.'),
-K('You must build real relationships.','Away with surface-level relationships.'),
-K('You must not just build the right relationships. You must build relationships right.'),
-N('What makes a relationship real?','Nigel, when you think about the relationships people desire, what do you think we tend to overlook about ourselves?', ['The difference between wanting connection and being prepared for it.','What we expect to receive versus what we are prepared to give.','How maturity affects our capacity to relate.'],'Colossians 2:7','What would it look like to prepare ourselves for the relationships we desire?','Establish why relationships are part of God’s design.'),
-P('Before we get into what those principles mean, I want to establish why this matters biblically. Because we are not just talking about becoming better at getting along with people.') ]},
-{id:'foundation',title:'Biblical Foundation',minutes:15,blocks:[
-S('Genesis 2:18','And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him.'),
-P('It is interesting that this statement is made before the fall. The immediate context concerns the creation of woman and marriage, but the need for relationship is not introduced as a consequence of sin. I am not saying that everyone must be married to be complete. I am saying that God did not design us to live in isolation from one another.'),
-S('Romans 12:4–5','For as we have many members in one body, and all members have not the same office: So we, being many, are one body in Christ, and every one members one of another.'),
-P('Consider the number of things that we are commanded to do toward one another. Love one another. Bear one another’s burdens. Forgive one another. Comfort one another. Exhort one another. Serve one another. There are aspects of our spiritual maturity that cannot be fully expressed in isolation because they require another person.'),
-S('Ephesians 4:16','From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love.'),
-P('Notice that the body grows through that which every joint supplies. We are not merely positioned in the body to receive from it. We are positioned in the body to supply something to it. God is building us to serve, strengthen, encourage and edify one another.'),
-K('We are not only built to receive. We are built to supply.'),
-N('Members one of another','Nigel, what does that interdependence look like practically in the church?', ['Participation versus merely attending.','Receiving from others and supplying what God has given us.','Why isolation can conceal areas in which we need to mature.'],'Ephesians 4:16','What are we contributing to the people around us?','Introduce the first foundation: real relationships.'),
-P('So when we consider relationships, I want us to move away from the surface. I want us to examine what we are actually building.') ]},
-{id:'honesty',title:'I. Real Relationships / True Honesty',minutes:12,blocks:[
-P('It is possible to have contact with someone without having a real relationship with them. You can speak to someone every day and still not be known by them. You can live in the same household and become strangers to one another. You can become so concerned with preserving the appearance of a relationship that you never address the condition of the relationship.'),
-K('Real relationships are built on true honesty, true trust and true love.'),
-P('I want us to consider what it actually means to be honest. Because I think sometimes we have reduced honesty to the absence of a lie. And while the absence of a lie is certainly necessary, biblical honesty demands more of us than that.'),
-K('You can be honest and still be deceptive.'),
-P('There is a difference between saying something that is true and presenting something truthfully. If I selectively communicate the facts of a situation in such a way that you arrive at a conclusion that favors me, have I really been honest with you? Consider Ananias and Sapphira in Acts 5. The issue was not simply the amount they gave, but the false impression they presented. What was I attempting to accomplish through the information I gave you? Was I trying to communicate the truth, or was I trying to control your perception?'),
-N('Honesty versus truthfulness','Nigel, how do we distinguish between being factually correct and actually being truthful?', ['Selective facts can produce a misleading impression.','Intention matters: informing someone versus managing their perception.','How protecting our image can distort what we communicate.'],'Acts 5:3–4','What does it cost us to present the whole truth fairly?','Move from deceptive honesty to hurtful honesty.'),
-K('You can be honest and still hurt someone.'),
-S('Proverbs 12:18','There is that speaketh like the piercings of a sword: but the tongue of the wise is health.'),
-S('Ephesians 4:15','But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:'),
-P('Paul does not present truth and love as two opposing principles. He presents them as principles that must operate together. Sometimes the truth will hurt. But there is a difference between communicating a difficult truth in love and using the truth as an instrument to hurt someone. What is my objective in communicating it? Is it to help them, or is it to make them feel what I feel?'),
-K('You can be honest and still remain unchanged.'),
-P('We have become quite comfortable acknowledging things about ourselves. I know I am impatient. I know I have a temper. I know I do not communicate well. But what have I done about it? If my acknowledgment becomes the reason you are expected to tolerate my behavior, then my honesty has become an excuse rather than a step toward change.'),
-S('James 1:22','But be ye doers of the word, and not hearers only, deceiving your own selves.'),
-K('Self-awareness is not a substitute for repentance.'),
-N('Honesty without change','Nigel, how can we tell when acknowledging a deficiency has become an excuse for it?', ['Recognizing a problem versus taking responsibility.','Confession versus repentance.','What genuine change looks like over time.'],'James 1:22','What does accountability look like after we admit a problem?','Return to honesty and the desire to be right.'),
-P('And there is another difficulty I want us to consider. How do we balance our desire to be honest with our desire to be right? Two people can be sincere in describing an experience and still arrive at different conclusions. Your honesty about your intentions does not invalidate another person’s experience. And their honesty about their experience does not necessarily establish that your intentions were wrong.'),
-K('Distinguish what happened, what we experienced, what we intended, and what we concluded.'),
-S('Proverbs 18:13','He that answereth a matter before he heareth it, it is folly and shame unto him.'),
-Q('How can we acknowledge someone’s experience without necessarily agreeing with their interpretation of what happened?','Are we attempting to understand the truth or to prove that we are right?'),
-P('The objective of biblical honesty is not to establish that I am right. It is to walk in truth. And that kind of honesty is essential to the next thing we must build.') ]},
-{id:'trust',title:'I. Real Relationships / True Trust',minutes:11,blocks:[
-K('Trust must be built. Trust can be broken. Trust must be protected.'),
-P('Sometimes we expect trust to be given simply because of the relationship we occupy. But trust is built through what we demonstrate. It is built in the small things, the commitments we keep, the way we handle information, the consistency between what we say and what we do.'),
-S('Luke 16:10','He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much.'),
-P('We must also understand that trust can be broken. I do not believe trust requires perfection. If it did, none of us could have a relationship in which trust exists. But the way we respond to our mistakes tells people something about our character. Sometimes what breaks trust is not simply the original mistake, but everything we do afterward to avoid taking responsibility for that mistake.'),
-N('Mistakes and trust','Nigel, can someone make a mistake and actually strengthen trust by how they respond to it?', ['Ownership rather than concealment or blame.','A sincere apology accompanied by changed conduct.','Distinguishing an isolated failure from a recurring pattern.'],'Luke 16:10','What evidence would help someone begin to trust again?','Trust must be protected.'),
-P('And trust must be protected. When someone trusts you enough to become vulnerable with you, what do you do with that vulnerability? Do you use it against them when you are offended? Do you communicate it to someone who has no business knowing it?'),
-S('Proverbs 11:13','A talebearer revealeth secrets: but he that is of a faithful spirit concealeth the matter.'),
-P('Protecting confidence does not mean concealing abuse or danger. It means we do not treat another person’s vulnerability as material for gossip, leverage or retaliation. Sometimes protecting a relationship requires having a difficult conversation rather than avoiding it.'),
-P('We must distinguish between forgiveness and restored trust. Forgiveness is not permission to avoid the work of rebuilding what has been damaged. Restoration requires honesty, faithfulness, accountability and time. We should never use another person’s obligation to forgive as a way to escape our own responsibility to change.'),
-K('Forgiveness does not eliminate our responsibility to rebuild trust.'),
-Q('What is the difference between a mistake that we can work through and a pattern that we must address?','How do we demonstrate that we are becoming trustworthy?'),
-P('And if we are going to build relationships on honesty and trust, we must understand the nature of love.') ]},
-{id:'love',title:'I. Real Relationships / True Love',minutes:12,blocks:[
-S('1 Corinthians 13:1–3','Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.\nAnd though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.\nAnd though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing.'),
-P('Paul takes some of the things that we would associate with extraordinary spiritual accomplishment and tells us what they amount to in the absence of love. I want us to consider love not merely by the things it refuses to do, but by the conduct it produces in us. This is an expanded biblical rendering of the principles in 1 Corinthians 13:4–8, drawing on other passages of Scripture. It is not a Bible translation.'),
-{type:'reading',title:'Corinthians in Reverse',text:`4 Love is not impatient or unkind; it is slow to anger and responds with a gentle answer. Love rejoices with those who rejoice and lets another man's lips praise its accomplishments. Love does not seek the highest seat but willingly takes the lowest.
-5 Love treats others as it would want to be treated. It makes room for the desires of others, looking not only to its own interests but also to theirs. Love seeks to serve rather than to be served. It is quick to hear, slow to speak, and slow to anger. It considers it an honor to overlook an offense and forgives others as it has been forgiven.
-6 Love does not call evil good or good evil. It grieves over wrongdoing and does not rejoice even when its enemy falls. It refuses to celebrate falsehood but finds its joy in what is right and true.
-7 Love carries the burdens of others and does not abandon them when those burdens become heavy. It does not assume the worst but is willing to hear before passing judgment. It rejoices in hope, remains patient in tribulation, and does not grow weary in doing good. It loves at all times, even in adversity.
-8 Love does not expire. It remains faithful unto the end`},
-Q('If we removed the word love from this passage and replaced it with your name, how much of it would still be true?','Allow a quiet moment for personal examination.'),
-P('I am not asking you to replace the word love with your spouse’s name, or the name of the friend who offended you. I am asking you to replace it with yours. Can I rejoice when someone receives the thing I have been praying for? Can I consider it an honor to overlook an offense? Can I make room for the desires of another person when it inconveniences me? Can I love someone while refusing to approve of what is wrong? Love does not demand that we abandon wise boundaries.'),
-S('John 13:35','By this shall all men know that ye are my disciples, if ye have love one to another.'),
-N('Love when it is difficult','Nigel, what do you think reveals the condition of our love when a relationship becomes difficult?', ['Love is demonstrated in conduct, not only affection.','Disagreement and correction without retaliation.','Loving people without approving wrongdoing or abandoning boundaries.'],'John 13:35','Which part of this rendering is most challenging to live out?','Transition from real relationships to right relationships.'),
-P('We must be built for real relationships. But I want us to consider something else. The fact that someone is sincere toward us does not necessarily mean they should occupy every place of influence in our lives. And the fact that someone is the right person to relate to does not necessarily mean we are relating to them rightly.') ]},
-{id:'influence',title:'II. Right Relationships / Right Influence',minutes:8,blocks:[
-K('You must not just build the right relationships. You must build relationships right.'),
-P('There are two different matters here. We must be able to identify the right relationships, and we must understand how to build those relationships right. I want us to consider three things that the right relationships will bring into our lives: right influence, right mindset, and the revelation of our deficiencies.'),
-S('Proverbs 13:20','He that walketh with wise men shall be wise: but a companion of fools shall be destroyed.'),
-P('Notice that this passage does not simply describe the people we are walking with. It describes what happens to us as a consequence of walking with them. We begin to normalize certain behaviors, desires, and ways of thinking.'),
-K('Who influences you? Is it right?'),
-P('I am not asking who you know. I am asking whose words carry weight with you, whose approval matters to you, whose example influences your decisions.'),
-K('Who do they influence? Is their sphere moving in the right direction?'),
-P('What is being produced in the people around them? Maturity? Faithfulness? Responsibility? Or dependence on their approval? Jesus associated with sinners; we are not speaking about refusing to relate to those who need the Lord. We are speaking about discerning whose influence we allow to shape us.'),
-K('What do they influence you to do? Is it right?'),
-S('1 Corinthians 15:33','Be not deceived: evil communications corrupt good manners.'),
-P('What do you find yourself pursuing, abandoning or tolerating because of that relationship? Are your convictions strengthened or weakened?'),
-K('Why are you in relationship with them?'),
-N('Discernment of influence','Nigel, how can we distinguish between being around people and actually allowing them to shape our direction?', ['Whose opinion changes our decisions?','What fruit is produced in their sphere?','Being available to others without surrendering discernment.'],'Proverbs 13:20','What kind of influence are we becoming for other people?','Right relationships also affect how we think.'),
-P('The questions are not simply about identifying bad people. They are about examining the direction of the relationship. And influence is closely connected to the next matter: mindset.') ]},
-{id:'mindset',title:'II. Right Relationships / Right Mindset',minutes:6,blocks:[
-S('Romans 12:2','And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.'),
-P('Consider the conversations we have concerning marriage, ministry, authority, finances or offense. Have you ever entered a conversation content with something and left it dissatisfied? Not because your circumstances changed, but because the way you were encouraged to think about your circumstances changed?'),
-K('What mindset do the people you are in relationship with have?'),
-K('How do you think when they are around?'),
-K('Are you maturing?'),
-P('Are you becoming more discerning, teachable, responsible and Christlike? Or are you becoming more suspicious, ambitious, competitive and dissatisfied? The right mindset is not simply the mindset of a successful person. We are commanded to have the mind of Christ.'),
-S('Philippians 2:5','Let this mind be in you, which was also in Christ Jesus:'),
-Q('What changes in the way you think when you spend time with certain people?','Does that change help you mature in Christ?') ]},
-{id:'deficiencies',title:'II. Right Relationships / Deficiencies',minutes:7,blocks:[
-K('The right relationships will expose your deficiencies.'),
-K('The right relationships will challenge your deficiencies.'),
-K('The right relationships will help you address your deficiencies.'),
-S('Proverbs 27:17','Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.'),
-S('Proverbs 27:6','Faithful are the wounds of a friend; but the kisses of an enemy are deceitful.'),
-P('Sometimes we interpret affirmation as love and correction as the absence of love. But Scripture tells us that the wounds of a friend can be faithful and the kisses of an enemy deceitful. A relationship in which I am never challenged may not be doing for me what I think it is doing.'),
-S('Galatians 6:1','Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted.'),
-P('Notice the objective: restore. Notice the disposition: meekness. Notice the warning: considering thyself. The objective is not to establish my superiority over you. The objective is not to humiliate you or expose you. The objective is to help you address the deficiency.'),
-N('Correction that restores','Nigel, what separates correction that helps someone mature from correction that merely makes them feel inadequate?', ['The objective is restoration rather than superiority.','Meekness and awareness of our own deficiencies.','Practical support after identifying the problem.'],'Galatians 6:1','What responsibility do we have after we expose a deficiency?','Right relationships can still be built wrong.'),
-P('But here is where I want us to be careful. We can identify some of the right qualities in a relationship and still build that relationship wrongly.') ]},
-{id:'wrong',title:'II. Right Relationships Built Wrong',minutes:9,blocks:[
-K('Right influence, wrong intentions.'),
-P('The individual may have the right influence, but our intentions in pursuing that individual may be wrong. Am I pursuing a relationship or am I pursuing access? Am I interested in the person, or am I interested in the connections, position and opportunities the person can provide? If those things were removed, would I still want the relationship? James 2 warns us about partiality. Greed, ego, ambition and the love of this world can corrupt our intentions even when the sphere of influence is right.'),
-N('Mentorship versus access','Nigel, how do we distinguish genuinely desiring mentorship from desiring access to someone’s influence?', ['Value the person beyond the opportunity.','Receive correction, not only endorsement.','Examine what happens when there is no personal advantage.'],'James 2:1','Would the relationship still matter if it did not advance our plans?','Move to right mindset, wrong disposition.'),
-K('Right mindset, wrong disposition.'),
-P('I can surround myself with people who have the right mindset and still respond to their progress with the wrong disposition. Rather than learning from them, I begin comparing myself to them. Rather than rejoicing with them, I become envious or jealous. Rather than allowing their growth to encourage mine, I become dissatisfied with the process God has me in.'),
-S('Galatians 5:26','Let us not be desirous of vain glory, provoking one another, envying one another.'),
-K('Revealing deficiencies without restoration.'),
-P('There are relationships that continually reveal deficiencies but never help the individual address them. The person is constantly reminded of what is wrong with them. Their inadequacy becomes a means of keeping them dependent. We must distinguish accountability from emotional abuse, discipleship from coercive control, and correction from humiliation.'),
-S('2 Corinthians 10:8','For though I should boast somewhat more of our authority, which the Lord hath given us for edification, and not for your destruction, I should not be ashamed:'),
-P('When fear, dependency and humiliation become the means by which a relationship is sustained, growth is stunted. Enduring abuse is not a measure of maturity. Harmful situations may require intervention, boundaries or distance. Authority is given for edification, not destruction.'),
-Q('What is the difference between a relationship that challenges us and one that keeps us dependent?','What fruit should genuine correction produce?'),
-P('So it is not enough to identify the right relationships. We must concern ourselves with building relationships right.') ]},
-{id:'communication',title:'II. Building Relationships Right / Communication',minutes:6,blocks:[
-K('Communication. Consistency. Clarity.'),
-S('James 1:19–20','Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God.'),
-P('Notice the order. Swift to hear, slow to speak, slow to wrath. How often do we reverse that order? We become angry, we speak, and then we may or may not listen. Are we listening to understand the individual, or are we listening for an opportunity to respond?'),
-S('Proverbs 15:1','A soft answer turneth away wrath: but grievous words stir up anger.'),
-P('Consider the manner in which we communicate. We are discussing one issue, and now we have introduced five other issues. We begin addressing the character of the person instead of the matter at hand.'),
-K('We must be careful not to create more things that require reconciliation while attempting to reconcile.'),
-S('Matthew 18:15','Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother.'),
-P('The objective is to gain your brother. Why is it that sometimes the last person to hear about the offense is the person who offended us? Seeking wise counsel is not the same as gossip, and no one is required to confront an abusive person privately or unsafely. But where direct conversation is appropriate, we must consider whether we are pursuing reconciliation.'),
-S('Ephesians 4:29','Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers.'),
-Q('What am I attempting to accomplish through this conversation?','Do I want to understand, be understood, reconcile, or simply be proven right?'),
-N('Communication in conflict','Nigel, what practical things help us communicate when emotions are high?', ['Listen before responding.','Address the matter instead of attacking character.','Choose the timing and manner that serve reconciliation.'],'James 1:19–20','How do we keep a difficult conversation from creating new offenses?','Move from communication to consistency.') ]},
-{id:'consistency',title:'II. Building Relationships Right / Consistency',minutes:4,blocks:[
-S('Proverbs 17:17','A friend loveth at all times, and a brother is born for adversity.'),
-P('Relationships are not established through moments alone. They are established through continual contribution. Sometimes we desire the depth of a relationship that we have never invested in. We want someone to be dependable toward us, but what have we demonstrated toward them?'),
-K('Consistency is not constant availability. It is dependable character.'),
-P('There are different seasons of life. Marriage, children, ministry and other responsibilities affect the time we can give. We should communicate realistic commitments rather than making commitments we cannot sustain. Let your yea be yea and your nay be nay. Are we consistent when there is no immediate benefit to us?') ]},
-{id:'clarity',title:'II. Building Relationships Right / Clarity',minutes:5,blocks:[
-P('Sometimes the offense we have experienced concerns an expectation that was never communicated. We have two people in the same relationship with two different understandings of what the relationship is. We must learn to establish clarity.'),
-K('Clarity of intentions.'),
-P('What are we pursuing through this relationship? If one person is pursuing marriage and another is pursuing companionship, those are not the same intentions. We should not receive the benefits of a relationship under false assumptions.'),
-K('Clarity of expectations.'),
-P('The expectations within marriage are not the same as those within a friendship. The responsibilities of a family member are not identical to the responsibilities of a spiritual leader. Not every relationship grants unrestricted access to every part of our lives.'),
-K('Clarity of boundaries.'),
-P('Love does not mean unrestricted access. Jesus withdrew himself into the wilderness and prayed. There are responsibilities God has given us that require us to establish limitations. We must respect the boundaries of others as well as communicate our own.'),
-S('Galatians 6:2','Bear ye one another’s burdens, and so fulfil the law of Christ.'),
-S('Galatians 6:5','For every man shall bear his own burden.'),
-K('Clarity of responsibility.'),
-P('We are commanded to bear one another’s burdens, and we are also told that every man shall bear his own burden. Supporting someone is not the same as assuming every responsibility that belongs to them. We want to help people mature, not establish relationships that require perpetual dependence.'),
-N('Expectations and boundaries','Nigel, how do we communicate expectations and boundaries without becoming selfish or indifferent?', ['Communicate what you can faithfully commit to.','Respect the responsibilities of the other person.','Help people carry burdens without taking over their responsibility.'],'Galatians 6:2, 5','What expectation in a relationship needs to be communicated rather than assumed?','Transition to interaction time.'),
-P('The objective is not simply to identify the principles of healthy relationships. The objective is to become people who are capable of building them.') ]},
-{id:'interaction',title:'Interaction Time',minutes:40,blocks:[
-P('We have considered two foundations: building real relationships, and building the right relationships right. I want to give us an opportunity now to consider how these principles apply to the circumstances we actually encounter.'),
-Q('What is something concerning relationships that you understand differently now than you did before this session?','Invite a few responses before moving to the next discussion.'),
-P('As we discuss, we are not going to expose individuals, settle personal disputes publicly, or disclose private circumstances involving people who are not here. We can disagree while demonstrating the very principles we have been discussing.'),
-K('Speak to the principle, not against a person.'),
-{type:'reserved',text:'Reserved for Eli’s final interaction activities, scenarios and moderated questions. Use the question bank and free-conversation control if needed.'}]},
-{id:'closing',title:'Closing & Prayer',minutes:5,blocks:[
-P('You must be built for relationships. God is not simply concerned with the people we are in relationship with. He is concerned with the character, the understanding and the conduct we bring into those relationships.'),
-K('Let us build real relationships. Let us build the right relationships. And let us build those relationships right.'),
-P('Closing prayer: ask God to address our own character, give us wisdom and humility, and help us to love, serve, restore and edify one another.')]}
+const sections = [
+  {
+    "id": "opening",
+    "title": "Introduction",
+    "minutes": 10,
+    "blocks": [
+      {
+        "type": "scripture",
+        "ref": "Colossians 2:7",
+        "text": "Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving."
+      },
+      {
+        "type": "p",
+        "text": "Throughout this weekend, we are discussing what it means to be established. What we are built upon, what we are being built into, and what we are being built for. And this morning, I want us to consider something that is not secondary to our development as believers: we must be built for relationships. I am speaking about relationships in general: the husband and wife, the parent and child, siblings, friends, the people we work with, the people we serve with, and the people we encounter in everyday life. Not all of those relationships have the same responsibilities or require the same degree of closeness, but the character we bring into them matters."
+      },
+      {
+        "type": "key",
+        "text": "You must be built for relationships.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "We desire to be understood, but have we learned to understand? We desire to be trusted, but have we developed the character that can be trusted? We desire to be loved, but have we learned to love? We desire relationships that can withstand difficult circumstances, but have we developed the maturity to sustain them when those circumstances come?"
+      },
+      {
+        "type": "p",
+        "text": "It is possible to desire something that we are not yet prepared to sustain. We often concern ourselves with finding the right people without concerning ourselves with becoming the right person. And I want to establish two things that I believe will help us examine the way we relate to one another. We can be excellent at our profession and difficult to work with. We can be faithful in public responsibilities and neglect the people in our own home. We can desire close friendships while never making room for anyone else. I want us to examine ourselves in each of those areas."
+      },
+      {
+        "type": "key",
+        "text": "You must build real relationships.",
+        "sub": "Away with surface-level relationships."
+      },
+      {
+        "type": "key",
+        "text": "You must not just build the right relationships. You must build relationships right.",
+        "sub": ""
+      },
+      {
+        "type": "nigel",
+        "title": "What makes a relationship real?",
+        "ask": "Nigel, when you think about the relationships people desire, what do you think we tend to overlook about ourselves?",
+        "points": [
+          "The difference between wanting connection and being prepared for it.",
+          "What we expect to receive versus what we are prepared to give.",
+          "How maturity affects our capacity to relate."
+        ],
+        "ref": "Colossians 2:7",
+        "follow": "What would it look like to prepare ourselves for the relationships we desire?",
+        "returnTo": "Establish why relationships are part of God’s design."
+      },
+      {
+        "type": "p",
+        "text": "Before we get into what those principles mean, I want to establish why this matters biblically. Because we are not just talking about becoming better at getting along with people."
+      }
+    ]
+  },
+  {
+    "id": "foundation",
+    "title": "Biblical Foundation",
+    "minutes": 15,
+    "blocks": [
+      {
+        "type": "scripture",
+        "ref": "Genesis 2:18",
+        "text": "And the LORD God said, It is not good that the man should be alone; I will make him an help meet for him."
+      },
+      {
+        "type": "p",
+        "text": "It is interesting that this statement is made before the fall. The immediate context concerns the creation of woman and marriage, but the need for relationship is not introduced as a consequence of sin. I am not saying that everyone must be married to be complete. I am saying that God did not design us to live in isolation from one another."
+      },
+      {
+        "type": "scripture",
+        "ref": "Romans 12:4–5",
+        "text": "For as we have many members in one body, and all members have not the same office: So we, being many, are one body in Christ, and every one members one of another."
+      },
+      {
+        "type": "p",
+        "text": "Consider the number of things that we are commanded to do toward one another. Love one another. Bear one another’s burdens. Forgive one another. Comfort one another. Exhort one another. Serve one another. There are aspects of our spiritual maturity that cannot be fully expressed in isolation because they require another person. Patience is learned when the people around us inconvenience us. Forgiveness becomes more than a principle when a family member disappoints us. Service becomes more than a word when a coworker or a neighbor needs help."
+      },
+      {
+        "type": "scripture",
+        "ref": "Ephesians 4:16",
+        "text": "From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love."
+      },
+      {
+        "type": "p",
+        "text": "Notice that the body grows through that which every joint supplies. We are not merely positioned in the body to receive from it. We are positioned in the body to supply something to it. God is building us to serve, strengthen, encourage and edify one another. Paul is speaking specifically of the body of Christ. But consider the character that is being formed in us through that body. It should not remain inside the church building. It should be evident in how we relate to our spouse, our children, our friends and the people we work with."
+      },
+      {
+        "type": "key",
+        "text": "We are not only built to receive. We are built to supply.",
+        "sub": ""
+      },
+      {
+        "type": "nigel",
+        "title": "Receiving and contributing",
+        "ask": "Nigel, what does that principle of receiving and contributing look like in the relationships we have every day, including our families, friendships, workplaces and church?",
+        "points": [
+          "Relationships cannot consist only of what we receive.",
+          "Notice what others need and what we can faithfully contribute.",
+          "Isolation can conceal areas in which we need to mature."
+        ],
+        "ref": "Ephesians 4:16",
+        "follow": "What are we contributing to the people around us?",
+        "returnTo": "Introduce the first foundation: real relationships."
+      },
+      {
+        "type": "p",
+        "text": "So when we consider relationships, I want us to move away from the surface. I want us to examine what we are actually building."
+      }
+    ]
+  },
+  {
+    "id": "honesty",
+    "title": "I. Real Relationships / True Honesty",
+    "minutes": 12,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "It is possible to have contact with someone without having a real relationship with them. You can speak to someone every day and still not be known by them. You can live in the same household and become strangers to one another. You can become so concerned with preserving the appearance of a relationship that you never address the condition of the relationship. A married couple can communicate about bills, appointments and children without ever communicating about the condition of their marriage. A parent can know a child's schedule without knowing what that child is struggling with. We can work alongside someone for years and still treat them as nothing more than the role they occupy. Depth will differ according to the relationship; genuine respect and care should not."
+      },
+      {
+        "type": "key",
+        "text": "Real relationships are built on true honesty, true trust and true love.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "I want us to consider what it actually means to be honest. Because I think sometimes we have reduced honesty to the absence of a lie. And while the absence of a lie is certainly necessary, biblical honesty demands more of us than that."
+      },
+      {
+        "type": "key",
+        "text": "You can be honest and still be deceptive.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "There is a difference between saying something that is true and presenting something truthfully. If I selectively communicate the facts of a situation in such a way that you arrive at a conclusion that favors me, have I really been honest with you? Consider Ananias and Sapphira in Acts 5. The issue was not simply the amount they gave, but the false impression they presented. What was I attempting to accomplish through the information I gave you? Was I trying to communicate the truth, or was I trying to control your perception? Suppose I tell my spouse, 'I told you I would be late,' but fail to mention that I gave the message after the plans had already been disrupted. Or I explain to my supervisor what a coworker did without mentioning my contribution to the problem. The facts I chose may be true. But have I represented the situation truthfully?"
+      },
+      {
+        "type": "nigel",
+        "title": "Honesty versus truthfulness",
+        "ask": "Nigel, how do we distinguish between being factually correct and actually being truthful?",
+        "points": [
+          "Selective facts can produce a misleading impression.",
+          "Intention matters: informing someone versus managing their perception.",
+          "How protecting our image can distort what we communicate."
+        ],
+        "ref": "Acts 5:3–4",
+        "follow": "What does it cost us to present the whole truth fairly?",
+        "returnTo": "Move from deceptive honesty to hurtful honesty."
+      },
+      {
+        "type": "key",
+        "text": "You can be honest and still hurt someone.",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 12:18",
+        "text": "There is that speaketh like the piercings of a sword: but the tongue of the wise is health."
+      },
+      {
+        "type": "scripture",
+        "ref": "Ephesians 4:15",
+        "text": "But speaking the truth in love, may grow up into him in all things, which is the head, even Christ:"
+      },
+      {
+        "type": "p",
+        "text": "Paul does not present truth and love as two opposing principles. He presents them as principles that must operate together. Sometimes the truth will hurt. But there is a difference between communicating a difficult truth in love and using the truth as an instrument to hurt someone. What is my objective in communicating it? Is it to help them, or is it to make them feel what I feel? A parent may need to correct a child, but correction does not require embarrassing that child in front of others. A supervisor may need to address poor performance, but that does not give the supervisor permission to degrade the employee. A spouse can express disappointment without attacking the other person's worth."
+      },
+      {
+        "type": "key",
+        "text": "You can be honest and still remain unchanged.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "We have become quite comfortable acknowledging things about ourselves. I know I am impatient. I know I have a temper. I know I do not communicate well. But what have I done about it? If my acknowledgment becomes the reason you are expected to tolerate my behavior, then my honesty has become an excuse rather than a step toward change. If I repeatedly raise my voice at home and say, 'You know I get upset easily,' I have told you something about myself. I have not yet demonstrated that I am addressing it. What would it look like for me to apologize, learn to pause before responding, and actually practice a different response?"
+      },
+      {
+        "type": "scripture",
+        "ref": "James 1:22",
+        "text": "But be ye doers of the word, and not hearers only, deceiving your own selves."
+      },
+      {
+        "type": "key",
+        "text": "Self-awareness is not a substitute for repentance.",
+        "sub": ""
+      },
+      {
+        "type": "nigel",
+        "title": "Honesty without change",
+        "ask": "Nigel, how can we tell when acknowledging a deficiency has become an excuse for it?",
+        "points": [
+          "Recognizing a problem versus taking responsibility.",
+          "Confession versus repentance.",
+          "What genuine change looks like over time."
+        ],
+        "ref": "James 1:22",
+        "follow": "What does accountability look like after we admit a problem?",
+        "returnTo": "Return to honesty and the desire to be right."
+      },
+      {
+        "type": "p",
+        "text": "And there is another difficulty I want us to consider. How do we balance our desire to be honest with our desire to be right? Two people can be sincere in describing an experience and still arrive at different conclusions. Your honesty about your intentions does not invalidate another person’s experience. And their honesty about their experience does not necessarily establish that your intentions were wrong. Suppose a friend did not respond to your message. They may honestly say they were overwhelmed, and you may honestly say you felt forgotten. We do not have to deny the feeling in order to examine the conclusion. Nor do we have to accuse the friend of indifference in order to explain the effect their silence had on us."
+      },
+      {
+        "type": "key",
+        "text": "Distinguish what happened, what we experienced, what we intended, and what we concluded.",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 18:13",
+        "text": "He that answereth a matter before he heareth it, it is folly and shame unto him."
+      },
+      {
+        "type": "question",
+        "text": "How can we acknowledge someone’s experience without necessarily agreeing with their interpretation of what happened?",
+        "follow": "Are we attempting to understand the truth or to prove that we are right?"
+      },
+      {
+        "type": "p",
+        "text": "The objective of biblical honesty is not to establish that I am right. It is to walk in truth. And that kind of honesty is essential to the next thing we must build."
+      }
+    ]
+  },
+  {
+    "id": "trust",
+    "title": "I. Real Relationships / True Trust",
+    "minutes": 11,
+    "blocks": [
+      {
+        "type": "key",
+        "text": "Trust must be built. Trust can be broken. Trust must be protected.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "Sometimes we expect trust to be given simply because of the relationship we occupy. But trust is built through what we demonstrate. It is built in the small things, the commitments we keep, the way we handle information, the consistency between what we say and what we do. A child learns whether a parent will keep a promise. A spouse learns whether difficult financial matters will be communicated honestly. A coworker learns whether we will complete what we agreed to complete. In each case, trust is not produced merely by asking for it."
+      },
+      {
+        "type": "scripture",
+        "ref": "Luke 16:10",
+        "text": "He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."
+      },
+      {
+        "type": "p",
+        "text": "We must also understand that trust can be broken. I do not believe trust requires perfection. If it did, none of us could have a relationship in which trust exists. But the way we respond to our mistakes tells people something about our character. Sometimes what breaks trust is not simply the original mistake, but everything we do afterward to avoid taking responsibility for that mistake. Imagine we committed to picking up our child or completing a project for a colleague and failed to do so. We can conceal the failure and shift the blame, or acknowledge what happened, make the necessary repair and establish a more dependable way of following through. How we respond matters."
+      },
+      {
+        "type": "nigel",
+        "title": "Mistakes and trust",
+        "ask": "Nigel, can someone make a mistake and actually strengthen trust by how they respond to it?",
+        "points": [
+          "Ownership rather than concealment or blame.",
+          "A sincere apology accompanied by changed conduct.",
+          "Distinguishing an isolated failure from a recurring pattern."
+        ],
+        "ref": "Luke 16:10",
+        "follow": "What evidence would help someone begin to trust again?",
+        "returnTo": "Trust must be protected."
+      },
+      {
+        "type": "p",
+        "text": "And trust must be protected. When someone trusts you enough to become vulnerable with you, what do you do with that vulnerability? Do you use it against them when you are offended? Do you communicate it to someone who has no business knowing it? A spouse's insecurity is not ammunition for the next argument. A friend's personal struggle is not a story to tell for entertainment. An employee's confidential situation is not material for workplace gossip. What has been entrusted to us carries responsibility."
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 11:13",
+        "text": "A talebearer revealeth secrets: but he that is of a faithful spirit concealeth the matter."
+      },
+      {
+        "type": "p",
+        "text": "Protecting confidence does not mean concealing abuse or danger. It means we do not treat another person’s vulnerability as material for gossip, leverage or retaliation. Sometimes protecting a relationship requires having a difficult conversation rather than avoiding it."
+      },
+      {
+        "type": "p",
+        "text": "We must distinguish between forgiveness and restored trust. Forgiveness is not permission to avoid the work of rebuilding what has been damaged. Restoration requires honesty, faithfulness, accountability and time. We should never use another person’s obligation to forgive as a way to escape our own responsibility to change. A family member can forgive repeated financial dishonesty without immediately granting access to their finances. A supervisor can respond graciously to a mistake while requiring appropriate accountability. Forgiveness and renewed access are not identical."
+      },
+      {
+        "type": "key",
+        "text": "Forgiveness does not eliminate our responsibility to rebuild trust.",
+        "sub": ""
+      },
+      {
+        "type": "question",
+        "text": "What is the difference between a mistake that we can work through and a pattern that we must address?",
+        "follow": "How do we demonstrate that we are becoming trustworthy?"
+      },
+      {
+        "type": "p",
+        "text": "And if we are going to build relationships on honesty and trust, we must understand the nature of love."
+      }
+    ]
+  },
+  {
+    "id": "love",
+    "title": "I. Real Relationships / True Love",
+    "minutes": 12,
+    "blocks": [
+      {
+        "type": "scripture",
+        "ref": "1 Corinthians 13:1–3",
+        "text": "Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal.\nAnd though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing.\nAnd though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing."
+      },
+      {
+        "type": "p",
+        "text": "Paul takes some of the things that we would associate with extraordinary spiritual accomplishment and tells us what they amount to in the absence of love. I want us to consider love not merely by the things it refuses to do, but by the conduct it produces in us. This is an expanded biblical rendering of the principles in 1 Corinthians 13:4–8, drawing on other passages of Scripture. It is not a Bible translation."
+      },
+      {
+        "type": "reading",
+        "title": "Corinthians in Reverse",
+        "text": "4 Love is not impatient or unkind; it is slow to anger and responds with a gentle answer. Love rejoices with those who rejoice and lets another man's lips praise its accomplishments. Love does not seek the highest seat but willingly takes the lowest.\n5 Love treats others as it would want to be treated. It makes room for the desires of others, looking not only to its own interests but also to theirs. Love seeks to serve rather than to be served. It is quick to hear, slow to speak, and slow to anger. It considers it an honor to overlook an offense and forgives others as it has been forgiven.\n6 Love does not call evil good or good evil. It grieves over wrongdoing and does not rejoice even when its enemy falls. It refuses to celebrate falsehood but finds its joy in what is right and true.\n7 Love carries the burdens of others and does not abandon them when those burdens become heavy. It does not assume the worst but is willing to hear before passing judgment. It rejoices in hope, remains patient in tribulation, and does not grow weary in doing good. It loves at all times, even in adversity.\n8 Love does not expire. It remains faithful unto the end"
+      },
+      {
+        "type": "question",
+        "text": "If we removed the word love from this passage and replaced it with your name, how much of it would still be true?",
+        "follow": "Allow a quiet moment for personal examination."
+      },
+      {
+        "type": "p",
+        "text": "I am not asking you to replace the word love with your spouse’s name, or the name of the friend who offended you. I am asking you to replace it with yours. Can I rejoice when someone receives the thing I have been praying for? Can I consider it an honor to overlook an offense? Can I make room for the desires of another person when it inconveniences me? Can I love someone while refusing to approve of what is wrong? Love does not demand that we abandon wise boundaries. Can I rejoice when a coworker receives the promotion I wanted? Can I respond patiently to my child when I am tired? Can I listen to my spouse without immediately making the matter about myself? Can I treat a person fairly even when we disagree and have no close personal relationship?"
+      },
+      {
+        "type": "scripture",
+        "ref": "John 13:35",
+        "text": "By this shall all men know that ye are my disciples, if ye have love one to another."
+      },
+      {
+        "type": "nigel",
+        "title": "Love when it is difficult",
+        "ask": "Nigel, what do you think reveals the condition of our love when a relationship becomes difficult?",
+        "points": [
+          "Love is demonstrated in conduct, not only affection.",
+          "Disagreement and correction without retaliation.",
+          "Loving people without approving wrongdoing or abandoning boundaries."
+        ],
+        "ref": "John 13:35",
+        "follow": "Which part of this rendering is most challenging to live out?",
+        "returnTo": "Transition from real relationships to right relationships."
+      },
+      {
+        "type": "p",
+        "text": "We must be built for real relationships. But I want us to consider something else. The fact that someone is sincere toward us does not necessarily mean they should occupy every place of influence in our lives. And the fact that someone is the right person to relate to does not necessarily mean we are relating to them rightly."
+      }
+    ]
+  },
+  {
+    "id": "influence",
+    "title": "II. Right Relationships / Right Influence",
+    "minutes": 8,
+    "blocks": [
+      {
+        "type": "key",
+        "text": "You must not just build the right relationships. You must build relationships right.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "There are two different matters here. We must be able to identify the right relationships, and we must understand how to build those relationships right. I want us to consider three things that the right relationships will bring into our lives: right influence, right mindset, and the revelation of our deficiencies. We do not choose every person with whom we have a relationship. Family ties, employment and other responsibilities may place us alongside people we would not otherwise choose. The question is not whether we can avoid everyone who differs from us. The question is how we relate to them, what degree of access we give them, and what influence we allow them to have."
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 13:20",
+        "text": "He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."
+      },
+      {
+        "type": "p",
+        "text": "Notice that this passage does not simply describe the people we are walking with. It describes what happens to us as a consequence of walking with them. We begin to normalize certain behaviors, desires, and ways of thinking."
+      },
+      {
+        "type": "key",
+        "text": "Who influences you? Is it right?",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "I am not asking who you know. I am asking whose words carry weight with you, whose approval matters to you, whose example influences your decisions. For one person it may be a sibling whose approval shapes every decision. For another it may be a friend who influences their marriage, a coworker who determines what seems acceptable at work, or someone they follow online."
+      },
+      {
+        "type": "key",
+        "text": "Who do they influence? Is their sphere moving in the right direction?",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "What is being produced in the people around them? Maturity? Faithfulness? Responsibility? Or dependence on their approval? Jesus associated with sinners; we are not speaking about refusing to relate to those who need the Lord. We are speaking about discerning whose influence we allow to shape us."
+      },
+      {
+        "type": "key",
+        "text": "What do they influence you to do? Is it right?",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "1 Corinthians 15:33",
+        "text": "Be not deceived: evil communications corrupt good manners."
+      },
+      {
+        "type": "p",
+        "text": "What do you find yourself pursuing, abandoning or tolerating because of that relationship? Are your convictions strengthened or weakened? If everyone around me treats dishonesty at work as normal, am I beginning to do the same? If a friend repeatedly encourages me to disrespect my spouse, am I allowing that advice to shape my home? Good influence may also come from someone who helps me keep my commitments, think carefully and take responsibility."
+      },
+      {
+        "type": "key",
+        "text": "Why are you in relationship with them?",
+        "sub": ""
+      },
+      {
+        "type": "nigel",
+        "title": "Discernment of influence",
+        "ask": "Nigel, how can we distinguish between being around people and actually allowing them to shape our direction?",
+        "points": [
+          "Whose opinion changes our decisions?",
+          "What fruit is produced in their sphere?",
+          "Being available to others without surrendering discernment."
+        ],
+        "ref": "Proverbs 13:20",
+        "follow": "What kind of influence are we becoming for other people?",
+        "returnTo": "Right relationships also affect how we think."
+      },
+      {
+        "type": "p",
+        "text": "The questions are not simply about identifying bad people. They are about examining the direction of the relationship. And influence is closely connected to the next matter: mindset."
+      }
+    ]
+  },
+  {
+    "id": "mindset",
+    "title": "II. Right Relationships / Right Mindset",
+    "minutes": 6,
+    "blocks": [
+      {
+        "type": "scripture",
+        "ref": "Romans 12:2",
+        "text": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."
+      },
+      {
+        "type": "p",
+        "text": "Consider the conversations we have concerning marriage, parenting, friendships, work, money, authority, ministry or offense. Have you ever entered a conversation content with something and left it dissatisfied? Not because your circumstances changed, but because the way you were encouraged to think about your circumstances changed? A friend might help us approach a disagreement at home with patience, or convince us that every disagreement is a reason to resent our spouse. A coworker might help us solve a problem, or encourage us to treat everyone at work with suspicion. What kind of thinking is being produced in us?"
+      },
+      {
+        "type": "key",
+        "text": "What mindset do the people you are in relationship with have?",
+        "sub": ""
+      },
+      {
+        "type": "key",
+        "text": "How do you think when they are around?",
+        "sub": ""
+      },
+      {
+        "type": "key",
+        "text": "Are you maturing?",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "Are you becoming more discerning, teachable, responsible and Christlike? Or are you becoming more suspicious, ambitious, competitive and dissatisfied? The right mindset is not simply the mindset of a successful person. We are commanded to have the mind of Christ. This does not mean that we dismiss real problems or refuse to seek better circumstances. It means that even when a change is necessary, we examine whether the way we are thinking and responding is consistent with Christ."
+      },
+      {
+        "type": "scripture",
+        "ref": "Philippians 2:5",
+        "text": "Let this mind be in you, which was also in Christ Jesus:"
+      },
+      {
+        "type": "question",
+        "text": "What changes in the way you think when you spend time with certain people?",
+        "follow": "Does that change help you mature in Christ?"
+      }
+    ]
+  },
+  {
+    "id": "deficiencies",
+    "title": "II. Right Relationships / Deficiencies",
+    "minutes": 7,
+    "blocks": [
+      {
+        "type": "key",
+        "text": "The right relationships will expose your deficiencies.",
+        "sub": ""
+      },
+      {
+        "type": "key",
+        "text": "The right relationships will challenge your deficiencies.",
+        "sub": ""
+      },
+      {
+        "type": "key",
+        "text": "The right relationships will help you address your deficiencies.",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 27:17",
+        "text": "Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 27:6",
+        "text": "Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."
+      },
+      {
+        "type": "p",
+        "text": "Sometimes we interpret affirmation as love and correction as the absence of love. But Scripture tells us that the wounds of a friend can be faithful and the kisses of an enemy deceitful. A relationship in which I am never challenged may not be doing for me what I think it is doing. A spouse may lovingly point out that we are not listening. A friend may challenge our tendency to avoid responsibility. A colleague may help us recognize a weakness in the way we communicate or organize our work. We should not dismiss appropriate correction merely because it is uncomfortable."
+      },
+      {
+        "type": "scripture",
+        "ref": "Galatians 6:1",
+        "text": "Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted."
+      },
+      {
+        "type": "p",
+        "text": "Notice the objective: restore. Notice the disposition: meekness. Notice the warning: considering thyself. The objective is not to establish my superiority over you. The objective is not to humiliate you or expose you. The objective is to help you address the deficiency. Consider a parent who discovers that a child is struggling with a responsibility. Do we simply label the child irresponsible, or do we teach, establish clear expectations and help them develop the ability to follow through? The same distinction can apply when we mentor a colleague or encourage a friend."
+      },
+      {
+        "type": "nigel",
+        "title": "Correction that restores",
+        "ask": "Nigel, what separates correction that helps someone mature from correction that merely makes them feel inadequate?",
+        "points": [
+          "The objective is restoration rather than superiority.",
+          "Meekness and awareness of our own deficiencies.",
+          "Practical support after identifying the problem."
+        ],
+        "ref": "Galatians 6:1",
+        "follow": "What responsibility do we have after we expose a deficiency?",
+        "returnTo": "Right relationships can still be built wrong."
+      },
+      {
+        "type": "p",
+        "text": "But here is where I want us to be careful. We can identify some of the right qualities in a relationship and still build that relationship wrongly."
+      }
+    ]
+  },
+  {
+    "id": "wrong",
+    "title": "II. Right Relationships Built Wrong",
+    "minutes": 9,
+    "blocks": [
+      {
+        "type": "key",
+        "text": "Right influence, wrong intentions.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "The individual may have the right influence, but our intentions in pursuing that individual may be wrong. Am I pursuing a relationship or am I pursuing access? Am I interested in the person, or am I interested in the connections, position and opportunities the person can provide? If those things were removed, would I still want the relationship? James 2 warns us about partiality. Greed, ego, ambition and the love of this world can corrupt our intentions even when the sphere of influence is right. This is not limited to ministry or professional connections. We can pursue a friendship because the person has money, pursue a romantic relationship for the status or security it offers, or remember a family member only when we need a favor. There is nothing wrong with receiving appropriate help. The question is whether we value the person apart from what they can provide."
+      },
+      {
+        "type": "nigel",
+        "title": "Relationship versus access",
+        "ask": "Nigel, how do we distinguish genuinely valuing a person from pursuing what that person can provide, whether in friendship, work, dating or mentorship?",
+        "points": [
+          "Value the person beyond their resources, position or opportunity.",
+          "Receive appropriate correction, not only endorsement or benefits.",
+          "Examine whether our care continues when there is no personal advantage."
+        ],
+        "ref": "James 2:1",
+        "follow": "Would the relationship still matter if it did not advance our plans?",
+        "returnTo": "Move to right mindset, wrong disposition."
+      },
+      {
+        "type": "key",
+        "text": "Right mindset, wrong disposition.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "I can surround myself with people who have the right mindset and still respond to their progress with the wrong disposition. Rather than learning from them, I begin comparing myself to them. Rather than rejoicing with them, I become envious or jealous. Rather than allowing their growth to encourage mine, I become dissatisfied with the process God has me in. We can compare our marriage with another couple's marriage, our children with someone else's children, our career with a friend's career, or our finances with a sibling's finances. Someone else's progress can teach us something without becoming the standard by which we measure our worth."
+      },
+      {
+        "type": "scripture",
+        "ref": "Galatians 5:26",
+        "text": "Let us not be desirous of vain glory, provoking one another, envying one another."
+      },
+      {
+        "type": "key",
+        "text": "Revealing deficiencies without restoration.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "There are relationships that continually reveal deficiencies but never help the individual address them. The person is constantly reminded of what is wrong with them. Their inadequacy becomes a means of keeping them dependent. We must distinguish accountability from emotional abuse, discipleship from coercive control, and correction from humiliation. A spouse who repeatedly uses past failures to control the other spouse, a parent who belittles a child instead of teaching them, a manager who humiliates an employee, and a spiritual leader who uses fear to create dependence are different examples of a similar misuse of influence."
+      },
+      {
+        "type": "scripture",
+        "ref": "2 Corinthians 10:8",
+        "text": "For though I should boast somewhat more of our authority, which the Lord hath given us for edification, and not for your destruction, I should not be ashamed:"
+      },
+      {
+        "type": "p",
+        "text": "When fear, dependency and humiliation become the means by which a relationship is sustained, growth is stunted. Enduring abuse is not a measure of maturity. Harmful situations may require intervention, boundaries or distance. Authority is given for edification, not destruction. The circumstances and remedies differ. Safety, appropriate reporting, professional help and trusted support may be necessary. Scripture does not require us to pretend that harmful conduct is healthy."
+      },
+      {
+        "type": "question",
+        "text": "What is the difference between a relationship that challenges us and one that keeps us dependent?",
+        "follow": "What fruit should genuine correction produce?"
+      },
+      {
+        "type": "p",
+        "text": "So it is not enough to identify the right relationships. We must concern ourselves with building relationships right."
+      }
+    ]
+  },
+  {
+    "id": "communication",
+    "title": "II. Building Relationships Right / Communication",
+    "minutes": 6,
+    "blocks": [
+      {
+        "type": "key",
+        "text": "Communication. Consistency. Clarity.",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "James 1:19–20",
+        "text": "Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."
+      },
+      {
+        "type": "p",
+        "text": "Notice the order. Swift to hear, slow to speak, slow to wrath. How often do we reverse that order? We become angry, we speak, and then we may or may not listen. Are we listening to understand the individual, or are we listening for an opportunity to respond? When a spouse says, 'I feel like we have not spent time together,' do I immediately defend my schedule, or do I first try to understand the concern? When a coworker raises a problem, do I listen to the actual issue before explaining why it is not my fault?"
+      },
+      {
+        "type": "scripture",
+        "ref": "Proverbs 15:1",
+        "text": "A soft answer turneth away wrath: but grievous words stir up anger."
+      },
+      {
+        "type": "p",
+        "text": "Consider the manner in which we communicate. We are discussing one issue, and now we have introduced five other issues. We begin addressing the character of the person instead of the matter at hand. There is a difference between saying, 'We agreed to finish this by Friday, and it was not finished,' and saying, 'You never do anything right.' One addresses the matter. The other attacks the person."
+      },
+      {
+        "type": "key",
+        "text": "We must be careful not to create more things that require reconciliation while attempting to reconcile.",
+        "sub": ""
+      },
+      {
+        "type": "scripture",
+        "ref": "Matthew 18:15",
+        "text": "Moreover if thy brother shall trespass against thee, go and tell him his fault between thee and him alone: if he shall hear thee, thou hast gained thy brother."
+      },
+      {
+        "type": "p",
+        "text": "The objective is to gain your brother. Why is it that sometimes the last person to hear about the offense is the person who offended us? Seeking wise counsel is not the same as gossip, and no one is required to confront an abusive person privately or unsafely. But where direct conversation is appropriate, we must consider whether we are pursuing reconciliation. Matthew 18 is addressing a matter between brethren. Its concern for restoration helps us examine other relationships too. At work, the appropriate conversation may involve a supervisor or formal reporting process. At home, we may need to choose a calm time, or seek safe support when direct discussion is not appropriate."
+      },
+      {
+        "type": "scripture",
+        "ref": "Ephesians 4:29",
+        "text": "Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers."
+      },
+      {
+        "type": "question",
+        "text": "What am I attempting to accomplish through this conversation?",
+        "follow": "Do I want to understand, be understood, reconcile, or simply be proven right?"
+      },
+      {
+        "type": "nigel",
+        "title": "Communication in conflict",
+        "ask": "Nigel, what practical things help us communicate when emotions are high?",
+        "points": [
+          "Listen before responding.",
+          "Address the matter instead of attacking character.",
+          "Choose the timing and manner that serve reconciliation."
+        ],
+        "ref": "James 1:19–20",
+        "follow": "How do we keep a difficult conversation from creating new offenses?",
+        "returnTo": "Move from communication to consistency."
+      }
+    ]
+  },
+  {
+    "id": "consistency",
+    "title": "II. Building Relationships Right / Consistency",
+    "minutes": 4,
+    "blocks": [
+      {
+        "type": "scripture",
+        "ref": "Proverbs 17:17",
+        "text": "A friend loveth at all times, and a brother is born for adversity."
+      },
+      {
+        "type": "p",
+        "text": "Relationships are not established through moments alone. They are established through continual contribution. Sometimes we desire the depth of a relationship that we have never invested in. We want someone to be dependable toward us, but what have we demonstrated toward them? We cannot expect a close friendship if we only make contact when we need something. We cannot expect a child to trust our promises if we repeatedly fail to keep them. We cannot expect a colleague to depend on us if our commitments change whenever something more appealing comes along."
+      },
+      {
+        "type": "key",
+        "text": "Consistency is not constant availability. It is dependable character.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "There are different seasons of life. Marriage, children, ministry and other responsibilities affect the time we can give. We should communicate realistic commitments rather than making commitments we cannot sustain. Let your yea be yea and your nay be nay. Are we consistent when there is no immediate benefit to us? A friend may not be able to speak every day, and a parent may have demanding seasons at work. Consistency is not measured by identical amounts of time in every relationship. It is measured by faithfulness to the responsibilities and commitments appropriate to that relationship."
+      }
+    ]
+  },
+  {
+    "id": "clarity",
+    "title": "II. Building Relationships Right / Clarity",
+    "minutes": 5,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Sometimes the offense we have experienced concerns an expectation that was never communicated. We have two people in the same relationship with two different understandings of what the relationship is. We must learn to establish clarity. A married couple may assume different things about finances or household responsibilities. Siblings may assume someone else is caring for an aging parent. Two coworkers may each believe the other owns the same task. An unspoken assumption is not the same as an agreement."
+      },
+      {
+        "type": "key",
+        "text": "Clarity of intentions.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "What are we pursuing through this relationship? If one person is pursuing marriage and another is pursuing companionship, those are not the same intentions. We should not receive the benefits of a relationship under false assumptions. At work, are we collaborating on a project or asking someone to take responsibility for it? In friendship, are we seeking mutual care or treating someone primarily as a resource? Clarity allows the other person to understand and respond honestly."
+      },
+      {
+        "type": "key",
+        "text": "Clarity of expectations.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "The expectations within marriage are not the same as those within a friendship. The responsibilities of a parent toward a dependent child differ from the responsibilities of an adult sibling, a coworker or a spiritual leader. Not every relationship grants unrestricted access to every part of our lives. At the same time, we cannot use the language of boundaries to dismiss responsibilities we have actually undertaken."
+      },
+      {
+        "type": "key",
+        "text": "Clarity of boundaries.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "Love does not mean unrestricted access. Jesus withdrew himself into the wilderness and prayed. There are responsibilities God has given us that require us to establish limitations. We must respect the boundaries of others as well as communicate our own. A friend may not be able to answer every call. A coworker may need to establish appropriate limits outside working hours. A married couple may need to agree on time for rest, prayer and family responsibilities. A boundary should be communicated with care; it is not a means of punishing another person or avoiding accountability."
+      },
+      {
+        "type": "scripture",
+        "ref": "Galatians 6:2",
+        "text": "Bear ye one another’s burdens, and so fulfil the law of Christ."
+      },
+      {
+        "type": "scripture",
+        "ref": "Galatians 6:5",
+        "text": "For every man shall bear his own burden."
+      },
+      {
+        "type": "key",
+        "text": "Clarity of responsibility.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "We are commanded to bear one another’s burdens, and we are also told that every man shall bear his own burden. Supporting someone is not the same as assuming every responsibility that belongs to them. We want to help people mature, not establish relationships that require perpetual dependence. Helping an adult family member work through a problem is different from assuming responsibility for every decision they make. Helping a coworker learn a task is different from continually doing their work for them. The obligations of parents, spouses and caregivers require particular care; bearing burdens does not mean abandoning those obligations."
+      },
+      {
+        "type": "nigel",
+        "title": "Expectations and boundaries",
+        "ask": "Nigel, how do we communicate expectations and boundaries without becoming selfish or indifferent?",
+        "points": [
+          "Communicate what you can faithfully commit to.",
+          "Respect the responsibilities of the other person.",
+          "Help people carry burdens without taking over their responsibility."
+        ],
+        "ref": "Galatians 6:2, 5",
+        "follow": "What expectation in a relationship needs to be communicated rather than assumed?",
+        "returnTo": "Transition to interaction time."
+      },
+      {
+        "type": "p",
+        "text": "The objective is not simply to identify the principles of healthy relationships. The objective is to become people who are capable of building them."
+      }
+    ]
+  },
+  {
+    "id": "interaction",
+    "title": "Interaction Time",
+    "minutes": 40,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "We have considered two foundations: building real relationships, and building the right relationships right. I want to give us an opportunity now to consider how these principles apply to the circumstances we actually encounter. I want us to think about how we would apply these principles in a marriage, a family disagreement, a friendship or a workplace conflict. The circumstances may be different, but what does honesty, trust, love, communication, consistency or clarity require of us in each?"
+      },
+      {
+        "type": "question",
+        "text": "What is something concerning relationships that you understand differently now than you did before this session?",
+        "follow": "Invite a few responses before moving to the next discussion."
+      },
+      {
+        "type": "p",
+        "text": "As we discuss, we are not going to expose individuals, settle personal disputes publicly, or disclose private circumstances involving people who are not here. We can disagree while demonstrating the very principles we have been discussing."
+      },
+      {
+        "type": "key",
+        "text": "Speak to the principle, not against a person.",
+        "sub": ""
+      },
+      {
+        "type": "reserved",
+        "text": "Reserved for Eli’s final interaction activities, scenarios and moderated questions. Use the question bank and free-conversation control if needed."
+      }
+    ]
+  },
+  {
+    "id": "closing",
+    "title": "Closing & Prayer",
+    "minutes": 5,
+    "blocks": [
+      {
+        "type": "p",
+        "text": "You must be built for relationships. God is not simply concerned with the people we are in relationship with. He is concerned with the character, the understanding and the conduct we bring into those relationships. The character we are developing in Christ ought to be evident in the home, in the workplace, in our friendships, in our community and in the church. We may have different roles in each of those places, but we do not have a different calling to truthfulness, love and faithfulness."
+      },
+      {
+        "type": "key",
+        "text": "Let us build real relationships. Let us build the right relationships. And let us build those relationships right.",
+        "sub": ""
+      },
+      {
+        "type": "p",
+        "text": "Closing prayer: ask God to address our own character, give us wisdom and humility, and help us to love, serve, restore and edify one another."
+      }
+    ]
+  }
 ];
 </script><script>(()=>{'use strict';
 const $=s=>document.querySelector(s), app=$('#app'), params=new URLSearchParams(location.search), view=params.get('view')||'control', hosted=true;
@@ -197,7 +856,7 @@ async function callRelay(body){const abort=new AbortController(),timeout=setTime
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function receiverPair(){return '<div class="pairing"><h2>Pair '+esc(view==='nigel'?'Nigel’s iPad':view+' monitor')+'</h2><p>Copy the matching link from Eli’s manuscript, or paste the full link or 32-character pairing code below.</p><form id="pair-form"><input id="pair-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste pairing link or code"><button class="primary" type="submit">Connect</button></form><p class="pair-note" id="pair-error"></p></div>';}
 function bindPair(){const form=$('#pair-form');if(!form)return;form.addEventListener('submit',e=>{e.preventDefault();const v=$('#pair-input').value.trim();let t=v;try{const u=new URL(v);if(u.searchParams.get('view')!==view){$('#pair-error').textContent='Use the '+view+' pairing link, not a different display link.';return;}t=u.hash.slice(1);}catch{}if(!tokenOK(t)){$('#pair-error').textContent='That pairing code is incomplete. Copy the full link.';return;}location.replace(location.pathname+'?view='+view+'#'+t);location.reload();});}
-const notes={"opening-7":{"thought":"A desire for relationship is not evidence that we are ready to sustain one. Ask what we are becoming, rather than only what we hope to receive. Maturity is learned in obedience, not measured by how many people know us.","verses":[["Colossians 2:7","Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving."],["Philippians 2:4","Look not every man on his own things, but every man also on the things of others."]],"example":"Someone desires a dependable friend but repeatedly fails to keep their own commitments. What would that person need to change first?"},"foundation-7":{"thought":"The church is a body, not merely an audience. Every member receives, but every member also supplies. Contribution is not limited to a title or platform: encouragement, prayer and service matter.","verses":[["Ephesians 4:16","From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love."],["Romans 12:5","So we, being many, are one body in Christ, and every one members one of another."]],"example":"What changes when a member stops asking only what the church can do for them and begins to ask whom they can strengthen?"},"honesty-5":{"thought":"Facts can be accurate while the impression created by those facts is false. Ananias was not obligated to give the entire price; Peter confronted the deception. Examine our intent before we defend our wording.","verses":[["Acts 5:3–4","But Peter said, Ananias, why hath Satan filled thine heart to lie to the Holy Ghost, and to keep back part of the price of the land? Whiles it remained, was it not thine own? and after it was sold, was it not in thine own power? why hast thou conceived this thing in thine heart? thou hast not lied unto men, but unto God."],["Ephesians 4:25","Wherefore putting away lying, speak every man truth with his neighbour: for we are members one of another."]],"example":"Retelling a disagreement without the part where we provoked it can make the other person appear unreasonable. What information would we include if we were genuinely seeking understanding?"},"honesty-14":{"thought":"Naming a weakness is a beginning, not the fruit of repentance. 'That's just how I am' can become an excuse for what we know needs to change. The question is not perfection but whether we accept responsibility and take a faithful next step.","verses":[["James 1:22","But be ye doers of the word, and not hearers only, deceiving your own selves."],["Proverbs 28:13","He that covereth his sins shall not prosper: but whoso confesseth and forsaketh them shall have mercy."]],"example":"Someone admits they become harsh under pressure but refuses to apologize or learn a gentler response. What would forsaking that behavior look like?"},"trust-4":{"thought":"A mistake does not automatically make someone untrustworthy. Concealment and recurring dishonesty can do greater damage. Repentance, repair and consistency may make restoration possible, but no one is owed immediate trust or unrestricted access.","verses":[["Luke 16:10","He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."],["Proverbs 20:6","Most men will proclaim every one his own goodness: but a faithful man who can find?"]],"example":"A missed commitment can become an opportunity to own the failure, communicate clearly and keep the next commitment rather than blame someone else."},"love-6":{"thought":"Love becomes visible when affection is not enough to carry us. Truth and kindness are not enemies. Love refuses to retaliate, rejoices in righteousness, and does not require someone to endure harm or abandon wise boundaries.","verses":[["John 13:35","By this shall all men know that ye are my disciples, if ye have love one to another."],["1 Corinthians 13:6","Rejoiceth not in iniquity, but rejoiceth in the truth;"],["Romans 12:18","If it be possible, as much as lieth in you, live peaceably with all men."]],"example":"Can we correct a friend without embarrassing them, or celebrate someone who receives an opportunity we desired? Apply the passage to ourselves first."},"influence-12":{"thought":"Proximity and influence are different. We can minister to someone without allowing them to determine our convictions. Notice what a relationship normalizes, the decisions it produces, and the fruit of our own influence on others.","verses":[["Proverbs 13:20","He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."],["1 Corinthians 15:33","Be not deceived: evil communications corrupt good manners."]],"example":"After repeated conversations with someone, are we more willing to pray, obey and take responsibility, or more suspicious, resentful and careless?"},"deficiencies-8":{"thought":"Galatians 6 identifies the goal, manner and posture of correction: restore, in meekness, considering ourselves. Accountability should help a person grow; it is not permission to humiliate or control them.","verses":[["Galatians 6:1","Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted."],["Proverbs 27:6","Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."]],"example":"Rather than repeatedly reminding a friend of a failure, identify a next step, offer support, and recognize real progress."},"wrong-2":{"thought":"A good mentor can still be approached with wrong intentions. Honor the person even when their position offers no benefit. A teachable person wants formation, not just endorsement; the test is how we respond when correction replaces opportunity.","verses":[["James 2:1","My brethren, have not the faith of our Lord Jesus Christ, the Lord of glory, with respect of persons."],["Philippians 2:3","Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves."]],"example":"Would we still serve, listen and honor a leader if there were no introduction, invitation or position to gain?"},"communication-10":{"thought":"The order of James 1:19 is significant: hear, speak, then exercise restraint toward anger. A hard conversation should address the matter without multiplying offenses. Choose a suitable time, listen to understand, and seek reconciliation rather than victory.","verses":[["James 1:19–20","Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."],["Proverbs 15:1","A soft answer turneth away wrath: but grievous words stir up anger."],["Ephesians 4:29","Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers."]],"example":"Before responding to an accusation, repeat what you understood the other person to mean and ask whether you understood correctly."},"clarity-11":{"thought":"We can be generous without making commitments we cannot keep. Clarity about intentions, expectations and responsibility protects both people. Galatians 6 holds mutual care and personal responsibility together; assistance should support maturity, not perpetuate dependence.","verses":[["Galatians 6:2","Bear ye one another's burdens, and so fulfil the law of Christ."],["Galatians 6:5","For every man shall bear his own burden."],["Matthew 5:37","But let your communication be, Yea, yea; Nay, nay: for whatsoever is more than these cometh of evil."]],"example":"A friend may need help, but we should communicate what we can actually commit to rather than promise unlimited availability and become resentful."}};
+const notes={"opening-7":{"thought":"A desire for relationship is not evidence that we are ready to sustain one. Ask what we are becoming, rather than only what we hope to receive. Maturity is learned in obedience, not measured by how many people know us.","verses":[["Colossians 2:7","Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving."],["Philippians 2:4","Look not every man on his own things, but every man also on the things of others."]],"example":"A person desires a dependable spouse or friend but repeatedly fails to keep their own commitments. A worker wants understanding from a supervisor but refuses to consider a colleague's circumstances. What do we need to become in order to sustain the relationships we desire?"},"foundation-7":{"thought":"Paul describes the church as a body, not merely an audience. Every member receives and supplies. That biblical principle also helps us examine everyday conduct: at home, in friendship, at work and in the church, are we only concerned with what we receive, or with what we can contribute? The responsibilities in each relationship differ.","verses":[["Ephesians 4:16","From whom the whole body fitly joined together and compacted by that which every joint supplieth, according to the effectual working in the measure of every part, maketh increase of the body unto the edifying of itself in love."],["Romans 12:5","So we, being many, are one body in Christ, and every one members one of another."]],"example":"At home, do we notice when someone is carrying an unequal burden? At work, do we contribute to the team rather than only seeking credit? In church, whom are we strengthening? Ask what we can supply in each relationship without ignoring its particular responsibilities."},"honesty-5":{"thought":"Facts can be accurate while the impression created by those facts is false. Ananias was not obligated to give the entire price; Peter confronted the deception. Examine our intent before we defend our wording.","verses":[["Acts 5:3–4","But Peter said, Ananias, why hath Satan filled thine heart to lie to the Holy Ghost, and to keep back part of the price of the land? Whiles it remained, was it not thine own? and after it was sold, was it not in thine own power? why hast thou conceived this thing in thine heart? thou hast not lied unto men, but unto God."],["Ephesians 4:25","Wherefore putting away lying, speak every man truth with his neighbour: for we are members one of another."]],"example":"A spouse explains a late arrival without mentioning that they failed to communicate until afterward. A coworker reports a disagreement but omits their own contribution to it. What would a fair account sound like?"},"honesty-14":{"thought":"Naming a weakness is a beginning, not the fruit of repentance. 'That's just how I am' can become an excuse for what we know needs to change. The question is not perfection but whether we accept responsibility and take a faithful next step.","verses":[["James 1:22","But be ye doers of the word, and not hearers only, deceiving your own selves."],["Proverbs 28:13","He that covereth his sins shall not prosper: but whoso confesseth and forsaketh them shall have mercy."]],"example":"A parent says, 'I know I lose my temper,' but never changes how they respond to their child. A teammate acknowledges missed deadlines but never changes their habits. What would genuine ownership, repair and follow-through look like?"},"trust-4":{"thought":"A mistake does not automatically make someone untrustworthy. Concealment and recurring dishonesty can do greater damage. Repentance, repair and consistency may make restoration possible, but no one is owed immediate trust or unrestricted access.","verses":[["Luke 16:10","He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."],["Proverbs 20:6","Most men will proclaim every one his own goodness: but a faithful man who can find?"]],"example":"A spouse forgets a commitment, or a coworker misses an agreed deadline. Instead of hiding the mistake or blaming someone else, acknowledge the impact, make the repair and establish a reliable next step. Rebuilding trust is demonstrated over time."},"love-6":{"thought":"Love becomes visible when affection is not enough to carry us. Truth and kindness are not enemies. Love refuses to retaliate, rejoices in righteousness, and does not require someone to endure harm or abandon wise boundaries.","verses":[["John 13:35","By this shall all men know that ye are my disciples, if ye have love one to another."],["1 Corinthians 13:6","Rejoiceth not in iniquity, but rejoiceth in the truth;"],["Romans 12:18","If it be possible, as much as lieth in you, live peaceably with all men."]],"example":"A coworker receives the promotion we wanted. A tired parent must respond to a child's frustration. A spouse needs to raise a difficult concern. How can we rejoice, respond gently and tell the truth without retaliating?"},"influence-12":{"thought":"Proximity and influence are different. We cannot choose every relative or colleague, and we need not agree with everyone in order to treat them well. Notice what a relationship normalizes, the decisions it produces and the fruit of our own influence. Discernment is about what shapes our conduct, not treating people as disposable.","verses":[["Proverbs 13:20","He that walketh with wise men shall be wise: but a companion of fools shall be destroyed."],["1 Corinthians 15:33","Be not deceived: evil communications corrupt good manners."]],"example":"A friend repeatedly encourages resentment toward a spouse, while another helps us communicate wisely. A workplace group treats small acts of dishonesty as normal. Which opinions are shaping our conduct, and what kind of influence are we becoming?"},"deficiencies-8":{"thought":"Galatians 6 identifies the goal, manner and posture of correction: restore, in meekness, considering ourselves. Accountability should help a person grow; it is not permission to humiliate or control them.","verses":[["Galatians 6:1","Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted."],["Proverbs 27:6","Faithful are the wounds of a friend; but the kisses of an enemy are deceitful."]],"example":"A parent notices a child is struggling to keep a responsibility. A colleague identifies a weakness in a teammate's work. Instead of humiliating them, explain the concern, offer a clear next step and recognize genuine progress."},"wrong-2":{"thought":"A relationship can be pursued for the wrong reason even when the person is admirable. Honor the person beyond their usefulness to us. A teachable person wants formation, not only endorsement; a genuine friend values the person, not only the favor. Examine what remains when the benefit disappears.","verses":[["James 2:1","My brethren, have not the faith of our Lord Jesus Christ, the Lord of glory, with respect of persons."],["Philippians 2:3","Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves."]],"example":"A friend only calls when they need a favor. A colleague seeks a relationship with someone solely for a recommendation or promotion. A dating relationship is pursued mainly for status or financial security. Would we still value the person without the benefit?"},"communication-10":{"thought":"The order of James 1:19 is significant: hear, speak, then exercise restraint toward anger. A hard conversation should address the matter without multiplying offenses. Choose a suitable time, listen to understand, and seek reconciliation rather than victory.","verses":[["James 1:19–20","Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."],["Proverbs 15:1","A soft answer turneth away wrath: but grievous words stir up anger."],["Ephesians 4:29","Let no corrupt communication proceed out of your mouth, but that which is good to the use of edifying, that it may minister grace unto the hearers."]],"example":"A spouse raises a concern about time together, or a coworker raises a missed deadline. Before defending yourself, repeat what you understood them to mean. Address the specific issue rather than saying, 'You always do this.' If the situation is unsafe, seek appropriate support rather than forcing a private confrontation."},"clarity-11":{"thought":"We can be generous without making commitments we cannot keep. Clarity about intentions, expectations and responsibility protects both people. Galatians 6 holds mutual care and personal responsibility together; assistance should support maturity, not perpetuate dependence. The duties of a parent, spouse, caregiver and employee are not interchangeable. A boundary should not be used to avoid a responsibility we have actually undertaken.","verses":[["Galatians 6:2","Bear ye one another's burdens, and so fulfil the law of Christ."],["Galatians 6:5","For every man shall bear his own burden."],["Matthew 5:37","But let your communication be, Yea, yea; Nay, nay: for whatsoever is more than these cometh of evil."]],"example":"Siblings need to agree on care for an aging parent. A couple needs to discuss household responsibilities. Coworkers need clarity about who owns a task. Communicate commitments explicitly; distinguish reasonable help from taking over someone else's responsibility, while honoring your own obligations."}};
 const button=(label,action,id='',cls='')=>`<button class="${cls}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 function apply(s){if(!s||typeof s.revision!=='number'||s.revision<state.revision)return;state=s;if(view==='control')save(stateKey,s);renderState()}
 function snapshot(){const p=state.progress||{section:'opening',cue:null};return {revision:state.revision,floor:safeCue(state.floor,'floor')?state.floor:{kind:'welcome'},audience:safeCue(state.audience,'audience')?state.audience:{kind:'welcome'},timer:state.timer,nigel:{section:p.section,cue:p.cue||null,invitation:state.floor.kind==='nigel'?state.floor.id:null}};}
