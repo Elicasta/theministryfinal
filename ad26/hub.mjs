@@ -6,4 +6,4 @@ for(const id of Object.keys(speakers)){if(!$(id))continue;$(id).value=loadDeck(l
 document.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.dataset.save,deck=parseDeck($(id).value);if(!deck.length){status("Add at least one slide.");return}try{localStorage.setItem(storageKey(id),JSON.stringify(deck));status(speakers[id]+": "+deck.length+" slides saved on this browser.")}catch{status("Could not save slides. Check browser storage.")}}));
 document.querySelectorAll("[data-launch]").forEach(btn=>btn.addEventListener("click",()=>openProjector(btn.dataset.launch==="thornton"?"/ad26/built-on-the-word.html":root+"/clicker?speaker="+btn.dataset.launch)));
 $("projector").addEventListener("click",()=>openProjector("/ad26/relationships.html?view=audience"));
-$("launch").addEventListener("click",()=>{if(openProjector("/projector?lesson="+lesson))location.assign("/remote?lesson="+lesson+"&ad26Launch=1")});
+$("launch").addEventListener("click",()=>location.assign("/ad26/relationships.html"));
