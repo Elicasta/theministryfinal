@@ -1,0 +1,25 @@
+name: AD26 relationships artwork pack
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-relationships-artwork.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python scripts/build-relationships-artwork.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relationships-artwork
+          path: |
+            ad26/relationships-artwork.zip
+            ad26/relationships-artwork/
