@@ -1,3 +1,4 @@
+import {probeArtwork} from "./packaged-artwork.mjs";
 import {clampIndex,keyAction} from "./deck.mjs";
 import {spiritualGrowth} from "./spiritual-growth-deck.mjs";
 import {workshop} from "./spiritual-growth-projection.mjs";
@@ -40,7 +41,7 @@ const ARTWORK_ROOT="/ad26-artwork/";
 // The public site never receives the imported image bytes.
 const THEME_KEY="ad26.journey.theme.v1",ART_KEY="ad26.journey.artwork.v4",LEGACY_ART_KEY="ad26.journey.artwork.v3";
 const artworkNames=["cover","journey","conversation","growth","fruit","renewal","path","book","clock","stop","think","pray","respond"];
-let localArtwork={};
+let localArtwork={},packagedArtwork=new Set();
 function stored(key){try{return localStorage.getItem(key);}catch{return null;}}
 function artworkKey(mode,name){return mode+"/"+name;}
 function completeArtworkModes(art){return ["dark","light"].filter(mode=>artworkNames.every(name=>art[artworkKey(mode,name)]));}
@@ -61,18 +62,18 @@ function applyTheme(){
  try{localStorage.setItem(THEME_KEY,theme);}catch{}
  applyArtwork();
 }
-function artworkURL(name){
- return localArtwork[artworkKey(theme,name)]||ARTWORK_ROOT+(theme==="dark"?"":"light/")+name+".webp";
-}
+function packagedURL(mode,name){return ARTWORK_ROOT+(mode==="dark"?"":"light/")+name+".webp";}
+function hasArtwork(mode,name){return !!localArtwork[artworkKey(mode,name)]||packagedArtwork.has(artworkKey(mode,name));}
+function artworkURL(name){return localArtwork[artworkKey(theme,name)]||packagedURL(theme,name);}
 function applyArtwork(){
  canvas.style.setProperty("--journey-bg","url("+JSON.stringify(artworkURL("cover"))+")");
  updateArtworkStatus();
 }
 function artworkStatus(message){$("artwork-status").textContent=message;}
 function updateArtworkStatus(){
- const ready=completeArtworkModes(localArtwork);
+ const ready=["dark","light"].filter(mode=>artworkNames.every(name=>hasArtwork(mode,name)));
  const current=theme==="dark"?"Dark":"Light";
- artworkStatus(current+" • "+(ready.includes(theme)?"13/13 images":"Artwork not imported")+(ready.length===2?" • Both modes ready":"")+(artworkSaved?"":" • Session only"));
+ artworkStatus(current+" • "+(artworkNames.filter(name=>hasArtwork(theme,name)).length+"/13 images")+(ready.length===2?" • Both modes ready":"")+(artworkSaved?"":" • Session only"));
 }
 function readStoredZip(buffer){
  const v=new DataView(buffer),bytes=new Uint8Array(buffer),out=new Map(),decoder=new TextDecoder();
@@ -143,7 +144,7 @@ function hero(root,title,subtitle,parts,kind){
  if(kind!=="cover")grid.append(artworkFrame(kind==="break"?"clock":kind==="cover"||kind==="closing"?"journey":motifs[sectionFor(i)]));
  root.append(grid);
 }
-function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);const photoKeys=["stop","think","pray","respond"],illustrated=kind==="flow"&&photoKeys.every(key=>localArtwork[artworkKey(theme,key)]);if(illustrated)grid.classList.add("has-artwork");bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");if(illustrated){const img=document.createElement("img");img.className="step-photo";img.alt="";img.onerror=()=>img.remove();img.src=artworkURL(photoKeys[n]);tile.append(img);}tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
+function tiles(value,kind,columns){const grid=make("div","","native-grid "+kind);grid.style.setProperty("--columns",columns);const photoKeys=["stop","think","pray","respond"],illustrated=kind==="flow"&&photoKeys.every(key=>hasArtwork(theme,key));if(illustrated)grid.classList.add("has-artwork");bulletLines(value).forEach((line,n)=>{const [label,desc]=splitLabel(line),tile=make("div","","native-tile");if(illustrated){const img=document.createElement("img");img.className="step-photo";img.alt="";img.onerror=()=>img.remove();img.src=artworkURL(photoKeys[n]);tile.append(img);}tile.append(make("span",String(n+1).padStart(2,"0"),"tile-number"));if(label)tile.append(make("div",label,"tile-title"));tile.append(make("p",desc,"tile-desc"));grid.append(tile);});return grid;}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
  delete content.dataset.overflow;inner.style.marginTop="0";
@@ -197,4 +198,5 @@ $("jump").addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefa
 document.addEventListener("pointermove",reveal,{passive:true});document.addEventListener("touchstart",reveal,{passive:true});
 window.addEventListener("resize",scale);document.addEventListener("fullscreenchange",scale);render();reveal();document.fonts?.ready.then(()=>{fit();scale();});
 
+probeArtwork(Object.fromEntries(["dark","light"].flatMap(mode=>artworkNames.map(name=>[artworkKey(mode,name),packagedURL(mode,name)]))),available=>{packagedArtwork=available;applyArtwork();render();});
 window.AD26ScreenPlayer=Object.freeze({status:()=>({index:i,count:spiritualGrowth.length,black}),go:index=>{if(!Number.isSafeInteger(index)||index<0||index>=spiritualGrowth.length)return false;i=index;black=false;render();return true;}});

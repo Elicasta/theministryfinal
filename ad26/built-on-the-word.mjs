@@ -1,3 +1,4 @@
+import {probeArtwork} from "./packaged-artwork.mjs";
 import {wordDeckFor,normalizeReadingMode,mappedWordIndex,wordPreviewDeck} from "./built-on-the-word-deck.mjs";
 import {clampIndex,keyAction} from "./deck.mjs";
 import {wordLayout} from "./built-on-the-word-layout.mjs";
@@ -7,14 +8,16 @@ let readingMode=normalizeReadingMode(new URLSearchParams(location.search).get("r
 const names=["cover","prayer","fasting","holiness","discipleship","fellowship","mission","word","foundation"];
 const ART_KEY="ad26.word.artwork.v1",THEME_KEY="ad26.word.theme.v1";
 function stored(key){try{return localStorage.getItem(key)}catch{return null}}
-let images={},i=0,black=false,timer,theme=stored(THEME_KEY)==="light"?"light":"dark";
+let images={},packagedArtwork=new Set(),i=0,black=false,timer,theme=stored(THEME_KEY)==="light"?"light":"dark";
 try{const data=JSON.parse(stored(ART_KEY)||"{}");for(const k of names)if(typeof data[k]==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(data[k]))images[k]=data[k]}catch{}
 const node=(tag,text="",cls="")=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
-function photo(k){if(!images[k])return node("div",k.toUpperCase(),"word-art-fallback");const img=document.createElement("img");img.alt="";img.src=images[k];img.onerror=()=>img.replaceWith(node("div",k.toUpperCase(),"word-art-fallback"));return img}
+function packagedURL(k){return "/ad26-word-artwork/"+k+".webp"}
+function artworkURL(k){return images[k]||(packagedArtwork.has(k)?packagedURL(k):"")}
+function photo(k){if(!artworkURL(k))return node("div",k.toUpperCase(),"word-art-fallback");const img=document.createElement("img");img.alt="";img.src=artworkURL(k);img.onerror=()=>img.replaceWith(node("div",k.toUpperCase(),"word-art-fallback"));return img}
 function art(keys){const n=node("div","","word-art");for(const k of keys)n.append(photo(k));return n}
 function list(values){const n=node("ul","","word-list");for(const text of values)n.append(node("li",text));return n}
 function applyTheme(){canvas.dataset.theme=theme;$("theme-toggle").textContent=theme==="dark"?"Light mode":"Dark mode";$("theme-toggle").setAttribute("aria-pressed",String(theme==="light"));try{localStorage.setItem(THEME_KEY,theme)}catch{}}
-function artStatus(extra=""){const count=names.filter(k=>images[k]).length;$("artwork-status").textContent=count+"/9 artwork images"+(extra?" • "+extra:"");canvas.dataset.art=String(!!images.cover);if(images.cover)canvas.style.setProperty("--word-cover","url("+JSON.stringify(images.cover)+")")}
+function artStatus(extra=""){const count=names.filter(k=>artworkURL(k)).length;$("artwork-status").textContent=count+"/9 artwork images"+(extra?" • "+extra:"");const cover=artworkURL("cover");canvas.dataset.art=String(!!cover);if(cover)canvas.style.setProperty("--word-cover","url("+JSON.stringify(cover)+")");else canvas.style.removeProperty("--word-cover")}
 function fit(){
  const inner=content.firstElementChild;if(!inner)return;
  const layout=wordLayout(wordDeck[i]);inner.style.marginTop="0";
@@ -41,7 +44,7 @@ function render(){const s=wordDeck[i];canvas.classList.add("word-show");canvas.d
  else if(s.kind==="scripture"){inner.append(node("p","SCRIPTURE READING · KING JAMES VERSION","word-ey"),node("h1",s.title,"word-heading"),node("div","","hero-rule"));const passage=node("div","","word-scripture");for(const verse of s.verses){const row=node("div","","word-verse");row.append(node("span",String(verse.number),"word-verse-number"),node("p",verse.text,"word-verse-text"));passage.append(row)}inner.append(passage)}
  else if(s.kind==="section"){const main=node("div","","word-main illustrated"),copy=node("div","","word-copy");copy.append(node("p",({2:"I.",10:"II.",19:"III."})[s.page],"word-ey"),node("div","","hero-rule"),node("h1",s.title,"word-heading"),node("p",s.subtitle,"word-sub"));main.append(copy,art(s.art));inner.append(main)}
  else {inner.append(node("h1",s.title,"word-heading"));if(s.subtitle)inner.append(node("p",s.subtitle,"word-sub"));if(s.cards.length){const grid=node("div","","word-card-grid");grid.style.setProperty("--cols",String(wordLayout(s).columns));s.cards.forEach(([label,body],n)=>{const c=node("article","","word-card");c.append(node("span",String(n+1).padStart(2,"0"),"num"),node("h2",label),node("p",body));grid.append(c)});inner.append(grid);if(s.callout)inner.append(node("p",s.callout,"word-takeaway"))}
- else{const showArt=s.art.length>0&&s.art.every(k=>images[k]);const main=node("div","","word-main"+(showArt?" illustrated":"")),copy=node("div","","word-copy");if(s.kind==="statement"&&s.callout)copy.append(node("p",s.callout,"word-callout"));if(s.body.length)copy.append(list(s.body));if(s.kind!=="statement"&&s.callout)copy.append(node("p",s.callout,"word-takeaway"));main.append(copy);if(showArt)main.append(art(s.art));inner.append(main)}}
+ else{const showArt=s.art.length>0&&s.art.every(k=>artworkURL(k));const main=node("div","","word-main"+(showArt?" illustrated":"")),copy=node("div","","word-copy");if(s.kind==="statement"&&s.callout)copy.append(node("p",s.callout,"word-callout"));if(s.body.length)copy.append(list(s.body));if(s.kind!=="statement"&&s.callout)copy.append(node("p",s.callout,"word-takeaway"));main.append(copy);if(showArt)main.append(art(s.art));inner.append(main)}}
  $("count").textContent=(i+1)+" / "+wordDeck.length;$("jump").max=String(wordDeck.length);$("jump").value=i+1;$("reading-mode").textContent=readingMode==="inline"?"Manual Scripture":"Follow Manuscript";stage.classList.toggle("black",black);fit();scale()}
 function reveal(){tools.classList.add("visible");clearTimeout(timer);timer=setTimeout(()=>tools.classList.remove("visible"),2200)}
 function setReadingMode(mode){mode=normalizeReadingMode(mode);if(mode===readingMode)return true;const index=mappedWordIndex(wordDeck,i,mode);readingMode=mode;wordDeck=wordDeckFor(mode);i=index;render();return true}
@@ -57,4 +60,5 @@ $("jump").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();
 document.addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,[contenteditable]"))return;if((e.key==="Enter"||e.key===" ")&&e.target.closest("button,a"))return;const a=keyAction(e.key);if(a){e.preventDefault();void act(a)}});
 document.addEventListener("pointermove",reveal,{passive:true});document.addEventListener("touchstart",reveal,{passive:true});window.addEventListener("resize",scale);window.addEventListener("fullscreenchange",scale);window.addEventListener("storage",e=>{if(e.key===ART_KEY||e.key===THEME_KEY){try{const a=JSON.parse(stored(ART_KEY)||"{}");images=Object.fromEntries(names.filter(k=>typeof a[k]==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(a[k])).map(k=>[k,a[k]]))}catch{}theme=stored(THEME_KEY)==="light"?"light":"dark";applyTheme();artStatus();render()}});
 applyTheme();artStatus();render();if(window.parent===window)reveal();else tools.classList.remove("visible");document.fonts?.ready.then(()=>{fit();scale()});
+probeArtwork(Object.fromEntries(names.map(k=>[k,packagedURL(k)])),available=>{packagedArtwork=available;artStatus();render()});
 window.AD26ScreenPlayer=Object.freeze({status:()=>({index:i,count:wordDeck.length,black,readingMode,page:wordDeck[i].page}),go,deck:()=>wordPreviewDeck(wordDeck),setReadingMode});
