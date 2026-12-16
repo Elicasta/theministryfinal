@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const h=readFileSync(new URL('../ad26/relationships.html',import.meta.url),'utf8');
+const start=h.indexOf('// Teaching manuscript:'),end=h.indexOf('</script>',start);
+const sections=Function(h.slice(start,end)+'\nreturn sections;')();
+const blocks=sections.flatMap((s,si)=>s.blocks.map((b,bi)=>({...b,si,bi,id:s.id+'-'+bi,section:s.title})));
+const byId=Object.fromEntries(blocks.map(b=>[b.id,b]));
+const notes=JSON.parse(h.match(/const notes=(\{[^\n]+\});/)[1]);
+const helpers=h.slice(h.indexOf('const confidenceBeats='),h.indexOf('function renderDisplay(){if(view'));
+const {scriptPages,confidenceContent,nextBeat}=Function('blocks','byId','notes','state',helpers+'\nreturn {scriptPages,confidenceContent,nextBeat};')(blocks,byId,notes,{});
+test('all manuscript prose is available in exact ordered pages, with meaningful beats',()=>{for(const b of blocks.filter(x=>x.type==='p')){const pages=scriptPages(b.text);assert.equal(pages.join(' '),b.text.trim().replace(/\s+/g,' '));assert.ok(pages.every(p=>p.split(/\s+/).length<=54));assert.ok(pages.length<32);for(let page=0;page<pages.length;page++){const c=confidenceContent({kind:'p',id:b.id,page});assert.equal(c.script,pages[page]);assert.ok(c.title);assert.ok(c.points.length);assert.ok(c.next.text);}}});
+test('Nigel view has points, supporting thought, and explicit return cue',()=>{for(const b of blocks.filter(x=>x.type==='nigel')){const c=confidenceContent({kind:'nigel',id:b.id});assert.deepEqual(c.points,b.points);assert.equal(c.script,notes[b.id].thought);assert.match(c.next.text,/RETURN TO ELI/);}});
+test('confidence layout includes timers, gray script, next cue, and floor-only manuscript pages',()=>{assert.ok(h.includes('id="displayremaining"'));assert.ok(h.includes('class="script-copy"'));assert.ok(h.includes('class="next-label">UP NEXT'));assert.ok(h.includes("if(d.kind==='p')return v==='floor'"));const api=readFileSync(new URL('../api/relationships-relay.js',import.meta.url),'utf8');assert.ok(api.includes("if(role==='floor')kinds.push('nigel','free','p')"));assert.ok(h.includes("if(view!=='floor'){renderAudience();return;}"));});
