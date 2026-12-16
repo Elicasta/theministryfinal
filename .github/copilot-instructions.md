@@ -1,0 +1,1 @@
+Before editing, read the repository root `AGENTS.md` and `CHATGPT_LOG.md`. Follow their shared contributor workflow, preserve historical entries, and append a dated handoff after authorized work. Never log secrets or private transcripts.
