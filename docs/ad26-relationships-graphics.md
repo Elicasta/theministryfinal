@@ -1,0 +1,3 @@
+# Built for Relationships illustrated presentation
+
+The live show includes 114 audience slides: the original 76 public cues, 14 chapter openers and 24 teaching graphics. All artwork is original inline vector art. No image import or ZIP is required. In the iPad manuscript, use Section graphic, Audience graphic, Both graphics or the full Slides bank. Preview show opens a separate local-only deck with keyboard navigation; it cannot publish to production. The confidence output keeps the timer, points, gray manuscript and Up Next, with a compact matching chapter motif. Nigel's notes never enter the audience renderer. The original native legacy deck remains unchanged as fallback. Physical visual verification is still needed.
