@@ -8,7 +8,7 @@ const lesson=JSON.parse(read('content/inner-healing-2026-10-25.json'));
 const engine=read('engine/engine.js');
 const escapeHtml=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slice=(start,end)=>{const a=engine.indexOf(start),b=engine.indexOf(end,a);assert.ok(a!==-1&&b>a,start+' not found');return engine.slice(a,b);};
-const renderFunctions=slice('function slideHtml(raw,withQr=true,language=state.language){','function normalizeScripture(v){')+
+const renderFunctions=slice('const scriptureParagraph=','const qr=')+'\n'+slice('function slideHtml(raw,withQr=true,language=state.language){','function normalizeScripture(v){')+
   '\n'+slice('function sermonSpanishSideSlide(s){','function sideTvExplanationHtml(note){')+
   '\n ({slideHtml,sermonSpanishSideSlide});';
 function runRender(){

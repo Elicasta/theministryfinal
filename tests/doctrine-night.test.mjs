@@ -300,8 +300,8 @@ test('side TVs render saved Spanish-only text with last-verse persistence and tr
   const first=engine.indexOf('function scriptureHtml(v){');
   const last=engine.indexOf('function projectorScriptureHtml(v){',first);
   assert.ok(first>0&&last>first);
-  const scriptureHtml=new Script(engine.slice(first,last)+';scriptureHtml;').runInNewContext({
-    normalizeScripture:v=>({...v,ref_es:v.ref_es||translate(v.ref_en)}),
+  const scriptureHtml=new Script(engine.slice(engine.indexOf('const scriptureParagraph='),engine.indexOf('const qr='))+engine.slice(first,last)+';scriptureHtml;').runInNewContext({
+    clean:x=>String(x||''),normalizeScripture:v=>({...v,ref_es:v.ref_es||translate(v.ref_en)}),
     verses:()=>lesson.verses,
     lesson,isMirroredSermon:()=>false,
     esc:value=>String(value||'').replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]))

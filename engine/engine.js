@@ -22,7 +22,24 @@ const ad26Screen=view==='projector'&&new URLSearchParams(location.search).get('a
 const ad26Preview=ad26Screen&&new URLSearchParams(location.search).get('ad26Preview')==='1';
 
 let library=null, lesson=null, questions=[], votes=[], bc=null, sbUrl='', sbKey='', sbClient=null, rtChannel=null, lastTs=0;
-let queuedSyncState=null,syncWriteBusy=false;
+let queuedSyncState=null,syncWriteBusy=false,syncRetry=null,syncFailures=0;
+let pendingIncoming=null,loadingIncoming=null,lessonRequest=0;
+let networkBusy=false,networkPoll=null,realtimeLoading=false,realtimeLive=false;
+const syncTimestamp=msg=>Number(msg?.state?.ts||msg?.ts)||0;
+const validSyncMessage=msg=>msg?.type===TYPE&&msg.room===ROOM&&Number.isFinite(syncTimestamp(msg))&&syncTimestamp(msg)>0;
+// A tab reload can interrupt an already-broadcast cue before its HTTP write
+// completes. Keep only that tab's unconfirmed latest cue, never a shared log.
+const outboxKey='ministry.sync.outbox.v1.'+view+(ad26Screen?'.ad26':'');
+function setQueuedSync(msg){
+  queuedSyncState=msg;
+  try{if(msg)sessionStorage.setItem(outboxKey,JSON.stringify(msg));else sessionStorage.removeItem(outboxKey)}catch(e){}
+}
+async function restoreOutbox(){
+  let msg;try{msg=JSON.parse(sessionStorage.getItem(outboxKey)||'null')}catch(e){}
+  if(!validSyncMessage(msg)||sessionNow()-syncTimestamp(msg)>600000||ad26Screen&&msg.state?.lessonId!=='ad26-built-for-relationships')return;
+  await handle(msg);
+  if(lastTs===syncTimestamp(msg)||pendingIncoming===msg)setQueuedSync(msg);
+}
 // A lightweight server clock aligns independent iPad, confidence and control devices.
 // The old local Date.now clock remains a fallback whenever the network is unavailable.
 let clockOffsetMs=0;
@@ -37,7 +54,7 @@ async function syncServerClock(){
     const result=await response.json();
     const serverTime=Number(result.now);
     if(!Number.isFinite(serverTime)||serverTime<1000000000000)return false;
-    clockOffsetMs=serverTime-(before+after)/2;
+    clockOffsetMs=Math.round(serverTime-(before+after)/2);
     tick();
     return true;
   }catch(e){return false}
@@ -53,20 +70,57 @@ function sessionElapsedLabel(seconds){
   const s=Math.max(0,Math.floor(Number(seconds)||0));
   return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
+// Use the row's server-generated updated_at as a compare-and-swap token.
+// A delayed retry must never overwrite a newer persisted cue.
+async function syncFetch(url,options={}){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+  try{
+    const r=await fetch(url,{...options,signal:controller.signal,cache:'no-store'});
+    if(!r.ok)throw new Error('Sync request returned '+r.status);
+    return await r.json();
+  }finally{clearTimeout(timeout)}
+}
+function syncHeaders(extra={}){return {apikey:sbKey,Authorization:'Bearer '+sbKey,...extra}}
+const syncRowUrl=()=>sbUrl+'/rest/v1/sync_state?id=eq.'+SYNC_ID;
+function rowMessage(row){
+  try{return typeof row?.payload==='string'?JSON.parse(row.payload):row?.payload}catch{return null}
+}
+async function getSyncRow(){
+  const rows=await syncFetch(syncRowUrl()+'&select=payload,updated_at',{headers:syncHeaders()});
+  if(!Array.isArray(rows))throw new Error('Invalid sync row');
+  return rows[0]||null;
+}
+function retrySync(){
+  if(syncRetry!==null)return;
+  syncRetry=setTimeout(()=>{syncRetry=null;void flushSyncState()},Math.min(15000,500*2**Math.min(syncFailures,5)));
+}
 async function flushSyncState(){
-  if(syncWriteBusy||!sbUrl||!sbKey)return;
+  if(syncWriteBusy||!sbUrl||!sbKey||syncRetry!==null)return;
   syncWriteBusy=true;
   try{
     while(queuedSyncState){
-      const msg=queuedSyncState;queuedSyncState=null;
+      const msg=queuedSyncState;
       try{
-        const response=await fetch(sbUrl+'/rest/v1/sync_state',{
-          method:'POST',
-          headers:{'Content-Type':'application/json',apikey:sbKey,Authorization:'Bearer '+sbKey,Prefer:'resolution=merge-duplicates,return=minimal'},
-          body:JSON.stringify({id:SYNC_ID,payload:JSON.stringify(msg),updated_at:new Date(msg.ts).toISOString()})
-        });
-        if(!response.ok)throw new Error('Sync write returned '+response.status);
-      }catch(err){window.MinistryIpadStatus?.('Live sync write failed. Check the projector and connection.','error')}
+        const row=await getSyncRow(),remote=rowMessage(row);
+        if(queuedSyncState!==msg)continue;
+        if(validSyncMessage(remote)&&syncTimestamp(remote)>=msg.ts){
+          setQueuedSync(null);syncFailures=0;
+          await handle(remote);continue;
+        }
+        if(msg.ts<lastTs||msg.ts<syncTimestamp(pendingIncoming)){setQueuedSync(null);continue}
+        const body=JSON.stringify({id:SYNC_ID,payload:JSON.stringify(msg),updated_at:new Date(msg.ts).toISOString()});
+        const headers=syncHeaders({'Content-Type':'application/json',Prefer:'return=representation'+(row?'':',resolution=ignore-duplicates')});
+        const result=await syncFetch(row?syncRowUrl()+'&updated_at=eq.'+encodeURIComponent(row.updated_at):sbUrl+'/rest/v1/sync_state',
+          {method:row?'PATCH':'POST',headers,body});
+        if(!Array.isArray(result)||!result.length)throw new Error('Sync row changed during write');
+        if(queuedSyncState===msg)setQueuedSync(null);
+        if(syncFailures)window.MinistryIpadStatus?.('Live sync recovered.','ok');
+        syncFailures=0;markSync(true,realtimeLive?'Live':'Polling');
+      }catch(err){
+        syncFailures++;markSync(false,'Sync pending · retrying');
+        window.MinistryIpadStatus?.('Live sync write pending. Retrying automatically.','error');
+        retrySync();break;
+      }
     }
   }finally{syncWriteBusy=false}
 }
@@ -312,8 +366,9 @@ function takeover(){
 }
 
 async function loadLesson(id,{broadcast=false,reset=false}={}){
-  const target=id||library?.latest;
+  const request=++lessonRequest,target=id||library?.latest;
   const next=await window.MinistryLessonLoader.get(target);
+  if(request!==lessonRequest)return false;
   lesson=next; state.lessonId=next.id; theme();
   if(!ad26Preview)try{localStorage.setItem('ministry_engine_lesson',next.id)}catch(e){}
   document.title=next.title+' · The Ministry';
@@ -339,6 +394,7 @@ async function bootstrap(){
   if(ad26Preview){await loadLesson(qLesson,{reset:true});const localGo=index=>{if(!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;state.started=true;state.slide=index;state.overlay=state.activePoll=state.activeQuestion=null;state.black=false;render();return true;};localGo(0);window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.slide,count:slides().length,black:false}),go:localGo});return;}
   startLocal();
   await syncServerClock();
+  await restoreOutbox();
   await initNetwork();
   bind();
   // Only an explicit event media launch takes the first cue.
@@ -348,7 +404,7 @@ async function bootstrap(){
   }
   if(ad26Screen){
     const mirror=new URLSearchParams(location.search).get('ad26Mirror')==='1';
-    if(!mirror){await loadLesson(qLesson,{reset:true});go(0);}
+    // Opening or reloading a receiver must not reset the live cue or timer.
     window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.started?state.slide:0,count:slides().length,black:!!state.black}),go:index=>{if(mirror||lesson?.id!==qLesson||!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;go(index);return true;}});
   }
   if(view==='class')initClass();
@@ -675,50 +731,93 @@ function bind(){
 }
 
 function startLocal(){try{bc=new BroadcastChannel(CHANNEL);bc.onmessage=e=>handle(e.data)}catch(e){}}
-async function config(){try{const r=await fetch('/api/config',{cache:'no-store'}),d=await r.json();sbUrl=d.supabaseUrl||'';sbKey=d.supabaseAnonKey||''}catch(e){}}
+async function config(){
+  const d=await syncFetch('/api/config');
+  sbUrl=d.supabaseUrl||'';sbKey=d.supabaseAnonKey||'';
+}
 async function readLatest(){
-  if(!sbUrl||!sbKey)return;
+  if(!sbUrl||!sbKey){await initNetwork();return}
   try{
-    const r=await fetch(sbUrl+'/rest/v1/sync_state?id=eq.'+SYNC_ID+'&select=payload',{headers:{apikey:sbKey,Authorization:'Bearer '+sbKey},cache:'no-store'});
-    const rows=await r.json(),raw=rows?.[0]?.payload,msg=typeof raw==='string'?JSON.parse(raw):raw;
-    if(msg?.type===TYPE&&msg.room===ROOM&&sessionNow()-(msg.ts||msg.state?.ts||0)<TTL)await handle(msg);
-  }catch(e){}
+    const msg=rowMessage(await getSyncRow());
+    if(validSyncMessage(msg)&&sessionNow()-syncTimestamp(msg)<TTL)await handle(msg);
+    if(pendingIncoming)await handle(pendingIncoming);
+    if(!queuedSyncState&&!pendingIncoming)markSync(true,realtimeLive?'Live':'Polling');
+    else if(syncRetry===null)void flushSyncState();
+  }catch(e){markSync(false,queuedSyncState?'Sync pending · retrying':'Offline · retrying')}
+  ensureRealtime();
+}
+function ensureRealtime(){
+  if(!sbUrl||!sbKey||rtChannel||realtimeLoading)return;
+  const start=()=>{realtimeLoading=false;try{
+    sbClient=sbClient||window.supabase.createClient(sbUrl,sbKey,{realtime:{params:{eventsPerSecond:20}}});
+    const channel=sbClient.channel('ministry-unified-live')
+      .on('broadcast',{event:'state'},({payload})=>handle(payload))
+      .on('postgres_changes',{event:'*',schema:'public',table:'sync_state',filter:'id=eq.'+SYNC_ID},p=>handle(rowMessage(p.new)));
+    rtChannel=channel;
+    channel.subscribe(status=>{
+      if(rtChannel!==channel)return;
+      realtimeLive=status==='SUBSCRIBED';
+      if(realtimeLive){if(!queuedSyncState&&!pendingIncoming)markSync(true,'Live');void readLatest()}
+      if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+        markSync(false,'Realtime reconnecting');
+        // Supabase retries transient errors itself; CLOSED needs a fresh channel.
+        if(status==='CLOSED'){rtChannel=null;void sbClient.removeChannel(channel).catch(()=>{})}
+      }
+    });
+  }catch(e){rtChannel=null;markSync(false,'Polling')}};
+  if(window.supabase)start();else{
+    realtimeLoading=true;
+    const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    const timer=setTimeout(failed,5000);
+    function failed(){clearTimeout(timer);sc.remove();realtimeLoading=false}
+    sc.onload=()=>{clearTimeout(timer);start()};sc.onerror=failed;document.head.appendChild(sc);
+  }
 }
 async function initNetwork(){
-  await config();
-  if(!sbUrl||!sbKey){markSync(false,'Local only');return}
-  await readLatest();
-  const start=()=>{try{
-    sbClient=window.supabase.createClient(sbUrl,sbKey,{realtime:{params:{eventsPerSecond:20}}});
-    rtChannel=sbClient.channel('ministry-unified-live')
-      .on('broadcast',{event:'state'},({payload})=>handle(payload))
-      .on('postgres_changes',{event:'*',schema:'public',table:'sync_state',filter:'id=eq.'+SYNC_ID},p=>{try{const raw=p.new?.payload,m=typeof raw==='string'?JSON.parse(raw):raw;handle(m)}catch(e){}})
-      .subscribe(status=>{
-        if(status==='SUBSCRIBED'){markSync(true,'Live');void readLatest()}
-        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')markSync(false,'Realtime error')
-      });
-  }catch(e){markSync(false,'Realtime error')}};
-  if(window.supabase)start();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';sc.onload=start;document.head.appendChild(sc)}
-  setInterval(readLatest,3000);
+  if(networkPoll===null)networkPoll=setInterval(readLatest,3000);
+  if(networkBusy)return;
+  networkBusy=true;
+  try{
+    await config();
+    if(!sbUrl||!sbKey){markSync(false,'Local only · retrying');return}
+    await readLatest();
+    if(syncRetry===null)void flushSyncState();
+  }catch(e){markSync(false,'Local only · retrying')}
+  finally{networkBusy=false}
 }
 function markSync(ok,label){if($('conf-sync')){$('conf-sync').textContent=label;$('conf-sync').dataset.live=ok?'yes':'no'}if($('ipad-sync')){$('ipad-sync').textContent=label;$('ipad-sync').dataset.live=ok?'yes':'no'}if($('r-dot'))$('r-dot').classList.toggle('live',ok);if($('r-sync'))$('r-sync').textContent=label;if($('class-dot'))$('class-dot').classList.toggle('live',ok);if($('class-sync'))$('class-sync').textContent=label}
 async function handle(msg){
-  if(msg?.type!==TYPE||msg.room!==ROOM)return;
-  const incoming=msg.state||msg;if(ad26Screen&&incoming.lessonId!=='ad26-built-for-relationships')return;const ts=Number(incoming.ts||msg.ts)||0;if(ts&&lastTs&&ts<=lastTs)return;lastTs=Math.max(lastTs,ts);
-  const nextLesson=incoming.lessonId||state.lessonId;
-  state={...state,...incoming,type:TYPE,room:ROOM};
-  if(nextLesson&&nextLesson!==lesson?.id)await loadLesson(nextLesson);
-  // Mirrored sermons always display the current Spanish cue; manual Scripture takes priority.
-  // Non-mirrored lessons retain the explicit Scripture-TV standby behavior.
-  render();
+  if(!validSyncMessage(msg))return;
+  const incoming=msg.state||msg;if(ad26Screen&&incoming.lessonId!=='ad26-built-for-relationships')return;
+  const ts=syncTimestamp(msg);
+  if(ts<=lastTs||ts<syncTimestamp(pendingIncoming))return;
+  if(loadingIncoming&&ts===syncTimestamp(loadingIncoming))return;
+  pendingIncoming=msg;loadingIncoming=msg;
+  const request=++lessonRequest;
+  try{
+    const target=incoming.lessonId||state.lessonId;
+    const next=target&&target!==lesson?.id?await window.MinistryLessonLoader.get(target):lesson;
+    if(request!==lessonRequest||pendingIncoming!==msg||ts<=lastTs)return;
+    const changed=next!==lesson;
+    lesson=next;state={...state,...incoming,type:TYPE,room:ROOM};
+    lastTs=ts;pendingIncoming=null;
+    if(queuedSyncState&&queuedSyncState.ts<=ts)setQueuedSync(null);
+    if(changed&&next){
+      theme();try{localStorage.setItem('ministry_engine_lesson',next.id)}catch(e){}
+      document.title=next.title+' · The Ministry';buildForView();
+    }
+    render();
+  }catch(e){markSync(false,'Cue loading · retrying')}
+  finally{if(loadingIncoming===msg)loadingIncoming=null}
 }
 function send(){
-  const ts=Math.max(sessionNow(),lastTs+1);lastTs=ts;
+  const ts=Math.max(sessionNow(),lastTs+1,syncTimestamp(pendingIncoming)+1);lastTs=ts;
+  pendingIncoming=null;lessonRequest++;
   state={...state,room:ROOM,type:TYPE,seq:(state.seq||0)+1,ts,lessonId:lesson?.id||state.lessonId};
   const msg={type:TYPE,room:ROOM,state:{...state},ts:state.ts};
   try{if(!bc)bc=new BroadcastChannel(CHANNEL);bc.postMessage(msg)}catch(e){}
-  try{rtChannel?.send({type:'broadcast',event:'state',payload:msg})}catch(e){}
-  if(sbUrl&&sbKey){queuedSyncState=msg;void flushSyncState()}
+  try{rtChannel?.send({type:'broadcast',event:'state',payload:msg})?.catch(()=>{})}catch(e){}
+  setQueuedSync(msg);void flushSyncState();
 }
 
 const classLabels={

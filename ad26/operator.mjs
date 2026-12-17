@@ -2,7 +2,7 @@ import {normalizeReadingMode,scriptureBank,readingReference,scripturePages,topic
 import {wordDeckFor,wordPreviewDeck} from "./built-on-the-word-deck.mjs";
 import {DISPLAY_MODELS,ROOM_MODES,outputCount,outputSlot,normalizeDisplays,activeProfile,changeDisplay,mirrorCue} from "./output-config.mjs";
 import {COLOR_CONTROLS,NEUTRAL_COLOR,normalizeColor,normalizeMode,isNeutralColor,sameColor,applyColor} from "./output-color.mjs";
-import {LESSONS,TOKEN_KEY,validToken,validState,validAction,validPlayerStatus,validSlideIndex,randomId,screenURL,nextState} from "./screencast-contract.mjs";
+import {LESSONS,TOKEN_KEY,validToken,validState,validAction,validPlayerStatus,validSlideIndex,randomId,screenURL,nextState,targetSlide} from "./screencast-contract.mjs";
 import {connect} from "./screencast-link.mjs";
 import {loadPreviews,wordSlides,cleanWordDeck} from "./slide-grid.mjs";
 const $=id=>document.getElementById(id);
@@ -15,7 +15,7 @@ state={...state,readingMode:normalizeReadingMode(state.readingMode),scripture:va
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
 let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",gridKey="",pending=null,receiverWord=null;
 $("browse-lesson").value=browse;
-let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="";const selected={word:0,relationships:0,journey:0};let previewEnabled=true,previewLesson=null,previewWordKey="",previewIndex=-1,previewLoad=0,previewTimer=null;const outputAcks=new Map();
+let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="",mirrorStamp=0;const selected={word:0,relationships:0,journey:0};let previewEnabled=true,previewLesson=null,previewWordKey="",previewIndex=-1,previewLoad=0,previewTimer=null;const outputAcks=new Map();
 const link=connect(token,message=>{
  if(message.kind==="hello")publish();
  if(message.kind!=="ack"||message.revision!==state.revision||typeof message.receiver!=="string"||!Number.isSafeInteger(message.seq))return;
@@ -26,9 +26,9 @@ const link=connect(token,message=>{
  if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending&&(wasPending||previousIndex!==live.index||previousCount!==live.count)&&!state.black&&!live.black&&state.mode==="slides")selected[state.lesson]=live.index;
  sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
-function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;link.send(m);}}
+function sendMirror(force=false){if(state.outputCount<2||!ready||!live||!connected())return;const m=mirrorCue(state.launch,live,state.lesson==="word"?receiverWord:null),key=JSON.stringify(m);if(force||key!==mirrorKey){mirrorKey=key;mirrorStamp=Math.max(Date.now(),mirrorStamp+1);link.send({...m,revision:state.revision,stamp:mirrorStamp});}}
 function publish(){if(sendTimer!==null){clearTimeout(sendTimer);sendTimer=null;}link.send({kind:"state",state});sendMirror(true);}
-function update(next,{throttle=false}={}){const changed=next.launch!==state.launch||next.lesson!==state.lesson;state=next;if(changed){ready=false;live=null;pending=null;receiverWord=null;mirrorKey="";}if(calibrationSlot>state.outputCount)calibrationSlot=1;save(stateKey,JSON.stringify(state));render();if(throttle){if(sendTimer===null)sendTimer=setTimeout(publish,100);}else publish();}
+function update(next,{throttle=false}={}){const changed=next.launch!==state.launch||next.lesson!==state.lesson;state=next;pending=null;if(changed){ready=false;live=null;pending=null;receiverWord=null;mirrorKey="";}if(calibrationSlot>state.outputCount)calibrationSlot=1;save(stateKey,JSON.stringify(state));render();if(throttle){if(sendTimer===null)sendTimer=setTimeout(publish,100);}else publish();}
 function outputUpdate(patch,throttle=false){update(nextState(state,state.lesson,state.black,state.launch,patch),{throttle});}
 function connected(){return Date.now()-lastAck<8500}
 function canControl(){return connected()&&ready&&state.mode==="slides"&&!!state.lesson&&!!live&&!state.black&&!state.scripture&&(state.lesson!=="word"||live.readingMode===state.readingMode)}
@@ -65,7 +65,7 @@ function render(){
  document.querySelectorAll("[data-action]").forEach(b=>b.disabled=!canControl());
  renderGrid();renderProgram();renderScriptureBank();
 }
-function takeSlide(index){if(state.scripture&&browse===state.lesson)return;if(!validSlideIndex(index,decks[browse]?.length))return;selected[browse]=index;if(browse!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black){pending=null;render();return;}pending={index,at:Date.now()};render();link.send({kind:"goto",launch:state.launch,id:randomId(),index});}
+function takeSlide(index,target=browse){if(state.scripture&&target===state.lesson)return;if(!validSlideIndex(index,decks[target]?.length))return;selected[target]=index;if(target!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black&&!pending){pending=null;render();return;}const command={kind:"goto",launch:state.launch,revision:state.revision,id:randomId(),index,stamp:mirrorStamp=Math.max(Date.now(),mirrorStamp+1)};pending={index,at:Date.now(),command};render();link.send(command);}
 function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships")url.searchParams.set("ad26Preview","1");if(lesson==="word"){url.searchParams.set("readingMode",state.readingMode);if(receiverWord)url.searchParams.set("ad26Mirror","1");}return url.href;}
 function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer;if(browse==="word")p?.setReadingMode?.(state.readingMode);const s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
 function renderProgram(){const chosen=selected[browse]??0,items=decks[browse]||[];$("program-title").textContent=items[chosen]?.title||LESSONS[browse].title;const liveHere=browse===state.lesson&&connected()&&ready&&live?.index===chosen&&!state.black&&state.mode==="slides"&&!live.black&&!state.scripture;$("program-state").textContent=(pending&&browse===state.lesson?"Cue pending":liveHere?"Receiver confirmed · slide "+(chosen+1):"Local preview · slide "+(chosen+1))+" / "+(items.length||"…");$("program-flag").textContent=liveHere?"RECEIVER CONFIRMED":"LOCAL PREVIEW";$("program-monitor").dataset.confirmed=String(!!liveHere);$("program-monitor").hidden=!previewEnabled;if(!previewEnabled)return;const wordKey=browse==="word"&&receiverWord?JSON.stringify(receiverWord):"";if(previewLesson!==browse||wordKey!==previewWordKey){previewLesson=browse;previewWordKey=wordKey;previewIndex=-1;if(wordKey)try{sessionStorage.setItem("ad26.mirror.word.deck",wordKey)}catch{}$("program-cover").textContent="Loading slide preview…";$("program-cover").style.display="grid";$("program-frame").src=previewURL(browse);}syncPreview();}
@@ -73,7 +73,7 @@ $("program-toggle").addEventListener("click",()=>{previewEnabled=!previewEnabled
 $("program-frame").addEventListener("load",()=>{previewIndex=-1;syncPreview();});
 setInterval(syncPreview,250);
 
-function action(a){if(!canControl()||!validAction(a))return;link.send({kind:"action",launch:state.launch,id:randomId(),action:a});}
+function action(a){if(!canControl()||!validAction(a))return;const index=targetSlide(a,pending?.index??live.index,live.count);if(index!==null)takeSlide(index,state.lesson);}
 document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.lesson;if(!Object.hasOwn(LESSONS,id))return;browse=id;$("browse-lesson").value=id;
  if(state.lesson===id){if(state.mode!=="slides"||state.scripture)update(nextState(state,id,state.black,state.launch,{mode:"slides",scripture:null}));else render();return;}
@@ -152,4 +152,4 @@ $("scripture-prev").onclick=()=>bankMove(-1);$("scripture-next").onclick=()=>ban
 $("scripture-return").onclick=()=>outputUpdate({scripture:null});
 
 loadPreviews(localStorage).then(result=>{decks=result;decks.word=wordSlides(receiverWord||wordPreviewDeck(wordDeckFor(state.readingMode)));gridKey="";render();});
-setInterval(()=>{if(pending&&Date.now()-pending.at>3500){pending=null;$("setup-status").textContent="Slide confirmation timed out. Verify the projector connection before trying again.";}publish();render();},2500);render();publish();
+setInterval(()=>{if(pending&&Date.now()-pending.at>3500){pending=null;$("setup-status").textContent="Slide confirmation timed out. Verify the projector connection before trying again.";}else if(pending&&canControl())link.send(pending.command);publish();render();},2500);render();publish();
