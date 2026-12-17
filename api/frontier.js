@@ -1,3 +1,4 @@
+import {itemCount,itemHistory,recordItem} from '../frontier/item-reveal.mjs';
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 // Vercel bundles root API .js as CommonJS; load the shared ESM data asynchronously.
 const content=import('../frontier/content.mjs');
@@ -28,7 +29,7 @@ export function makeHandler(db=restStore(),env=process.env){
  const attendee=async b=>{if(!token(b.token))throw fail(401,'Join the youth room first.');const [a]=await db('attendees','GET',{token_hash:eq(hash(b.token)),limit:'1'});if(!a)throw fail(401,'Join the youth room first.');return a};
  const host=b=>{const secret=env.FRONTIER_HOST_CODE;if(!secret)throw fail(503,'Host access has not been configured.');if(typeof b.hostCode!=='string'||!timingSafeEqual(Buffer.from(hash(secret)),Buffer.from(hash(b.hostCode))))throw fail(403,'Incorrect host code.')};
  const counts=async s=>{if(!s.poll)return [];const rows=await db('votes','GET',{poll:eq(s.poll),select:'option'});const a=polls[s.poll].options.map(()=>0);for(const row of rows)if(Number.isInteger(row.option)&&row.option>=0&&row.option<a.length)a[row.option]++;return a};
- const snapshot=async(s,isHost=false)=>({revision:s.revision,session:sessionForBank(s.bank).id,cue:s.cue,bank:s.bank,revealed:s.revealed,poll:s.poll,pollOpen:s.poll_open,pollReveal:s.poll_reveal,gameCode:s.game_code,timerUntil:s.timer_until,serverTime:Date.now(),counts:isHost||s.poll_reveal?await counts(s):null});
+ const snapshot=async(s,isHost=false)=>({revision:s.revision,session:sessionForBank(s.bank).id,cue:s.cue,bank:s.bank,revealed:s.revealed.filter(id=>own(cues,id)),itemIndex:itemHistory(s.revealed,cues)[s.cue]?.index||0,itemProgress:Object.fromEntries(Object.entries(itemHistory(s.revealed,cues)).map(([id,p])=>[id,p.max])),poll:s.poll,pollOpen:s.poll_open,pollReveal:s.poll_reveal,gameCode:s.game_code,timerUntil:s.timer_until,serverTime:Date.now(),counts:isHost||s.poll_reveal?await counts(s):null});
  return async function handler(req,res){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
@@ -93,15 +94,22 @@ export function makeHandler(db=restStore(),env=process.env){
     if(b.session!=null&&!target)throw fail(400,'Invalid session.');
     if(b.kind==='startSession'){
       if(!target)throw fail(400,'Choose a session.');
-      b.kind='cue';b.cue=target.order[0];
+      b.kind='cue';b.cue=target.order[0];b.itemIndex=0;
     }else if(target&&target.id!==live)throw fail(409,'Another session is live. Activate this session first.');
     if(b.kind==='cue'&&own(cues,b.cue)){
       if(target&&b.cue!=='black'&&sessionForCue(b.cue).id!==target.id)throw fail(400,'Cue belongs to another session.');
       const c=cues[b.cue];patch={cue:b.cue,game_code:null,timer_until:null,poll:null,poll_open:false,poll_reveal:false};
-      if(c.bank){patch.bank=c.bank;patch.revealed=[...new Set([...s.revealed,b.cue])];}
+      const index=b.itemIndex??0;
+      if(!Number.isInteger(index)||index<0||index>=itemCount(c))throw fail(400,'Invalid item.');
+      if(c.bank){patch.bank=c.bank;patch.revealed=recordItem([...new Set([...s.revealed,b.cue])],c,index,cues);}
       else if(b.cue!=='black')patch.bank='departure';
       if(c.pollId){patch.poll=c.pollId;patch.poll_open=true;}
       if(c.minutes)patch.timer_until=Date.now()+c.minutes*60000;
+    }else if(b.kind==='item'){
+      const c=cues[s.cue],index=b.index,current=itemHistory(s.revealed,cues)[s.cue]?.index||0;
+      if(s.poll||s.game_code||s.timer_until)throw fail(409,'Return to the lesson first.');
+      if(!Number.isInteger(index)||index<0||index>=itemCount(c)||Math.abs(index-current)!==1)throw fail(400,'Invalid item.');
+      patch={revealed:recordItem(s.revealed,c,index,cues)};
     }else if(b.kind==='poll'&&own(polls,b.poll)){if(target&&sessionForPoll(b.poll).id!==target.id)throw fail(400,'Poll belongs to another session.');patch={poll:b.poll,poll_open:true,poll_reveal:false};}
     else if(b.kind==='closePoll'){if(!s.poll)throw fail(409,'No active poll.');patch={poll_open:false,poll_reveal:true};}
     else if(b.kind==='hidePoll'){patch={poll:null,poll_open:false,poll_reveal:false};}

@@ -135,3 +135,11 @@ body.projector{background:#000;overflow:hidden}
 /* A longer section list cannot cover the participation panels on a tablet. */
 .banks{max-height:calc(100dvh - 100px);overflow:auto;align-content:start;overscroll-behavior:contain}
 @media(max-width:1050px){.banks{position:static;max-height:none;overflow:visible}}
+
+/* One readable item per cue; the slide identity stays unchanged. */
+.projector .item-focus{width:100%;max-width:82cqw;margin:.6cqw 0;align-self:center}
+.projector .item-focus article{padding:2.4cqw 3.2cqw;background:#1a1510e8;border:1px solid #d9aa6870;border-left:.45cqw solid var(--accent);border-radius:.7cqw}
+.projector .item-focus .slide-tag{font-size:1.2cqw;letter-spacing:.14em;color:var(--accent);font-weight:750}
+.projector .item-focus h2{font-size:3.2cqw;line-height:1.1;margin:.7cqw 0}
+.projector .item-focus p{font-size:3.1cqw;line-height:1.23;margin:0;max-width:none}
+.easy-copy,#live-text,#shared p,#portal-live p{white-space:pre-wrap}
