@@ -15,3 +15,8 @@ Independent from the main auditorium. The six teaching banks run 10:10–12:30; 
 Participant check-in requests email and a name, but does **not** verify email ownership or merge accounts. The server uses a random device credential, hashed at rest, and HMAC-hashes the email. Notes are private to that device credential, saved locally and remotely, and exportable. Cross-device notes recovery requires a future verified-email login. Questions store no account identity. Polls store one vote per device credential, not per verified person. Host access is a server-validated secret, not the legacy public teaching controller. The projector/portal are read-only with respect to teaching state.
 
 Local unit tests use a mock store and do not touch production. A live two-device rehearsal is required before relying on the real room. The feature deliberately does not use or change the main auditorium output or lesson state.
+
+## Expanded visual deck
+The 121-slide visual library is optional, not a scripted order. The six host banks retain independent point and KJV pads and now include additional visual teaching cards with facilitator-only riff prompts. Opening slides are in Departure. The audience receives only shared slide content; private prompts are not rendered on the projector or attendee portal.
+
+Use `/frontier/?view=preview` to review every slide without host login, live cue writes, or touching the session. Choose any slide from the selector, or use the left/right arrow keys. Existing display and join URLs stay the same.

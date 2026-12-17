@@ -78,3 +78,33 @@ test('Frontier projector has square QR container and theme artwork',()=>{
  assert.match(js,/data-scene=/);
  assert.match(js,/class="display-stage black"/);
 });
+
+test('expanded Frontier slide library has stable unique cues and renderable variants',async()=>{
+ const {openingSlides,expansion,presentationOrder}=await import('../frontier/content.mjs');
+ const {slideMarkup,sceneFor}=await import('../frontier/slide-layout.mjs');
+ assert.equal(presentationOrder.length,121);
+ assert.equal(new Set(presentationOrder).size,presentationOrder.length);
+ assert.equal(Object.keys(cues).length,presentationOrder.length+1); // blackout excluded from preview
+ const kinds=new Set();
+ for(const id of presentationOrder){
+  const c=cues[id],html=slideMarkup(c);
+  assert.ok(c&&c.title&&html.includes('slide-footer'),id);
+  assert.ok(html.includes(c.kind==='scripture'?'scripture-reference':'<h1>'),id);
+  if(c.riff)assert.ok(!html.includes(c.riff),id+' private host guidance');
+  if(c.items?.length)for(const [heading] of c.items)assert.ok(html.includes(heading.replace(/&/g,'&amp;')),id);
+  const scene=sceneFor(c,c.bank);
+  assert.ok(readFileSync(new URL('../frontier/artwork/'+scene+'.webp',import.meta.url)).length>1000);
+  kinds.add(c.kind);
+ }
+ assert.ok(kinds.size>=12);
+ assert.equal(openingSlides.length,3);
+ for(const bank of banks)assert.ok(expansion[bank.id].length>=4);
+});
+test('expanded cue can be taken and revealed without changing poll or attendance implementation',async()=>{
+ const {call}=fixture();
+ const result=await call('take',{hostCode:'test-host',kind:'cue',cue:'unknown-decision-filter',revision:0});
+ assert.equal(result.state.cue,'unknown-decision-filter');
+ assert.equal(result.state.bank,'unknown');
+ assert.deepEqual(result.state.revealed,['unknown-decision-filter']);
+ assert.ok(cues[result.state.cue].text.includes('Responsibility'));
+});
