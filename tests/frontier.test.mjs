@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {makeHandler} from '../api/frontier.js';
-import {banks,cues,polls} from '../frontier/content.mjs';
+import {banks,cues,polls,sessions,allBanks,sessionPosition,sessionAdjacent,sessionForCue} from '../frontier/content.mjs';
 const clone=x=>structuredClone(x);
 function fixture(){
  const rows={state:[{id:'frontier-2026',revision:0,cue:'welcome',bank:'departure',revealed:[],poll:null,poll_open:false,poll_reveal:false,game_code:null,timer_until:null}],attendees:[],questions:[],votes:[]};
  async function db(table,method,filters,body,prefer=''){
-  const matches=x=>Object.entries(filters).filter(([,v])=>v.startsWith('eq.')).every(([k,v])=>String(x[k])===v.slice(3));
+  const matches=x=>Object.entries(filters).filter(([,v])=>v.startsWith('eq.')||v.startsWith('in.')).every(([k,v])=>v.startsWith('eq.')?String(x[k])===v.slice(3):v.slice(4,-1).split(',').includes(String(x[k])));
   if(method==='GET')return clone(rows[table].filter(matches));
   if(method==='PATCH'){const a=rows[table].filter(matches);a.forEach(x=>Object.assign(x,clone(body)));return clone(a)}
   if(method==='POST'){
@@ -23,7 +23,7 @@ function fixture(){
 }
 const token=()=>randomBytes(32).toString('hex');
 test('six independent teaching banks and distinct KJV pads',()=>{
- assert.equal(banks.length,6);assert.ok(Object.keys(cues).length>70);assert.equal(Object.keys(polls).length,7);
+ assert.equal(banks.length,6);assert.ok(Object.keys(cues).length>70);assert.equal(Object.keys(polls).filter(id=>id==='opening'||banks.some(b=>b.id===id)).length,7);
  for(const b of banks)for(const p of b.points){assert.equal(cues[b.id+'-'+p[0]+'-verse'].text,p[4]);assert.notEqual(p[2],p[4]);assert.ok(p[3])}
 });
 test('host gate, revision compare-and-swap and separate public state',async()=>{
@@ -84,7 +84,7 @@ test('expanded Frontier slide library has stable unique cues and renderable vari
  const {slideMarkup,sceneFor}=await import('../frontier/slide-layout.mjs');
  assert.equal(presentationOrder.length,121);
  assert.equal(new Set(presentationOrder).size,presentationOrder.length);
- assert.equal(Object.keys(cues).length,presentationOrder.length+1); // blackout excluded from preview
+ assert.equal(Object.keys(cues).length,sessions.reduce((n,s)=>n+s.order.length,0)+1); // blackout excluded from preview
  const kinds=new Set();
  for(const id of presentationOrder){
   const c=cues[id],html=slideMarkup(c);
@@ -127,4 +127,52 @@ test('projector headlines use consistent caps without changing KJV text',()=>{
  const css=readFileSync(new URL('../frontier/frontier.css',import.meta.url),'utf8');
  assert.match(css,/\.projector \.display-stage h1,\.projector \.display-stage h2,\.projector \.scripture-reference[^}]*\{text-transform:uppercase\}/);
  for(const bank of banks)for(const p of bank.points)assert.equal(cues[bank.id+'-'+p[0]+'-verse'].text,p[4]);
+});
+
+test('all three sessions have independent complete sequences and renderable cues',async()=>{
+ const {slideMarkup,sceneFor}=await import('../frontier/slide-layout.mjs');
+ const ids=sessions.flatMap(s=>s.order);
+ assert.equal(ids.length,257);assert.equal(new Set(ids).size,ids.length);
+ assert.equal(allBanks.length,25);
+ for(const session of sessions){
+  for(const [i,id] of session.order.entries()){
+   const c=cues[id],html=slideMarkup(c);
+   assert.equal(sessionForCue(id).id,session.id);
+   assert.ok(html.includes('slide-footer'),id);
+   if(c.riff)assert.ok(!html.includes(c.riff),id);
+   assert.ok(readFileSync(new URL('../frontier/artwork/'+sceneFor(c,c.bank)+'.webp',import.meta.url)).length>1000,id);
+   assert.equal(sessionPosition(session.id,id,c.bank),i);
+   assert.equal(sessionAdjacent(session.id,id,c.bank,-1,1),session.order[i+1]??null);
+   assert.equal(sessionAdjacent(session.id,id,c.bank,-1,-1),session.order[i-1]??null);
+   if(c.pollId)assert.ok(polls[c.pollId].options.length<=4);
+  }
+ }
+});
+
+test('switching explicitly activates session, protects against old controllers, preserves notes and polls',async()=>{
+ const {call,rows}=fixture(),t=token();let rev=0;
+ const take=async(session,kind,extra={})=>{const d=await call('take',{hostCode:'test-host',revision:rev,session,kind,...extra});if(d.ok)rev=d.state.revision;return d};
+ await call('join',{token:t,name:'QA',email:'qa@example.test'});
+ await call('notes',{token:t,bank:'departure',text:'Morning'});
+ await take('1','cue',{cue:'departure'});
+ assert.equal((await take('2','cue',{cue:'s2-opening-cover'})).status,409);
+ assert.equal((await take('2','startSession')).state.session,'2');
+ assert.equal((await take('1','timer',{minutes:2})).status,409);
+ assert.equal((await take('2','cue',{cue:'s3-gather-cover'})).status,400);
+ assert.equal((await take('2','poll',{poll:'opening'})).status,400);
+ await call('notes',{token:t,bank:'s2-blockers',text:'Afternoon'});
+ const p=await take('2','cue',{cue:'s2-voice-retaliate'});
+ assert.equal(p.state.poll,'s2-voice-retaliate');assert.ok(p.state.pollOpen);
+ await call('vote',{token:t,poll:p.state.poll,option:1});
+ assert.equal((await take('2','closePoll')).state.counts[1],1);
+ assert.equal((await take('2','cue',{cue:'s2-break-timer'})).state.timerUntil> Date.now(),true);
+ assert.equal((await take('3','startSession')).state.session,'3');
+ const game=await take('3','game',{code:'ABC123'});assert.equal(game.state.gameCode,'ABC123');
+ await take('3','cue',{cue:'s3-cost-sacrifice'});assert.equal((await call('state')).state.gameCode,null);
+ await call('notes',{token:t,bank:'s3-cost',text:'Evening'});
+ assert.deepEqual((await call('me',{token:t})).notes,{departure:'Morning','s2-blockers':'Afternoon','s3-cost':'Evening'});
+ assert.equal((await call('pollHistory',{hostCode:'test-host',session:'2'})).results['s2-voice-retaliate'][1],1);
+ assert.equal(rows.votes.length,1);
+ assert.ok((await call('state')).state.revealed.includes('departure'));
+ assert.equal((await take('1','startSession')).state.session,'1');
 });

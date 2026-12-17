@@ -1,7 +1,7 @@
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 // Vercel bundles root API .js as CommonJS; load the shared ESM data asynchronously.
 const content=import('../frontier/content.mjs');
-let banks,cues,polls;
+let banks,cues,polls,getSession,sessionForBank,sessionForCue,sessionForPoll;
 const room='frontier-2026';
 const tables={state:'ad26_frontier_state',attendees:'ad26_frontier_attendees',questions:'ad26_frontier_questions',votes:'ad26_frontier_votes'};
 const fail=(status,message)=>Object.assign(new Error(message),{status});
@@ -28,12 +28,12 @@ export function makeHandler(db=restStore(),env=process.env){
  const attendee=async b=>{if(!token(b.token))throw fail(401,'Join the youth room first.');const [a]=await db('attendees','GET',{token_hash:eq(hash(b.token)),limit:'1'});if(!a)throw fail(401,'Join the youth room first.');return a};
  const host=b=>{const secret=env.FRONTIER_HOST_CODE;if(!secret)throw fail(503,'Host access has not been configured.');if(typeof b.hostCode!=='string'||!timingSafeEqual(Buffer.from(hash(secret)),Buffer.from(hash(b.hostCode))))throw fail(403,'Incorrect host code.')};
  const counts=async s=>{if(!s.poll)return [];const rows=await db('votes','GET',{poll:eq(s.poll),select:'option'});const a=polls[s.poll].options.map(()=>0);for(const row of rows)if(Number.isInteger(row.option)&&row.option>=0&&row.option<a.length)a[row.option]++;return a};
- const snapshot=async(s,isHost=false)=>({revision:s.revision,cue:s.cue,bank:s.bank,revealed:s.revealed,poll:s.poll,pollOpen:s.poll_open,pollReveal:s.poll_reveal,gameCode:s.game_code,timerUntil:s.timer_until,serverTime:Date.now(),counts:isHost||s.poll_reveal?await counts(s):null});
+ const snapshot=async(s,isHost=false)=>({revision:s.revision,session:sessionForBank(s.bank).id,cue:s.cue,bank:s.bank,revealed:s.revealed,poll:s.poll,pollOpen:s.poll_open,pollReveal:s.poll_reveal,gameCode:s.game_code,timerUntil:s.timer_until,serverTime:Date.now(),counts:isHost||s.poll_reveal?await counts(s):null});
  return async function handler(req,res){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
   try{
-   ({banks,cues,polls}=await content);
+   ({allBanks:banks,cues,polls,getSession,sessionForBank,sessionForCue,sessionForPoll}=await content);
    const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
    if(!b||typeof b!=='object'||JSON.stringify(b).length>24000)throw fail(400,'Invalid request.');
    if(b.action==='state')return res.json({ok:true,state:await snapshot(await read())});
@@ -42,6 +42,14 @@ export function makeHandler(db=restStore(),env=process.env){
     const questions=await db('questions','GET',{select:'id,body,status,created_at',order:'created_at.asc',limit:'500'});
     const attendees=await db('attendees','GET',{select:'token_hash',limit:'1000'});
     return res.json({ok:true,state:await snapshot(s,true),questions,attendance:attendees.length});
+   }
+   if(b.action==='pollHistory'){
+    host(b);const session=getSession(b.session);if(!session)throw fail(400,'Invalid session.');
+    const ids=Object.keys(polls).filter(id=>sessionForPoll(id).id===session.id);
+    const rows=await db('votes','GET',{poll:'in.('+ids.join(',')+')',select:'poll,option',limit:'10000'});
+    const results=Object.fromEntries(ids.map(id=>[id,polls[id].options.map(()=>0)]));
+    for(const row of rows)if(own(results,row.poll)&&Number.isInteger(row.option)&&row.option>=0&&row.option<results[row.poll].length)results[row.poll][row.option]++;
+    return res.json({ok:true,results});
    }
    if(b.action==='join'){
     const name=clean(b.name,80),email=clean(b.email,254).toLowerCase();
@@ -80,11 +88,22 @@ export function makeHandler(db=restStore(),env=process.env){
    if(b.action==='take'){
     host(b);const s=await read();if(b.revision!==s.revision)throw fail(409,'Live state changed. Review it and tap again.');
     let patch={};
+    const live=sessionForBank(s.bank).id;
+    const target=b.session==null?null:getSession(b.session);
+    if(b.session!=null&&!target)throw fail(400,'Invalid session.');
+    if(b.kind==='startSession'){
+      if(!target)throw fail(400,'Choose a session.');
+      b.kind='cue';b.cue=target.order[0];
+    }else if(target&&target.id!==live)throw fail(409,'Another session is live. Activate this session first.');
     if(b.kind==='cue'&&own(cues,b.cue)){
+      if(target&&b.cue!=='black'&&sessionForCue(b.cue).id!==target.id)throw fail(400,'Cue belongs to another session.');
       const c=cues[b.cue];patch={cue:b.cue,game_code:null,timer_until:null,poll:null,poll_open:false,poll_reveal:false};
       if(c.bank){patch.bank=c.bank;patch.revealed=[...new Set([...s.revealed,b.cue])];}
-    }else if(b.kind==='poll'&&own(polls,b.poll)){patch={poll:b.poll,poll_open:true,poll_reveal:false};}
-    else if(b.kind==='closePoll'){patch={poll_open:false,poll_reveal:true};}
+      else if(b.cue!=='black')patch.bank='departure';
+      if(c.pollId){patch.poll=c.pollId;patch.poll_open=true;}
+      if(c.minutes)patch.timer_until=Date.now()+c.minutes*60000;
+    }else if(b.kind==='poll'&&own(polls,b.poll)){if(target&&sessionForPoll(b.poll).id!==target.id)throw fail(400,'Poll belongs to another session.');patch={poll:b.poll,poll_open:true,poll_reveal:false};}
+    else if(b.kind==='closePoll'){if(!s.poll)throw fail(409,'No active poll.');patch={poll_open:false,poll_reveal:true};}
     else if(b.kind==='hidePoll'){patch={poll:null,poll_open:false,poll_reveal:false};}
     else if(b.kind==='game'&&typeof b.code==='string'&&/^[A-Z0-9]{6}$/.test(b.code)){patch={game_code:b.code,timer_until:null,poll:null,poll_open:false,poll_reveal:false};}
     else if(b.kind==='gameEnd'){patch={game_code:null};}

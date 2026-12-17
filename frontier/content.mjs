@@ -92,3 +92,36 @@ export function adjacentCue(cue,bank,last,direction){
  const i=scriptPosition(cue,bank,last)+direction;
  return i>=0&&i<presentationOrder.length?presentationOrder[i]:null;
 }
+
+// The morning exports above remain stable for existing operators and links.
+import {afternoon,evening} from './full-day.mjs';
+const extraBanks=[...afternoon,...evening].map(b=>({...b,color:'#d9aa68',question:b.title,main:b.slides[0].text}));
+export const allBanks=[...banks,...extraBanks];
+for(const b of extraBanks)for(const raw of b.slides){
+ const id=b.id+'-'+raw.id;
+ const c={...raw,id,bank:b.id,scene:raw.scene||b.scene,summary:raw.text};
+ if(c.items)c.text=[raw.text,...c.items.map(([k,v])=>k+' — '+v)].filter(Boolean).join('\n');
+ if(c.options){polls[id]={title:c.title,options:c.options};c.pollId=id;c.text=c.title+'\n'+c.options.join('\n');}
+ cues[id]=c;
+}
+const orderFor=sections=>sections.flatMap(b=>b.slides.map(c=>b.id+'-'+c.id));
+export const sessions=[
+ {id:'1',title:'The Great Frontier',roman:'I',time:'10:00 AM–12:30 PM',format:'Interactive seminar',banks:banks.map(b=>b.id),order:presentationOrder},
+ {id:'2',title:'Led by the Spirit',roman:'II',time:'2:30–4:30 PM',format:'Interactive Bible study',banks:afternoon.map(b=>b.id),order:orderFor(afternoon)},
+ {id:'3',title:'Beyond the Frontier',roman:'III',time:'5:00–7:30 PM',format:'Youth service',banks:evening.map(b=>b.id),order:orderFor(evening)}
+];
+export const getSession=id=>sessions.find(s=>s.id===String(id));
+export const sessionForBank=bank=>sessions.find(s=>s.banks.includes(bank))||sessions[0];
+export const sessionForCue=cue=>sessionForBank(cues[cue]?.bank);
+export const sessionForPoll=poll=>sessionForBank(cues[poll]?.bank||poll);
+export const sessionOrder=id=>getSession(id)?.order||presentationOrder;
+export function sessionPosition(session,cue,bank,last=-1){
+ const order=sessionOrder(session),i=order.indexOf(cue);
+ if(i>=0)return i;
+ if(last>=0&&last<order.length)return last;
+ const j=order.findIndex(id=>cues[id]?.bank===bank);
+ return Math.max(0,j);
+}
+export function sessionAdjacent(session,cue,bank,last,direction){
+ return sessionOrder(session)[sessionPosition(session,cue,bank,last)+direction]||null;
+}
