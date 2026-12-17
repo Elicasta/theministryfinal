@@ -102,3 +102,32 @@ body.projector{background:#000;overflow:hidden}
 .projector .display-stage[data-kind="activity"] h1{font-size:5cqw}
 .projector .compare-columns h2,.projector .concept-grid h2,.projector .route-grid h2{font-size:2cqw;letter-spacing:-.015em}
 #script-current,#script-next-title,.banks button strong,.pad strong{text-transform:uppercase}
+
+/* Shared youth room, explicitly activated independent session banks. */
+.session-manager h2{margin:0;font-size:1rem;letter-spacing:.04em}
+.session-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.session-tile{display:grid;text-align:left;justify-content:start;gap:5px;min-height:80px;padding:13px}
+.session-tile small{font-size:10px;color:var(--muted);line-height:1.2}
+.session-tile strong{text-transform:uppercase;font-size:15px;line-height:1.2}
+.session-tile.active{background:#392b1c}
+.activation strong{flex:1;font-size:13px;color:var(--accent);min-width:150px}
+#easy-panel{display:none}
+.easy-mode #easy-panel{display:block}
+.easy-mode #bank{display:none}
+.easy-panel h1{font-size:clamp(24px,3.4vw,40px);text-transform:uppercase;line-height:1.05}
+.easy-copy{white-space:pre-line;line-height:1.5;font-size:18px}
+.speaker-notes{background:#171410;border-left:3px solid var(--accent);padding:12px;margin:16px 0}
+.speaker-notes h3{color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.12em;margin-bottom:5px}
+.speaker-notes p{margin:0}
+.easy-panel select,.portal select{display:block;width:100%;padding:12px;border-radius:9px;background:#171511;border:1px solid var(--line);color:var(--ink);font:inherit;margin:5px 0 12px}
+.easy-panel details{margin-top:16px}
+.easy-panel details .padgrid{margin-top:10px}
+#take-jump{width:100%}
+.day-row{display:grid;padding:9px;border-left:3px solid var(--line);margin:5px 0;gap:4px}
+.day-row.current{border-color:var(--green);background:#243127}
+#shared h3{margin-top:16px;color:var(--accent)}
+#shared details{padding:8px 0;border-bottom:1px solid var(--line)}
+#poll-history details{margin:8px 0;font-size:13px}
+#scores .row{margin-bottom:8px;justify-content:space-between}
+.projector .display-stage[data-kind="poll"] .concept-grid p{font-size:2.15cqw}
+@media(max-width:650px){.session-tiles{grid-template-columns:1fr}.session-tile{min-height:55px}.easy-mode .banks{grid-template-columns:repeat(2,1fr)}}

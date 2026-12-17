@@ -22,3 +22,14 @@ The 121-slide visual library is optional, not a scripted order. The six host ban
 Use `/frontier/?view=preview` to review every slide without host login, live cue writes, or touching the session. Choose any slide from the selector, or use the left/right arrow keys. Existing display and join URLs stay the same.
 
 The host's guided sequence shows the current slide, position, and upcoming slide title. Previous/Next follow the curated teaching progression, with Scriptures and scenarios interleaved. Manually sending a different pad immediately moves the sequence cursor to that cue. Polls, games, and timers leave the underlying teaching cue in place. Moving forward restores teaching output; blackout retains the last known cursor. Local preview uses the exact same progression.
+
+## Full day (Sessions I–III)
+- Master controller: `/frontier/?view=host` (Session I defaults to full controls).
+- Session II speaker: `/frontier/?view=host&session=2&mode=easy` (2:30–4:30 PM).
+- Session III operator: `/frontier/?view=host&session=3&mode=easy` (5:00–7:30 PM).
+- Rehearsal without broadcasting: `/frontier/?view=preview&session=2` or `session=3`.
+- One existing QR, participant login and projector for the whole day.
+
+Selecting a session is a local browse, not a live command. Connect with the existing host code, then confirm Start Session to switch the shared youth output. A controller scoped to an inactive session cannot take a cue, poll, timer or game. Previous/Next stop at the end of the selected session; jump to any cue or choose Full controls. Guided poll cards open voting and the timed break cards start the five-minute countdown. Close & reveal before advancing. Poll history is host-only. Questions are a shared moderated queue across the day; notes and revealed teaching are grouped by session/bank. No database migration required. The six-blocker poll uses two four-choice rounds to preserve the existing vote constraint. The physical team challenge has local score buttons; the existing optional Bible Battle engine still uses a separate explicit-code game. Speaker notes are intentionally excluded from displayed slides, not authentication-protected source content. Worship songs and assigned participants are still placeholders, not invented selections.
+
+Automated browser rehearsal: start from an isolated in-memory store with `node scripts/test-frontier-browser.cjs` after installing Playwright/Chromium. Never run synthetic writes on the actual youth room.
