@@ -94,8 +94,10 @@ const fakeSDK=`window.supabase={createClient:()=>({channel(name){
      await op.locator('#black').click();await receiver.page.waitForFunction(()=>document.querySelector('#black').hidden);
      console.log('PASS AD26 '+id+' paired cue '+(index+1)+' and blackout/restore');
    }
+   console.log('Persisted before reload:',row&&JSON.parse(row.payload).state.lessonId,row&&JSON.parse(row.payload).state.slide);
    await receiver.page.reload();await op.waitForFunction(()=>document.querySelector('#connection').dataset.live==='true',null,{timeout:30000});
-   await receiver.page.waitForFunction(()=>document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status().index===5,null,{timeout:20000});
+   try{await receiver.page.waitForFunction(()=>document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status().index===5,null,{timeout:20000});}
+   catch(e){console.error('Reload state',await receiver.page.evaluate(()=>({src:document.querySelector('#deck').src,player:document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status(),outbox:!!sessionStorage.getItem('ministry.sync.outbox.v1.projector.ad26')})),row&&JSON.parse(row.payload).state.lessonId,row&&JSON.parse(row.payload).state.slide);throw e;}
    console.log('PASS AD26 Relationships receiver reload retained active cue');
    assert.deepEqual(errors,[]);console.log('No uncaught page errors. Mock persisted writes:',writes);
  }finally{await browser.close();server.close()}

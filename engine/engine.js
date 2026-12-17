@@ -26,7 +26,20 @@ let queuedSyncState=null,syncWriteBusy=false,syncRetry=null,syncFailures=0;
 let pendingIncoming=null,loadingIncoming=null,lessonRequest=0;
 let networkBusy=false,networkPoll=null,realtimeLoading=false,realtimeLive=false;
 const syncTimestamp=msg=>Number(msg?.state?.ts||msg?.ts)||0;
-const validSyncMessage=msg=>msg?.type===TYPE&&msg.room===ROOM&&Number.isSafeInteger(syncTimestamp(msg))&&syncTimestamp(msg)>0;
+const validSyncMessage=msg=>msg?.type===TYPE&&msg.room===ROOM&&Number.isFinite(syncTimestamp(msg))&&syncTimestamp(msg)>0;
+// A tab reload can interrupt an already-broadcast cue before its HTTP write
+// completes. Keep only that tab's unconfirmed latest cue, never a shared log.
+const outboxKey='ministry.sync.outbox.v1.'+view+(ad26Screen?'.ad26':'');
+function setQueuedSync(msg){
+  queuedSyncState=msg;
+  try{if(msg)sessionStorage.setItem(outboxKey,JSON.stringify(msg));else sessionStorage.removeItem(outboxKey)}catch(e){}
+}
+async function restoreOutbox(){
+  let msg;try{msg=JSON.parse(sessionStorage.getItem(outboxKey)||'null')}catch(e){}
+  if(!validSyncMessage(msg)||sessionNow()-syncTimestamp(msg)>600000||ad26Screen&&msg.state?.lessonId!=='ad26-built-for-relationships')return;
+  await handle(msg);
+  if(lastTs===syncTimestamp(msg)||pendingIncoming===msg)setQueuedSync(msg);
+}
 // A lightweight server clock aligns independent iPad, confidence and control devices.
 // The old local Date.now clock remains a fallback whenever the network is unavailable.
 let clockOffsetMs=0;
@@ -41,7 +54,7 @@ async function syncServerClock(){
     const result=await response.json();
     const serverTime=Number(result.now);
     if(!Number.isFinite(serverTime)||serverTime<1000000000000)return false;
-    clockOffsetMs=serverTime-(before+after)/2;
+    clockOffsetMs=Math.round(serverTime-(before+after)/2);
     tick();
     return true;
   }catch(e){return false}
@@ -91,16 +104,17 @@ async function flushSyncState(){
         const row=await getSyncRow(),remote=rowMessage(row);
         if(queuedSyncState!==msg)continue;
         if(validSyncMessage(remote)&&syncTimestamp(remote)>=msg.ts){
-          queuedSyncState=null;syncFailures=0;
+          setQueuedSync(null);syncFailures=0;
           await handle(remote);continue;
         }
-        if(msg.ts<lastTs||msg.ts<syncTimestamp(pendingIncoming)){queuedSyncState=null;continue}
+        if(msg.ts<lastTs||msg.ts<syncTimestamp(pendingIncoming)){setQueuedSync(null);continue}
         const body=JSON.stringify({id:SYNC_ID,payload:JSON.stringify(msg),updated_at:new Date(msg.ts).toISOString()});
         const headers=syncHeaders({'Content-Type':'application/json',Prefer:'return=representation'+(row?'':',resolution=ignore-duplicates')});
         const result=await syncFetch(row?syncRowUrl()+'&updated_at=eq.'+encodeURIComponent(row.updated_at):sbUrl+'/rest/v1/sync_state',
           {method:row?'PATCH':'POST',headers,body});
         if(!Array.isArray(result)||!result.length)throw new Error('Sync row changed during write');
-        if(queuedSyncState===msg)queuedSyncState=null;
+        if(queuedSyncState===msg)setQueuedSync(null);
+        if(syncFailures)window.MinistryIpadStatus?.('Live sync recovered.','ok');
         syncFailures=0;markSync(true,realtimeLive?'Live':'Polling');
       }catch(err){
         syncFailures++;markSync(false,'Sync pending · retrying');
@@ -380,6 +394,7 @@ async function bootstrap(){
   if(ad26Preview){await loadLesson(qLesson,{reset:true});const localGo=index=>{if(!Number.isSafeInteger(index)||index<0||index>=slides().length)return false;state.started=true;state.slide=index;state.overlay=state.activePoll=state.activeQuestion=null;state.black=false;render();return true;};localGo(0);window.AD26ScreenPlayer=Object.freeze({status:()=>({index:state.slide,count:slides().length,black:false}),go:localGo});return;}
   startLocal();
   await syncServerClock();
+  await restoreOutbox();
   await initNetwork();
   bind();
   // Only an explicit event media launch takes the first cue.
@@ -726,7 +741,7 @@ async function readLatest(){
     const msg=rowMessage(await getSyncRow());
     if(validSyncMessage(msg)&&sessionNow()-syncTimestamp(msg)<TTL)await handle(msg);
     if(pendingIncoming)await handle(pendingIncoming);
-    if(!queuedSyncState)markSync(true,realtimeLive?'Live':'Polling');
+    if(!queuedSyncState&&!pendingIncoming)markSync(true,realtimeLive?'Live':'Polling');
     else if(syncRetry===null)void flushSyncState();
   }catch(e){markSync(false,queuedSyncState?'Sync pending · retrying':'Offline · retrying')}
   ensureRealtime();
@@ -742,7 +757,7 @@ function ensureRealtime(){
     channel.subscribe(status=>{
       if(rtChannel!==channel)return;
       realtimeLive=status==='SUBSCRIBED';
-      if(realtimeLive){if(!queuedSyncState)markSync(true,'Live');void readLatest()}
+      if(realtimeLive){if(!queuedSyncState&&!pendingIncoming)markSync(true,'Live');void readLatest()}
       if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
         markSync(false,'Realtime reconnecting');
         // Supabase retries transient errors itself; CLOSED needs a fresh channel.
@@ -786,7 +801,7 @@ async function handle(msg){
     const changed=next!==lesson;
     lesson=next;state={...state,...incoming,type:TYPE,room:ROOM};
     lastTs=ts;pendingIncoming=null;
-    if(queuedSyncState&&queuedSyncState.ts<=ts)queuedSyncState=null;
+    if(queuedSyncState&&queuedSyncState.ts<=ts)setQueuedSync(null);
     if(changed&&next){
       theme();try{localStorage.setItem('ministry_engine_lesson',next.id)}catch(e){}
       document.title=next.title+' · The Ministry';buildForView();
@@ -802,7 +817,7 @@ function send(){
   const msg={type:TYPE,room:ROOM,state:{...state},ts:state.ts};
   try{if(!bc)bc=new BroadcastChannel(CHANNEL);bc.postMessage(msg)}catch(e){}
   try{rtChannel?.send({type:'broadcast',event:'state',payload:msg})?.catch(()=>{})}catch(e){}
-  queuedSyncState=msg;void flushSyncState();
+  setQueuedSync(msg);void flushSyncState();
 }
 
 const classLabels={

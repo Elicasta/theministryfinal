@@ -5,13 +5,13 @@ import {Script} from 'node:vm';
 const src=readFileSync(new URL('../engine/engine.js',import.meta.url),'utf8');
 const slice=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 const cue=(ts,slide,lessonId='A')=>({type:'state',room:'room',ts,state:{ts,slide,lessonId}});
-function fixture(){
+function fixture(storage=new Map()){
  const timers=[],renders=[],statuses=[],requests=[];
  let row=null,fail=0,conflict=null;
  const ctx={
   AbortController,URLSearchParams,Date,Math,
   setTimeout:(fn,ms)=>{const t={fn,ms};timers.push(t);return t},clearTimeout:()=>{},
-  window:{MinistryLessonLoader:{get:async id=>({id,title:id})}},document:{},localStorage:{setItem(){}},
+  window:{MinistryLessonLoader:{get:async id=>({id,title:id})}},document:{},localStorage:{setItem(){}},sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
   markSync:(_,label)=>statuses.push(label),theme(){},buildForView(){},render(){renders.push(api.snapshot())},
   fetch:async(url,opts)=>{
    const method=opts.method||'GET';requests.push(method);
@@ -23,12 +23,12 @@ function fixture(){
    row={...JSON.parse(opts.body),updated_at:'server-token'};return response([row]);
   }
  };
- const api=new Script(`const TYPE='state',ROOM='room',SYNC_ID=1,ad26Screen=false;
+ const api=new Script(`const TYPE='state',ROOM='room',SYNC_ID=1,ad26Screen=false,view='presenter';
  let lesson={id:'A'},state={lessonId:'A',slide:0},lastTs=0,sbUrl='https://mock.invalid',sbKey='mock',bc=null,rtChannel=null;
  `+slice('let queuedSyncState=','// A lightweight server clock')+
  slice('// Use the row\'s server-generated','let classEmail=')+
  slice('async function handle(msg)','const classLabels=')+
- `function sessionNow(){return 1000}({handle,send,flushSyncState, snapshot:()=>({id:lesson.id,slide:state.slide,lastTs,queued:queuedSyncState?.ts,pending:syncTimestamp(pendingIncoming)}),queue:m=>{queuedSyncState=m;lastTs=m.ts},retry:()=>{syncRetry=null;return flushSyncState()}})`).runInNewContext(ctx);
+ `function sessionNow(){return 1000}({handle,send,flushSyncState,restoreOutbox, snapshot:()=>({id:lesson.id,slide:state.slide,lastTs,queued:queuedSyncState?.ts,pending:syncTimestamp(pendingIncoming)}),queue:m=>{setQueuedSync(m);lastTs=m.ts},retry:()=>{syncRetry=null;return flushSyncState()}})`).runInNewContext(ctx);
  return {api,ctx,renders,statuses,requests,fail:n=>fail=n,row:()=>row,remote:m=>row={payload:JSON.stringify(m),updated_at:'server-token'},conflict:m=>conflict={payload:JSON.stringify(m),updated_at:'remote-token'}};
 }
 test('failed persistence retains newest cue; successful retry does not replay obsolete cue',async()=>{
@@ -52,4 +52,13 @@ test('failed lesson read keeps previous coherent screen and same cue can retry',
  const f=fixture();let attempts=0;f.ctx.window.MinistryLessonLoader.get=async id=>{if(!attempts++)throw Error('offline');return {id}};
  const msg=cue(20,3,'B');await f.api.handle(msg);assert.equal(f.api.snapshot().id,'A');assert.equal(f.api.snapshot().lastTs,0);
  await f.api.handle(msg);assert.equal(f.api.snapshot().id,'B');assert.equal(f.api.snapshot().slide,3);assert.equal(f.api.snapshot().lastTs,20);
+});
+
+test('an interrupted write survives a same-tab reload and clears after persistence',async()=>{
+ const storage=new Map(),first=fixture(storage);first.fail(1);first.api.queue(cue(100,2));await first.api.flushSyncState();
+ const reopened=fixture(storage);await reopened.api.restoreOutbox();assert.equal(reopened.api.snapshot().slide,2);
+ await reopened.api.flushSyncState();assert.equal(JSON.parse(reopened.row().payload).state.slide,2);assert.equal(storage.size,0);
+});
+test('legacy fractional clock timestamps remain valid',async()=>{
+ const f=fixture();await f.api.handle(cue(20.5,4));assert.equal(f.api.snapshot().slide,4);
 });

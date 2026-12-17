@@ -132,13 +132,13 @@ test('confidence view loads full current manuscript, next cue and live Scripture
 });
 
 test('rejoining the live session preserves timer origin and missed cues are replayed',()=>{
-  assert.match(engine,/await syncServerClock\(\);\s*await initNetwork\(\)/);
+  assert.match(engine,/await syncServerClock\(\);\s*await restoreOutbox\(\);\s*await initNetwork\(\)/);
   assert.match(engine,/const t=Math\.max\(0,Math\.min\(Number\(i\)\|\|0,ss\.length-1\)\),now=sessionNow\(\)/);
   assert.match(engine,/Date\.now\(\)\+clockOffsetMs/);
   assert.match(engine,/window\.addEventListener\('pageshow',catchUp\)/);
   assert.match(engine,/window\.addEventListener\('online',catchUp\)/);
   assert.match(engine,/document\.addEventListener\('visibilitychange'/);
-  assert.match(engine,/if\(realtimeLive\)\{if\(!queuedSyncState\)markSync\(true,'Live'\);void readLatest\(\)\}/);
+  assert.match(engine,/if\(realtimeLive\)\{if\(!queuedSyncState&&!pendingIncoming\)markSync\(true,'Live'\);void readLatest\(\)\}/);
   assert.match(engine,/setInterval\(readLatest,3000\)/);
   assert.match(engine,/const ts=Math\.max\(sessionNow\(\),lastTs\+1,syncTimestamp\(pendingIncoming\)\+1\)/);
   const resetBody=section('function reset(){','function clearTakeover(){');
