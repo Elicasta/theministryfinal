@@ -6,7 +6,7 @@ const read=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},save=(k,
 const joinURL=new URL('/ad26/relationships-participate.html',location.origin).href;
 const code=s=>/^[a-f0-9]{64}$/.test(s||'');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function api(body){const r=await fetch('/api/relationships-participation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(8000)});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Connection interrupted. Try again.');return d;}
+async function api(body){const r=await fetch('/api/relationships-participation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(8000)});let d;try{d=await r.json()}catch{throw Error('Connection interrupted. Try again.')}if(!r.ok||!d.ok)throw Error(d.error||'Connection interrupted. Try again.');return d;}
 const bridge=window.AD26Relationships;
 const qr=(el,url=joinURL)=>{if(!el||!window.QRCode||el.dataset.link===url)return;el.replaceChildren();el.dataset.link=url;new window.QRCode(el,{text:url,width:340,height:340,colorDark:'#111111',colorLight:'#ffffff',correctLevel:window.QRCode.CorrectLevel.M});};
 const result=(s)=>{const a=s.counts?.agree||0,d=s.counts?.disagree||0,total=a+d;return '<div class="rel-results">'+[['AGREE',a],['DISAGREE',d]].map(([label,n])=>'<div class="rel-result"><span>'+label+'</span><b>'+(total?Math.round(n*100/total):0)+'% · '+n+'</b><div class="rel-bar"><span style="width:'+(total?n*100/total:0)+'%"></span></div></div>').join('')+'</div><p class="rel-muted">'+total+' response'+(total===1?'':'s')+'</p>';};

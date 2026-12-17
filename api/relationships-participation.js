@@ -1,12 +1,12 @@
 import {createHash,timingSafeEqual,randomUUID} from 'node:crypto';
-import {bySection,choices} from '../ad26/relationships-interactive-content.mjs';
+const content=()=>import('../ad26/relationships-interactive-content.mjs');
 const ROOM='relationships-adult-2026';
 const tables={state:'ad26_relationships_participation',attendees:'ad26_relationships_attendees',questions:'ad26_relationships_questions',mic:'ad26_relationships_mic_requests',votes:'ad26_relationships_votes',cast:'rpc/ad26_relationships_cast_vote'};
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const eq=s=>'eq.'+s, token=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s), uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(s);
 const clean=(s,max)=>typeof s==='string'?s.trim().slice(0,max):'';
-const section=s=>typeof s==='string'&&Object.hasOwn(bySection,s);
+
 export function restStore(env=process.env,fetcher=fetch){return async (table,method='GET',filters={},body,prefer='return=representation')=>{
  const key=env.SUPABASE_SERVICE_ROLE_KEY||env.SUPABASE_SECRET_KEY,url=env.SUPABASE_URL;
  if(!key||!url)throw fail(503,'Adult seminar storage is unavailable.');
@@ -26,6 +26,7 @@ export function makeHandler(db=restStore(),env=process.env){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
   try{
+   const {bySection,choices}=await content();const section=s=>typeof s==='string'&&Object.hasOwn(bySection,s);
    const b=typeof req.body==='string'?JSON.parse(req.body):req.body;if(!b||typeof b!=='object'||JSON.stringify(b).length>12000)throw fail(400,'Invalid request.');
    if(b.action==='state')return res.json({ok:true,state:await snapshot(await read())});
    if(b.action==='hostState'){host(b);const s=await read();const [attendees,questions,mic]=await Promise.all([db('attendees','GET',{select:'name',order:'name.asc',limit:'1000'}),db('questions','GET',{select:'id,body,author_name,status,created_at',status:'eq.pending',order:'created_at.asc',limit:'300'}),db('mic','GET',{select:'id,name,topic,status,created_at',status:'in.(pending,called)',order:'created_at.asc',limit:'200'})]);return res.json({ok:true,state:await snapshot(s,true),attendees:attendees.map(a=>a.name),questions,mic});}
