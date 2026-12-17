@@ -75,6 +75,10 @@ const fakeSDK=`window.supabase={createClient:()=>({channel(name){
    await right.ctx.setOffline(false);await right.page.evaluate(()=>window.dispatchEvent(new Event('online')));await waitCue(right.page,11);
    await ipad.evaluate(()=>MinistryIpad.toggleBlack());await projector.page.waitForFunction(()=>!document.querySelector('#p-black').classList.contains('hidden'));
    await ipad.evaluate(()=>MinistryIpad.toggleBlack());await projector.page.waitForFunction(()=>document.querySelector('#p-black').classList.contains('hidden'));
+   await ipad.evaluate(()=>MinistryIpad.pushVerse(0));
+   await Promise.all([left.page,right.page].map(p=>p.waitForFunction(()=>MinistryIpad.getState().scriptureCueMode==='manual'&&!!MinistryIpad.getState().scriptureOutput)));
+   assert.equal(await left.page.locator('#scripture-content').innerHTML(),await right.page.locator('#scripture-content').innerHTML());
+   await ipad.evaluate(()=>MinistryIpad.clearPresentedScripture());await Promise.all([left.page,right.page].map(p=>p.waitForFunction(()=>MinistryIpad.getState().scriptureCueMode==='slide')));
    const timer=await ipad.evaluate(()=>MinistryIpad.getState().startedAt);await confidence.page.reload();await waitCue(confidence.page,11);assert.equal(await confidence.page.evaluate(()=>MinistryIpad.getState().startedAt),timer);
    const stale=JSON.parse(row.payload);stale.state.slide=1;stale.state.ts-=1000;stale.ts-=1000;
    await projector.page.evaluate(m=>{const b=new BroadcastChannel('ministry-unified-v2');b.postMessage(m);b.close()},stale); // same-tab channel delivered to engine
@@ -84,14 +88,23 @@ const fakeSDK=`window.supabase={createClient:()=>({channel(name){
    const {page:op}=await screen('/ad26/operator.html',{width:1024,height:768},{hasTouch:true});
    const paired=await op.locator('#url').inputValue();
    const receiver=await screen(paired.slice(origin.length),{width:1920,height:1080});
+   await op.locator('#output-count').evaluate(el=>{el.value='2';el.dispatchEvent(new Event('change',{bubbles:true}))});
+   const mirrorURL=new URL(paired);mirrorURL.searchParams.set('output','2');
+   const mirror=await screen(mirrorURL.href.slice(origin.length),{width:1920,height:1080});
    for(const [id,index] of [['journey',4],['word',3],['relationships',5]]){
      await op.locator('[data-lesson="'+id+'"]').click();
      await op.waitForFunction(()=>document.querySelector('#connection').dataset.live==='true',null,{timeout:30000});
      await op.locator('.slide-tile[data-index="'+index+'"]').click();
      await op.waitForFunction(i=>document.querySelector('.slide-tile.on-air')?.dataset.index===String(i),index,{timeout:20000});
      await receiver.page.waitForFunction(i=>document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status().index===i,index,{timeout:20000});
-     await op.locator('#black').click();await receiver.page.waitForFunction(()=>!document.querySelector('#black').hidden);
-     await op.locator('#black').click();await receiver.page.waitForFunction(()=>document.querySelector('#black').hidden);
+     await mirror.page.waitForFunction(i=>document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status().index===i&&document.querySelector('#black').hidden,index,{timeout:20000});
+     await op.locator('#black').click();await Promise.all([receiver.page,mirror.page].map(p=>p.waitForFunction(()=>!document.querySelector('#black').hidden)));
+     await op.locator('#black').click();await Promise.all([receiver.page,mirror.page].map(p=>p.waitForFunction(()=>document.querySelector('#black').hidden)));
+     if(id!=='relationships'){
+       await receiver.page.reload();
+       await receiver.page.waitForFunction(i=>document.querySelector('#deck').contentWindow.AD26ScreenPlayer?.status().index===i&&document.querySelector('#black').hidden,index,{timeout:20000});
+       console.log('PASS AD26 '+id+' receiver reload retained active cue');
+     }
      console.log('PASS AD26 '+id+' paired cue '+(index+1)+' and blackout/restore');
    }
    console.log('Persisted before reload:',row&&JSON.parse(row.payload).state.lessonId,row&&JSON.parse(row.payload).state.slide);
