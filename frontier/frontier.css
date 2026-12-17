@@ -131,3 +131,7 @@ body.projector{background:#000;overflow:hidden}
 #scores .row{margin-bottom:8px;justify-content:space-between}
 .projector .display-stage[data-kind="poll"] .concept-grid p{font-size:2.15cqw}
 @media(max-width:650px){.session-tiles{grid-template-columns:1fr}.session-tile{min-height:55px}.easy-mode .banks{grid-template-columns:repeat(2,1fr)}}
+
+/* A longer section list cannot cover the participation panels on a tablet. */
+.banks{max-height:calc(100dvh - 100px);overflow:auto;align-content:start;overscroll-behavior:contain}
+@media(max-width:1050px){.banks{position:static;max-height:none;overflow:visible}}
