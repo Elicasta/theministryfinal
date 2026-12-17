@@ -1,7 +1,8 @@
-import {itemCount,itemHistory,recordItem} from '../frontier/item-reveal.mjs';
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 // Vercel bundles root API .js as CommonJS; load the shared ESM data asynchronously.
 const content=import('../frontier/content.mjs');
+const reveal=import('../frontier/item-reveal.mjs');
+let itemCount,itemHistory,recordItem;
 let banks,cues,polls,getSession,sessionForBank,sessionForCue,sessionForPoll;
 const room='frontier-2026';
 const tables={state:'ad26_frontier_state',attendees:'ad26_frontier_attendees',questions:'ad26_frontier_questions',votes:'ad26_frontier_votes'};
@@ -35,6 +36,7 @@ export function makeHandler(db=restStore(),env=process.env){
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
   try{
    ({allBanks:banks,cues,polls,getSession,sessionForBank,sessionForCue,sessionForPoll}=await content);
+   ({itemCount,itemHistory,recordItem}=await reveal);
    const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
    if(!b||typeof b!=='object'||JSON.stringify(b).length>24000)throw fail(400,'Invalid request.');
    if(b.action==='state')return res.json({ok:true,state:await snapshot(await read())});

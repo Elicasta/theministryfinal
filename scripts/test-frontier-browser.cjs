@@ -45,7 +45,7 @@ const server=spawn(process.execPath,['scripts/frontier-test-server.mjs',process.
  await d.waitForFunction(()=>document.querySelector('.item-focus')?.textContent.includes('I find giving advice'));
  await phone.waitForFunction(()=>document.querySelector('#portal-live').textContent.includes('I find giving advice'));
  assert(!(await phone.locator('#shared').textContent()).includes('Sometimes I pray'));
- assert.equal(await h.locator('#script-current').innerText(),'Choose your side');
+ assert.equal(await h.locator('#script-current').textContent(),'Choose your side');
  await h.click('#script-prev');
  await d.waitForFunction(()=>document.querySelector('.item-focus')?.textContent.includes('I would rather know my future'));
  for(let i=2;i<=4;i++){await h.click('#script-next');await h.waitForFunction(n=>document.querySelector('#script-progress').textContent.includes('ITEM '+n+' / 4'),i)}

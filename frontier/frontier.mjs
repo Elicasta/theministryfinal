@@ -69,7 +69,7 @@ function hostClick(e){
  if(d.action==='history'){loadHistory();return}
  if(d.score){const i=Number(d.score)-1;teamScores[i]=Math.max(0,teamScores[i]+Number(d.delta));save('teamScores',teamScores);updateScores();return}
  if(d.action==='resetScore'){if(confirm('Reset local team scores?')){teamScores=[0,0];save('teamScores',teamScores);updateScores()}return}
- if(d.step){const n=Number(d.step);if(withinItem(n))take('item',{index:activeItem()+n});else{const id=sessionAdjacent(selected.id,state.cue,state.bank,scriptCursor,n);if(id)take('cue',{cue:id,itemIndex:n<0?itemCount(cues[id])-1:0},true)}}
+ if(d.step){const n=Number(d.step);if(withinItem(n))take('item',{index:activeItem()+n});else{const id=sessionAdjacent(selected.id,state.cue,state.bank,scriptCursor,n);if(id)take('cue',{cue:id,itemIndex:n<0?(state.itemProgress?.[id]||0):0},true)}}
  else if(d.bank){bank=banks.find(b=>b.id===d.bank);renderBank()}
  else if(d.cue)take('cue',{cue:d.cue},true)
  else if(d.poll)take('poll',{poll:d.poll})
