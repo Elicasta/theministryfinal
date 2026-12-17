@@ -91,7 +91,7 @@ test('expanded Frontier slide library has stable unique cues and renderable vari
   assert.ok(c&&c.title&&html.includes('slide-footer'),id);
   assert.ok(html.includes(c.kind==='scripture'?'scripture-reference':'<h1>'),id);
   if(c.riff)assert.ok(!html.includes(c.riff),id+' private host guidance');
-  if(c.items?.length)for(const [heading] of c.items)assert.ok(html.includes(heading.replace(/&/g,'&amp;')),id);
+  if(c.items?.length)for(const [i,[heading]] of c.items.entries())assert.ok(slideMarkup(c,i).includes(heading.replace(/&/g,'&amp;')),id);
   const scene=sceneFor(c,c.bank);
   assert.ok(readFileSync(new URL('../frontier/artwork/'+scene+'.webp',import.meta.url)).length>1000);
   kinds.add(c.kind);
@@ -175,4 +175,42 @@ test('switching explicitly activates session, protects against old controllers, 
  assert.equal(rows.votes.length,1);
  assert.ok((await call('state')).state.revealed.includes('departure'));
  assert.equal((await take('1','startSession')).state.session,'1');
+});
+
+test('item reveals are synchronized, bounded, archived without spoilers and reset on manual take',async()=>{
+ const {call}=fixture(),hostCode='test-host';let rev=0;
+ const take=async(kind,extra={})=>{const r=await call('take',{hostCode,revision:rev,session:'2',kind,...extra});if(r.ok)rev=r.state.revision;return r};
+ await take('startSession');
+ const cue='s2-opening-choices';
+ let r=await take('cue',{cue});
+ assert.equal(r.state.itemIndex,0);
+ assert.equal(r.state.itemProgress[cue],0);
+ assert.equal((await take('item',{index:2})).status,400);
+ assert.equal((await take('item',{index:1})).state.itemIndex,1);
+ assert.equal((await call('state')).state.itemIndex,1);
+ assert.equal((await take('item',{index:0})).state.itemProgress[cue],1);
+ assert.equal((await take('timer',{minutes:2})).state.itemIndex,0);
+ assert.equal((await take('item',{index:1})).status,409);
+ await take('timerEnd');
+ await take('item',{index:1});
+ await take('item',{index:2});
+ await take('item',{index:3});
+ assert.equal((await take('item',{index:4})).status,400);
+ r=await take('cue',{cue:'s2-opening-anchor'});
+ assert.equal(r.state.itemIndex,0);
+ assert.equal(r.state.itemProgress[cue],3);
+ assert.ok(r.state.revealed.every(id=>Object.hasOwn(cues,id)));
+ r=await take('cue',{cue});
+ assert.equal(r.state.itemIndex,0);
+ assert.equal(r.state.itemProgress[cue],3);
+ assert.equal((await take('cue',{cue,itemIndex:3})).state.itemIndex,3);
+ const {slideMarkup}=await import('../frontier/slide-layout.mjs');
+ const {visibleText,sharedText}=await import('../frontier/item-reveal.mjs');
+ for(const [i,[label,value]] of cues[cue].items.entries()){
+  const html=slideMarkup(cues[cue],i);
+  assert.ok(html.includes(value));assert.ok(html.includes('ITEM '+(i+1)+' / 4'));
+  assert.ok(visibleText(cues[cue],i).includes(value));
+  for(const [j,[,other]] of cues[cue].items.entries())if(i!==j)assert.ok(!html.includes(other));
+  for(const [,other] of cues[cue].items.slice(i+1))assert.ok(!sharedText(cues[cue],i).includes(other));
+ }
 });
