@@ -36,3 +36,6 @@ Automated browser rehearsal: start from an isolated in-memory store with `node s
 
 ### Progressive items
 A multi-item teaching slide opens on item 1. NEXT ITEM and PREV ITEM use the same sequence controls, then NEXT SLIDE resumes the lesson. The slide total does not change. Selecting a pad starts that card over; going back from the next slide resumes at the highest previously shared item. Poll options remain simultaneous. Preview behaves the same without sending live cues. The audience sees the active prompt and can review only items already shared.
+
+### Frontier Night typography
+The projector and local preview share a single left rail across every cue, including progressive items, chapter numbers, prayer, cover QR and poll/timer screens. Locally served Oswald Bold and Barlow Condensed Bold Italic (SIL OFL; font notices in `fonts/`) provide condensed poster headlines while Scripture remains a readable serif. No font network dependency or changes to the host controller, participant portal, cue order or activation.
