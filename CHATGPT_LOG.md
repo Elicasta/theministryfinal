@@ -25,6 +25,14 @@ Shared project handoff for all AI assistants and human contributors. Read before
 - Verification: repository file creation/readback to be checked; no application test run required for documentation-only changes.
 - Next: future editors should verify open audit issues and append results.
 
+### 2026-12-16 — ChatGPT — synchronized display readiness review
+- Scope: iPad presenter, confidence monitor, projector and Spanish side TVs.
+- Reviewed AGENTS.md, current log, recent commits and engine/engine.js. Shared cue state, BroadcastChannel, Supabase realtime, three-second persisted-state polling, shared timer calibration and foreground/network reconnect hooks exist.
+- Risk: failed persistent sync writes are discarded after reporting an error; a receiver missing the realtime message may remain stale until another successful cue. Investigate with isolated tests before changing production transport.
+- Six prior Spanish display tests remain unresolved; scriptureParagraph is present in runtime but omitted by isolated test harness. No new test run or live multi-device verification performed.
+- Next: isolated rehearsal of cue navigation, scripture overrides, blackout, timer, reconnect, and separate AD26 ScreenCast/Relationships relay workflows; verify physical displays at venue. Avoid changing active shared production session during tests.
+- Changes: log only; no application code changes.
+
 ## Entry template (copy for each new entry)
 ### YYYY-MM-DD — contributor/tool — short task title
 - Request / scope:
