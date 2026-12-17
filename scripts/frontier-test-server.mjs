@@ -14,7 +14,7 @@ const db=async(table,method,filters,body,prefer='')=>{
  const x={...(table==='attendees'?{notes:{}}:table==='questions'?{status:'pending'}:{}),...body};rows[table].push(x);return [structuredClone(x)]
 };
 const handler=makeHandler(db,{FRONTIER_HOST_CODE:'test-only',SUPABASE_SERVICE_ROLE_KEY:'local-test'});
-const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png'};
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.woff':'font/woff'};
 http.createServer(async(req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/api/frontier'){

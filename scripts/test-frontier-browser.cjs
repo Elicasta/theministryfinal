@@ -8,15 +8,23 @@ const server=spawn(process.execPath,['scripts/frontier-test-server.mjs',process.
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
  const errors=[];async function page(w,h,url){const ctx=await browser.newContext({viewport:{width:w,height:h}});const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));await p.goto(url);return p}
- const overflow=[];let count=0,items=0;
+ const overflow=[],alignment=[];let count=0,items=0;
  for(const session of ['1','2','3']){
   const p=await page(1920,1080,base+'preview&session='+session);
   await p.locator('#preview-select').waitFor();
+  const fonts=await p.evaluate(async()=>{await Promise.all([document.fonts.load('700 40px "Frontier Oswald"'),document.fonts.load('italic 700 40px "Frontier Barlow"')]);return [...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)});
+  assert(fonts.some(f=>f.includes('Frontier Oswald')));assert(fonts.some(f=>f.includes('Frontier Barlow')));
   const ids=await p.locator('#preview-select option').evaluateAll(a=>a.map(x=>x.value));
   for(const id of ids){
    await p.selectOption('#preview-select',id);
    do {
-   const bad=await p.evaluate(()=>{const s=document.querySelector('.display-stage'),r=s.getBoundingClientRect(),f=s.querySelector('.slide-footer').getBoundingClientRect();return [...s.children].filter(e=>!e.matches('.slide-footer,.chapter-index')).map(e=>({k:e.className||e.tagName,r:e.getBoundingClientRect().toJSON()})).filter(e=>e.r.bottom>f.top+2||e.r.top<r.top-2||e.r.right>r.right+2)});
+   const result=await p.evaluate(()=>{
+    const s=document.querySelector('.display-stage'),r=s.getBoundingClientRect(),f=s.querySelector('.slide-footer').getBoundingClientRect(),rail=r.left+parseFloat(getComputedStyle(s).paddingLeft);
+    const children=[...s.children].map(e=>({k:e.className||e.tagName,r:e.getBoundingClientRect().toJSON()}));
+    const bad=children.filter(e=>e.k!=='slide-footer'&&(e.r.bottom>f.top+2||e.r.top<r.top-2||e.r.right>r.right+2));
+    return {bad,offRail:children.filter(e=>Math.abs(e.r.left-rail)>2)};
+   });const bad=result.bad;
+   if(result.offRail.length)alignment.push({id,offRail:result.offRail});
    if(bad.length)overflow.push({id,bad});items++;
    if(!(await p.locator('#preview-next').innerText()).includes('NEXT ITEM'))break;
    await p.click('#preview-next');
@@ -25,7 +33,12 @@ const server=spawn(process.execPath,['scripts/frontier-test-server.mjs',process.
   }
   await p.context().close();
  }
- console.log('Layout:',count,'slides;',items,'render states; overflow:',JSON.stringify(overflow));
+ console.log('Layout:',count,'slides;',items,'render states; overflow:',JSON.stringify(overflow),'alignment:',JSON.stringify(alignment));
+ const m=await page(390,844,base+'preview&session=1');
+ await m.locator('#preview-select').waitFor();await m.selectOption('#preview-select','opening-roadmap');
+ await m.evaluate(()=>document.fonts.ready);
+ assert(await m.evaluate(()=>{const s=document.querySelector('.display-stage'),c=s.querySelector('h1');return c&&Math.abs(c.getBoundingClientRect().left-s.getBoundingClientRect().left-parseFloat(getComputedStyle(s).paddingLeft))<2}));
+ await m.context().close();
  const h=await page(1024,768,base+'host&session=2');h.on('dialog',d=>d.accept());
  assert(await h.locator('#script-next').isDisabled());
  await h.fill('#host-code','test-only');await h.click('#host-login button');await h.locator('#host-ready').waitFor();
@@ -65,6 +78,6 @@ const server=spawn(process.execPath,['scripts/frontier-test-server.mjs',process.
  await h.selectOption('#cue-jump','s3-commission-send');await h.click('#take-jump');await d.waitForFunction(()=>document.querySelector('.scripture-reference')?.textContent.includes('Isaiah 6:8'));
  await phone.reload();await phone.locator('#note-bank-select').waitFor();await phone.selectOption('#note-bank-select','s2-blockers');assert.equal(await phone.locator('#notes-input').inputValue(),'Afternoon private note');
  console.log('Live flow passed. Page errors:',errors);
- assert.equal(overflow.length,0);assert.equal(errors.length,0);
+ assert.equal(overflow.length,0);assert.equal(alignment.length,0);assert.equal(errors.length,0);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.kill());
