@@ -1,0 +1,99 @@
+import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
+import {banks,cues,polls} from '../frontier/content.mjs';
+const room='frontier-2026';
+const tables={state:'ad26_frontier_state',attendees:'ad26_frontier_attendees',questions:'ad26_frontier_questions',votes:'ad26_frontier_votes'};
+const fail=(status,message)=>Object.assign(new Error(message),{status});
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const token=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+const uuid=s=>typeof s==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(s);
+const clean=(s,max)=>typeof s==='string'?s.trim().slice(0,max):'';
+const validBank=s=>banks.some(b=>b.id===s);
+const eq=s=>'eq.'+s;
+const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
+export function restStore(env=process.env,fetcher=fetch){
+ const key=env.SUPABASE_SERVICE_ROLE_KEY||env.SUPABASE_SECRET_KEY;
+ const url=env.SUPABASE_URL;
+ return async (table,method='GET',filters={},body,prefer='return=representation')=>{
+  if(!key||!url)throw fail(503,'Frontier storage is not configured.');
+  const q=new URLSearchParams(filters);
+  const r=await fetcher(url.replace(/\/$/,'')+'/rest/v1/'+tables[table]+'?'+q,{method,headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:prefer},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(6000)});
+  if(!r.ok)throw fail(r.status===409?409:503,r.status===409?'Already saved.':'Frontier storage unavailable. Try again.');
+  return await r.json();
+ };
+}
+export function makeHandler(db=restStore(),env=process.env){
+ const read=async()=>{const [s]=await db('state','GET',{id:eq(room),limit:'1'});if(!s)throw fail(503,'Frontier room is not installed yet.');return s};
+ const attendee=async b=>{if(!token(b.token))throw fail(401,'Join the youth room first.');const [a]=await db('attendees','GET',{token_hash:eq(hash(b.token)),limit:'1'});if(!a)throw fail(401,'Join the youth room first.');return a};
+ const host=b=>{const secret=env.FRONTIER_HOST_CODE;if(!secret)throw fail(503,'Host access has not been configured.');if(typeof b.hostCode!=='string'||!timingSafeEqual(Buffer.from(hash(secret)),Buffer.from(hash(b.hostCode))))throw fail(403,'Incorrect host code.')};
+ const counts=async s=>{if(!s.poll)return [];const rows=await db('votes','GET',{poll:eq(s.poll),select:'option'});const a=polls[s.poll].options.map(()=>0);for(const row of rows)if(Number.isInteger(row.option)&&row.option>=0&&row.option<a.length)a[row.option]++;return a};
+ const snapshot=async(s,isHost=false)=>({revision:s.revision,cue:s.cue,bank:s.bank,revealed:s.revealed,poll:s.poll,pollOpen:s.poll_open,pollReveal:s.poll_reveal,gameCode:s.game_code,timerUntil:s.timer_until,serverTime:Date.now(),counts:isHost||s.poll_reveal?await counts(s):null});
+ return async function handler(req,res){
+  res.setHeader('Cache-Control','no-store, max-age=0');
+  if(req.method!=='POST')return res.status(405).json({error:'POST required'});
+  try{
+   const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
+   if(!b||typeof b!=='object'||JSON.stringify(b).length>24000)throw fail(400,'Invalid request.');
+   if(b.action==='state')return res.json({ok:true,state:await snapshot(await read())});
+   if(b.action==='hostState'){
+    host(b);const s=await read();
+    const questions=await db('questions','GET',{select:'id,body,status,created_at',order:'created_at.asc',limit:'500'});
+    const attendees=await db('attendees','GET',{select:'token_hash',limit:'1000'});
+    return res.json({ok:true,state:await snapshot(s,true),questions,attendance:attendees.length});
+   }
+   if(b.action==='join'){
+    const name=clean(b.name,80),email=clean(b.email,254).toLowerCase();
+    if(!token(b.token)||!name||!/^\S+@\S+\.\S+$/.test(email))throw fail(400,'Enter your name and a valid email.');
+    const key=env.SUPABASE_SERVICE_ROLE_KEY||env.SUPABASE_SECRET_KEY;if(!key)throw fail(503,'Check-in is not configured.');
+    const tokenHash=hash(b.token),emailHash=createHmac('sha256',key).update('frontier:'+email).digest('hex');
+    const existing=await db('attendees','GET',{token_hash:eq(tokenHash),limit:'1'});
+    if(existing.length&&existing[0].email_hash!==emailHash)throw fail(409,'This device session belongs to another email. Sign out first.');
+    if(!existing.length)await db('attendees','POST',{}, {token_hash:tokenHash,email_hash:emailHash,name},'resolution=ignore-duplicates,return=representation');
+    const a=await attendee(b);
+    return res.json({ok:true,name:a.name,notes:a.notes});
+   }
+   if(b.action==='me'){const a=await attendee(b);const s=await read();const votes=s.poll?await db('votes','GET',{poll:eq(s.poll),voter:eq(a.token_hash),select:'option'}):[];return res.json({ok:true,name:a.name,notes:a.notes,vote:votes[0]?.option??null});}
+   if(b.action==='notes'){
+    const a=await attendee(b);if(!validBank(b.bank)||typeof b.text!=='string'||b.text.length>3000)throw fail(400,'Invalid note.');
+    const notes={...a.notes,[b.bank]:b.text};
+    await db('attendees','PATCH',{token_hash:eq(a.token_hash)},{notes,last_seen:new Date().toISOString()});
+    return res.json({ok:true});
+   }
+   if(b.action==='question'){
+    await attendee(b);const body=clean(b.text,1000);
+    if(!body||!uuid(b.id))throw fail(400,'Enter a question.');
+    // No name, email, attendee ID, or token is stored with a question.
+    await db('questions','POST',{}, {id:b.id,body},'resolution=ignore-duplicates,return=representation');
+    return res.json({ok:true});
+   }
+   if(b.action==='vote'){
+    const a=await attendee(b),s=await read();if(!s.poll_open||b.poll!==s.poll||!own(polls,b.poll)||!Number.isInteger(b.option)||b.option<0||b.option>=polls[b.poll].options.length)throw fail(409,'This poll is closed or changed.');
+    await db('votes','POST',{}, {poll:b.poll,voter:a.token_hash,option:b.option},'resolution=merge-duplicates,return=representation');
+    return res.json({ok:true});
+   }
+   if(b.action==='moderate'){
+    host(b);if(!uuid(b.id)||!['answered','dismissed','pending'].includes(b.status))throw fail(400,'Invalid moderation action.');
+    await db('questions','PATCH',{id:eq(b.id)},{status:b.status});return res.json({ok:true});
+   }
+   if(b.action==='take'){
+    host(b);const s=await read();if(b.revision!==s.revision)throw fail(409,'Live state changed. Review it and tap again.');
+    let patch={};
+    if(b.kind==='cue'&&own(cues,b.cue)){
+      const c=cues[b.cue];patch={cue:b.cue,game_code:null,timer_until:null,poll:null,poll_open:false,poll_reveal:false};
+      if(c.bank){patch.bank=c.bank;patch.revealed=[...new Set([...s.revealed,b.cue])];}
+    }else if(b.kind==='poll'&&own(polls,b.poll)){patch={poll:b.poll,poll_open:true,poll_reveal:false};}
+    else if(b.kind==='closePoll'){patch={poll_open:false,poll_reveal:true};}
+    else if(b.kind==='hidePoll'){patch={poll:null,poll_open:false,poll_reveal:false};}
+    else if(b.kind==='game'&&typeof b.code==='string'&&/^[A-Z0-9]{6}$/.test(b.code)){patch={game_code:b.code,timer_until:null,poll:null,poll_open:false,poll_reveal:false};}
+    else if(b.kind==='gameEnd'){patch={game_code:null};}
+    else if(b.kind==='timer'&&[2,5,10].includes(b.minutes)){patch={timer_until:Date.now()+b.minutes*60000,game_code:null,poll:null,poll_open:false,poll_reveal:false};}
+    else if(b.kind==='timerEnd'){patch={timer_until:null};}
+    else throw fail(400,'Invalid cue.');
+    const changed=await db('state','PATCH',{id:eq(room),revision:eq(s.revision)},{...patch,revision:s.revision+1,updated_at:new Date().toISOString()});
+    if(!changed.length)throw fail(409,'Live state changed. Tap again.');
+    return res.json({ok:true,state:await snapshot(changed[0],true)});
+   }
+   throw fail(400,'Unknown action.');
+  }catch(e){return res.status(e.status||503).json({error:e.status?e.message:'Frontier is temporarily unavailable.'});}
+ };
+}
+export default makeHandler();

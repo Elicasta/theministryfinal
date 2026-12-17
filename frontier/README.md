@@ -1,0 +1,17 @@
+# The Great Frontier / AD26 youth room
+Independent from the main auditorium. The six teaching banks run 10:10–12:30; welcome and icebreaker start at 10:00, and the 10-minute break starts at 11:20. Pads can be taken in any order. Scripture buttons take the full KJV passage independently of the teaching card.
+
+## Routes
+- `/frontier/?view=host` — host console and QR.
+- `/frontier/?view=display` — dedicated youth projector (full-screen from browser).
+- `/frontier/?view=join` — participant portal.
+- `/games/host?room=frontier` — existing game engine with its own host storage and manual projector mode. Publish its six-character game code from the Frontier console. Its public join and explicit-code projector routes are embedded/linked; the permanent main game projector is not used.
+
+## Enable preview
+1. Run `supabase/ad26-frontier.sql` on the Ministry Supabase project (additive, private tables only).
+2. Set a strong random `FRONTIER_HOST_CODE` for the intended environment only; the existing server-side Supabase URL and service-role/secret key are also required. Never expose the host code or service role to public users.
+3. Open the host console and connect. Scan the displayed QR from a second device. Test a scripture, an anonymous question, a poll, private notes after reload, a countdown and an explicit-code game before class.
+
+Participant check-in requests email and a name, but does **not** verify email ownership or merge accounts. The server uses a random device credential, hashed at rest, and HMAC-hashes the email. Notes are private to that device credential, saved locally and remotely, and exportable. Cross-device notes recovery requires a future verified-email login. Questions store no account identity. Polls store one vote per device credential, not per verified person. Host access is a server-validated secret, not the legacy public teaching controller. The projector/portal are read-only with respect to teaching state.
+
+Local unit tests use a mock store and do not touch production. A live two-device rehearsal is required before relying on the real room. The feature deliberately does not use or change the main auditorium output or lesson state.

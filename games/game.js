@@ -6,6 +6,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const route=(location.pathname.toLowerCase().replace(/\/+$/,'')||'/games').replace(/^\/game(?=\/|$)/,'/games');
 const role=route==='/games/host'?'host':['/games/display','/games/projector'].includes(route)?'display':['/games/play','/games/join'].includes(route)?'player':'landing';
 const qs=new URLSearchParams(location.search);
+const frontierHost=role==='host'&&qs.get('room')==='frontier';
+const hostStorageKey=frontierHost?'ministry_frontier_game_host_auth':'ministry_game_host_auth';
 const codeFromUrl=()=>String(qs.get('code')||autoDisplayCode||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
 let clockOffset=0;
 const now=()=>Date.now()+clockOffset;
@@ -44,8 +46,8 @@ function renderQr(id,url,key,size=176){
   qrCache[key]=url;el.innerHTML='';
   new QRCode(el,{text:url,width:size,height:size,colorDark:'#07111e',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
 }
-function saveHostAuth(v){hostAuth=v;localStorage.setItem('ministry_game_host_auth',JSON.stringify(v))}
-function loadHostAuth(){try{return JSON.parse(localStorage.getItem('ministry_game_host_auth')||'null')}catch(e){return null}}
+function saveHostAuth(v){hostAuth=v;localStorage.setItem(hostStorageKey,JSON.stringify(v))}
+function loadHostAuth(){try{return JSON.parse(localStorage.getItem(hostStorageKey)||'null')}catch(e){return null}}
 function savePlayerAuth(v){playerAuth=v;localStorage.setItem('ministry_game_last_code',v.code);localStorage.setItem('ministry_game_player_'+v.code,JSON.stringify(v))}
 function loadPlayerAuth(code){try{return JSON.parse(localStorage.getItem('ministry_game_player_'+code)||'null')}catch(e){return null}}
 
@@ -124,10 +126,10 @@ async function initHost(){
   let saved=loadHostAuth();
   if(saved?.code&&saved?.hostToken){
     hostAuth=saved;
-    try{await fetchState()}catch(e){if(e.status===401||e.status===404){hostAuth=null;localStorage.removeItem('ministry_game_host_auth')}else throw e}
+    try{await fetchState()}catch(e){if(e.status===401||e.status===404){hostAuth=null;localStorage.removeItem(hostStorageKey)}else throw e}
   }
   if(!snapshot){
-    const d=await api('/api/game/create',{method:'POST',body:JSON.stringify({teamCount:4})});
+    const d=await api('/api/game/create',{method:'POST',body:JSON.stringify({teamCount:4,...(frontierHost?{autoProjector:false}:{})})});
     hostAuth={code:d.gameCode,hostToken:d.hostToken,displayToken:d.displayToken};saveHostAuth(hostAuth);applySnapshot(d);
   }else if(!hostAuth.displayToken&&saved?.displayToken){hostAuth.displayToken=saved.displayToken}
   try{const health=await api('/api/game/health');if(!health.openAIConfigured){aiConfigured=false;$('generate-pack').disabled=true;$('generate-pack').textContent='AI pack · cloud setup needed';$('voice-toggle').disabled=true}}catch{}
@@ -154,7 +156,7 @@ function wireHost(){
   $('timer-reset').onclick=()=>gameAction('RESET_TIMER');
   $('copy-projector').onclick=()=>navigator.clipboard.writeText(location.origin+'/game/projector').then(()=>toast('Permanent projector link copied')).catch(()=>toast(location.origin+'/game/projector'));
   $('copy-join').onclick=()=>navigator.clipboard.writeText(joinUrl(hostAuth.code)).then(()=>toast('Join link copied')).catch(()=>toast(joinUrl(hostAuth.code)));
-  $('new-game').onclick=()=>{if(confirm('Create a fresh game? This game stays available through its code.')){localStorage.removeItem('ministry_game_host_auth');location.reload()}};
+  $('new-game').onclick=()=>{if(confirm('Create a fresh game? This game stays available through its code.')){localStorage.removeItem(hostStorageKey);location.reload()}};
   $('question-search').oninput=e=>{librarySearch=e.target.value;renderQuestionLibrary()};
   $('category-filter').onchange=e=>{libraryCategory=e.target.value;renderQuestionLibrary()};
 

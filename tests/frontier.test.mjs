@@ -1,0 +1,68 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {makeHandler} from '../api/frontier.js';
+import {banks,cues,polls} from '../frontier/content.mjs';
+const clone=x=>structuredClone(x);
+function fixture(){
+ const rows={state:[{id:'frontier-2026',revision:0,cue:'welcome',bank:'departure',revealed:[],poll:null,poll_open:false,poll_reveal:false,game_code:null,timer_until:null}],attendees:[],questions:[],votes:[]};
+ async function db(table,method,filters,body,prefer=''){
+  const matches=x=>Object.entries(filters).filter(([,v])=>v.startsWith('eq.')).every(([k,v])=>String(x[k])===v.slice(3));
+  if(method==='GET')return clone(rows[table].filter(matches));
+  if(method==='PATCH'){const a=rows[table].filter(matches);a.forEach(x=>Object.assign(x,clone(body)));return clone(a)}
+  if(method==='POST'){
+   const prior=rows[table].find(x=>table==='votes'?x.poll===body.poll&&x.voter===body.voter:table==='attendees'?x.token_hash===body.token_hash:x.id===body.id);
+   if(prior){if(prefer.includes('merge-duplicates'))Object.assign(prior,body);return [clone(prior)]}
+   const x={...(table==='attendees'?{notes:{}}:table==='questions'?{status:'pending'}:{}),...body};rows[table].push(x);return [clone(x)]
+  }
+ }
+ const fn=makeHandler(db,{FRONTIER_HOST_CODE:'test-host',SUPABASE_SERVICE_ROLE_KEY:'test-key'});
+ const call=async (action,body={})=>{let status=200,data;const res={setHeader(){},status(n){status=n;return this},json(x){data=x;return this}};await fn({method:'POST',body:{action,...body}},res);return {status,...data}};
+ return {call,rows};
+}
+const token=()=>randomBytes(32).toString('hex');
+test('six independent teaching banks and distinct KJV pads',()=>{
+ assert.equal(banks.length,6);assert.ok(Object.keys(cues).length>70);assert.equal(Object.keys(polls).length,7);
+ for(const b of banks)for(const p of b.points){assert.equal(cues[b.id+'-'+p[0]+'-verse'].text,p[4]);assert.notEqual(p[2],p[4]);assert.ok(p[3])}
+});
+test('host gate, revision compare-and-swap and separate public state',async()=>{
+ const {call}=fixture();assert.equal((await call('take',{kind:'cue',cue:'departure',revision:0})).status,403);
+ const a=await call('take',{hostCode:'test-host',kind:'cue',cue:'departure',revision:0});assert.equal(a.state.cue,'departure');
+ assert.equal((await call('take',{hostCode:'test-host',kind:'cue',cue:'compass',revision:0})).status,409);
+ const b=await call('take',{hostCode:'test-host',kind:'cue',cue:'compass-led-verse',revision:1});assert.equal(b.state.bank,'compass');
+ const s=await call('state');assert.deepEqual(s.state.revealed,['departure','compass-led-verse']);assert.equal(s.questions,undefined);
+});
+test('device private notes and anonymous question without identity fields',async()=>{
+ const {call,rows}=fixture(),a=token(),b=token();
+ await call('join',{token:a,name:'Test Alice',email:'alice@example.test'});await call('join',{token:b,name:'Test Bob',email:'bob@example.test'});
+ assert.equal((await call('notes',{token:a,bank:'departure',text:'Private notes'})).status,200);
+ assert.deepEqual((await call('me',{token:b})).notes,{});
+ assert.equal((await call('me',{token:a})).notes.departure,'Private notes');
+ assert.equal((await call('me',{token:token()})).status,401);
+ const id=randomUUID();await call('question',{token:a,id,text:'A question'});await call('question',{token:a,id,text:'A question'});
+ assert.equal(rows.questions.length,1);assert.deepEqual(Object.keys(rows.questions[0]).sort(),['body','id','status']);
+ assert.equal((await call('hostState',{hostCode:'test-host'})).questions[0].body,'A question');
+ assert.equal((await call('moderate',{hostCode:'test-host',id,status:'answered'})).status,200);
+ assert.equal((await call('join',{token:a,name:'Other',email:'other@example.test'})).status,409);
+ assert.ok(!JSON.stringify(rows).includes('alice@example.test'));
+});
+test('poll vote replacement, hidden results, closure and game transition',async()=>{
+ const {call,rows}=fixture(),t=token();await call('join',{token:t,name:'Test',email:'test@example.test'});
+ await call('take',{hostCode:'test-host',kind:'poll',poll:'departure',revision:0});
+ await call('vote',{token:t,poll:'departure',option:0});await call('vote',{token:t,poll:'departure',option:2});assert.equal(rows.votes.length,1);
+ assert.equal((await call('state')).state.counts,null);assert.deepEqual((await call('hostState',{hostCode:'test-host'})).state.counts,[0,0,1,0]);
+ assert.equal((await call('take',{hostCode:'test-host',kind:'closePoll',revision:1})).state.pollOpen,false);
+ assert.deepEqual((await call('state')).state.counts,[0,0,1,0]);
+ assert.equal((await call('vote',{token:t,poll:'departure',option:1})).status,409);
+ await call('take',{hostCode:'test-host',kind:'game',code:'ABC123',revision:2});
+ assert.equal((await call('state')).state.gameCode,'ABC123');assert.equal((await call('state')).state.poll,null);
+ await call('take',{hostCode:'test-host',kind:'cue',cue:'wilderness',revision:3});assert.equal((await call('state')).state.gameCode,null);
+});
+test('game host uses isolated storage and opts out of main permanent display',()=>{
+ const src=readFileSync(new URL('../games/game.js',import.meta.url),'utf8');
+ assert.match(src,/ministry_frontier_game_host_auth/);assert.match(src,/frontierHost\?\{autoProjector:false\}/);
+ const sql=readFileSync(new URL('../supabase/ad26-frontier.sql',import.meta.url),'utf8');
+ assert.match(sql,/revoke all.*from public,anon,authenticated/);
+ for(const name of ['state','attendees','questions','votes'])assert.match(sql,new RegExp('alter table public.ad26_frontier_'+name+' enable row level security'));
+});
