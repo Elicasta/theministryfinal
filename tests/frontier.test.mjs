@@ -41,7 +41,7 @@ test('device private notes and anonymous question without identity fields',async
  assert.equal((await call('me',{token:a})).notes.departure,'Private notes');
  assert.equal((await call('me',{token:token()})).status,401);
  const id=randomUUID();await call('question',{token:a,id,text:'A question'});await call('question',{token:a,id,text:'A question'});
- assert.equal(rows.questions.length,1);assert.deepEqual(Object.keys(rows.questions[0]).sort(),['body','id','status']);
+ assert.equal(rows.questions.length,1);assert.deepEqual(Object.keys(rows.questions[0]).sort(),['author_name','body','id','status']);
  assert.equal((await call('hostState',{hostCode:'test-host'})).questions[0].body,'A question');
  assert.equal((await call('moderate',{hostCode:'test-host',id,status:'answered'})).status,200);
  assert.equal((await call('join',{token:a,name:'Other',email:'other@example.test'})).status,409);
@@ -230,4 +230,55 @@ test('phone remote links and searchable banks are isolated to each session',asyn
  }
  assert.ok(remoteSearch(sessions[1],'','choose your side').includes('s2-opening-choices'));
  assert.equal(remoteSearch(sessions[2],'s2-opening').length,0);
+});
+
+test('host participant roster contains only alphabetized checked-in names; public state and questions stay anonymous',async()=>{
+ const {call,rows}=fixture(),a=token(),b=token();
+ await call('join',{token:a,name:'Zoe Test',email:'zoe@example.test'});
+ await call('join',{token:b,name:'Ari Test',email:'ari@example.test'});
+ const host=await call('hostState',{hostCode:'test-host'});
+ assert.equal(host.attendance,2);
+ assert.deepEqual(host.participants,['Ari Test','Zoe Test']);
+ assert.equal((await call('state')).participants,undefined);
+ assert.equal((await call('hostState',{hostCode:'wrong'})).participants,undefined);
+ assert.equal((await call('hostState',{hostCode:'wrong'})).status,403);
+ assert.ok(!JSON.stringify(host).includes(a));
+ assert.ok(!JSON.stringify(host).includes(rows.attendees[0].token_hash));
+ assert.ok(!JSON.stringify(host).includes(rows.attendees[0].email_hash));
+ assert.ok(!JSON.stringify(host).includes('zoe@example.test'));
+});
+
+test('remote zoom lock blocks pinch gestures, permits single touch and restores original viewport',async()=>{
+ const {installRemoteZoomLock}=await import('../frontier/remote-zoom.mjs');
+ const original='width=device-width,initial-scale=1,viewport-fit=cover';
+ let content=original;const doc=new EventTarget(),classes=new Set();
+ doc.querySelector=()=>({getAttribute:()=>content,setAttribute:(_,v)=>{content=v}});
+ doc.body={classList:{toggle:(k,v)=>v?classes.add(k):classes.delete(k)}};
+ const lock=installRemoteZoomLock(doc);
+ assert.equal(lock.locked,true);assert.ok(content.includes('maximum-scale=1'));assert.ok(classes.has('remote-zoom-locked'));
+ function touch(n){const e=new Event('touchmove',{cancelable:true});Object.defineProperty(e,'touches',{value:Array(n).fill({})});doc.dispatchEvent(e);return e.defaultPrevented}
+ assert.equal(touch(1),false);assert.equal(touch(2),true);
+ const gesture=new Event('gesturestart',{cancelable:true});doc.dispatchEvent(gesture);assert.equal(gesture.defaultPrevented,true);
+ lock.toggle();assert.equal(content,original);assert.equal(touch(2),false);assert.ok(!classes.has('remote-zoom-locked'));
+ lock.toggle();assert.equal(touch(2),true);
+});
+
+test('named and anonymous Q&A: only host can publish, name consent is enforced, and return preserves cue',async()=>{
+ const {call,rows}=fixture(),t=token(),named=randomUUID(),anon=randomUUID(),hostCode='test-host';
+ await call('join',{token:t,name:'Test Youth',email:'test@example.test'});
+ await call('question',{token:t,id:named,text:'Named question',anonymous:false,name:'Forged'});
+ await call('question',{token:t,id:anon,text:'Anonymous question',anonymous:true});
+ assert.equal(rows.questions[0].author_name,'Test Youth');assert.equal(rows.questions[1].author_name,null);
+ assert.equal((await call('state')).state.question,null);
+ assert.equal((await call('take',{kind:'showQuestion',questionId:named,revision:0})).status,403);
+ let r=await call('take',{hostCode,kind:'showQuestion',questionId:named,revision:0});
+ assert.equal(r.state.question.name,'Test Youth');assert.equal(r.state.cue,'welcome');
+ assert.deepEqual((await call('state')).state.question,{id:named,body:'Named question',name:'Test Youth'});
+ r=await call('take',{hostCode,kind:'showQuestion',questionId:named,anonymous:true,revision:1});assert.equal(r.state.question.name,null);
+ r=await call('take',{hostCode,kind:'showQuestion',questionId:anon,anonymous:false,revision:2});assert.equal(r.state.question.name,null);
+ r=await call('take',{hostCode,kind:'hideQuestion',revision:3});assert.equal(r.state.question,null);assert.equal(r.state.cue,'welcome');
+ await call('take',{hostCode,kind:'showQuestion',questionId:anon,revision:4});
+ await call('moderate',{hostCode,id:anon,status:'dismissed'});assert.equal((await call('state')).state.question,null);
+ assert.equal((await call('take',{hostCode,kind:'showQuestion',questionId:anon,revision:6})).status,409);
+ assert.equal((await call('question',{token:t,id:randomUUID(),text:'Bad',anonymous:'false'})).status,400);
 });

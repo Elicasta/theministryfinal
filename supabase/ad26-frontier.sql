@@ -9,6 +9,7 @@ create table if not exists public.ad26_frontier_state (
  poll text, poll_open boolean not null default false, poll_reveal boolean not null default false,
  game_code text,
  timer_until bigint,
+ display_question jsonb,
  updated_at timestamptz not null default now()
 );
 insert into public.ad26_frontier_state(id) values ('frontier-2026') on conflict do nothing;
@@ -21,6 +22,7 @@ create table if not exists public.ad26_frontier_attendees (
 );
 create table if not exists public.ad26_frontier_questions (
  id uuid primary key, body text not null check(length(body) between 1 and 1000),
+ author_name text check (author_name is null or char_length(author_name) between 1 and 80),
  status text not null default 'pending' check(status in ('pending','answered','dismissed')),
  created_at timestamptz not null default now()
 );

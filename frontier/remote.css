@@ -62,3 +62,14 @@
 .remote-dock #script-next small{font-size:.73rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .remote-body #toast{bottom:calc(115px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);z-index:12}
 @media(max-width:350px){.remote-tabs button{font-size:.72rem}.remote-dock-meta{font-size:.61rem}.remote-slide-row{grid-template-columns:28px minmax(0,1fr)}.remote-slide-kind{display:none}}
+
+/* Keep the thumb controls at 1x without locking the audience or desktop views.
+   Scroll gestures remain enabled, but the fixed dock does not interpret taps as zoom. */
+.remote-body.remote-zoom-locked{touch-action:manipulation;touch-action:pan-x pan-y}
+.remote-body.remote-zoom-locked .remote-shell{touch-action:manipulation;touch-action:pan-x pan-y}
+.remote-body.remote-zoom-locked .remote-dock,.remote-body.remote-zoom-locked .remote-dock button{touch-action:none}
+.remote-body #remote-zoom-toggle[aria-pressed="true"]{border-color:#d9aa68;background:#4a3520;color:#f8cf93}
+.participants-list{padding-left:1.65rem;margin:8px 0 0;max-height:340px;overflow-y:auto;overscroll-behavior:contain}
+.participants-list li{padding:9px 5px;border-bottom:1px solid var(--line);font-size:.95rem;overflow-wrap:anywhere}
+.participants-list li:last-child{border-bottom:0}
+.participants-list li::marker{color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums}
