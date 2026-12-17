@@ -226,3 +226,14 @@ body.projector{background:#000;overflow:hidden}
 }
 .projector .display-stage[data-kind="poll"] .qrcode img,.projector .display-stage[data-kind="poll"] .qrcode canvas{width:10.5cqw;height:10.5cqw!important;}
 .projector .display-stage[data-kind="timer"] .timer{font-family:var(--poster-title);text-align:left;color:var(--poster-cream);}
+
+/* Live Q&A overlay and participant consent */
+.question-anonymous{display:flex;align-items:center;gap:10px;margin:12px 0 4px;cursor:pointer}
+.question-anonymous input{width:22px;min-height:22px;height:22px;margin:0;accent-color:#d5a85f;flex:none}
+.question p,.question-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.question.on-air{border:1px solid #d5a85f;padding:12px;margin-bottom:12px;border-radius:8px}
+.display-stage[data-kind="question"]{text-align:left;align-items:flex-start;justify-content:center}
+.display-stage[data-kind="question"] .question-body{font-size:4cqw;line-height:1.15;max-width:87%;white-space:normal;text-wrap:pretty}
+.display-stage[data-kind="question"] .question-body.medium{font-size:3cqw}
+.display-stage[data-kind="question"] .question-body.long{font-size:2.1cqw}
+.display-stage[data-kind="question"] .question-attribution{font-size:1.8cqw;color:#e3b770;margin-top:2cqw;text-transform:uppercase;letter-spacing:.13em;overflow-wrap:anywhere;max-width:87%}
