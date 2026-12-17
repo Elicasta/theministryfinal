@@ -66,3 +66,15 @@ test('game host uses isolated storage and opts out of main permanent display',()
  assert.match(sql,/revoke all.*from public,anon,authenticated/);
  for(const name of ['state','attendees','questions','votes'])assert.match(sql,new RegExp('alter table public.ad26_frontier_'+name+' enable row level security'));
 });
+
+test('Frontier projector has square QR container and theme artwork',()=>{
+ const css=readFileSync(new URL('../frontier/frontier.css',import.meta.url),'utf8');
+ const js=readFileSync(new URL('../frontier/frontier.mjs',import.meta.url),'utf8');
+ assert.match(css,/\.qrcode\{display:grid;place-items:center;align-self:flex-start;flex:0 0 auto;width:fit-content;max-width:none;aspect-ratio:1\/1/);
+ for(const scene of ['trail','wilderness','crossroads','horizon']){
+  assert.match(css,new RegExp('artwork/'+scene+'\\.webp'));
+  assert.ok(readFileSync(new URL('../frontier/artwork/'+scene+'.webp',import.meta.url)).length>1000);
+ }
+ assert.match(js,/data-scene=/);
+ assert.match(js,/class="display-stage black"/);
+});
