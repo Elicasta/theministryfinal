@@ -164,6 +164,10 @@
       "dest": "/ad26/built-on-the-word.html"
     },
     {
+      "src": "/frontier/?",
+      "dest": "/frontier/index.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }

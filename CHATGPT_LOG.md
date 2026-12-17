@@ -64,3 +64,15 @@ Shared project handoff for all AI assistants and human contributors. Read before
 ### 2026-12-17 — ChatGPT — merge synchronization hardening
 - Eli explicitly authorized merging PR #38 to main. Latest branch checks (push 49945111802 and PR 49945120010) and Vercel preview passed before merge. GitHub confirmed merge commit 03cb764980b66b672dc156684446752a4e24aa0b.
 - Production Vercel deployment was pending immediately after merge. No live cue actions or database writes performed. Physical venue hardware and dedicated Relationships floor/Nigel relay still require rehearsal. This log-only follow-up records the release decision; no application files changed.
+
+### 2026-12-17 — ChatGPT — standalone Frontier youth room
+- Scope: 17+ youth seminar; separate from the main auditorium. Six flexible teaching banks with independent KJV and point pads, activities, polls, anonymous questions, QR check-in, private notes, projector and timer.
+- Files: frontier/, api/frontier.js, supabase/ad26-frontier.sql, tests/frontier.test.mjs, explicit Vercel route. Existing game engine reused with separate host storage and manual/explicit-code display mode only on Frontier host route.
+- Decisions: independent state and private server-only tables; email/name event check-in (not verified identity), device-scoped private notes and anonymous questions without identity fields. Server host code required. No shared auditorium state or lesson changes.
+- Verification: existing 206 tests passed; five new Frontier unit tests passed; hardening check passed; source syntax checked. No production session invoked.
+- Limitations: real database migration and environment host code must be configured before cross-device use; email verification/account recovery and live device rehearsal remain outstanding. Keep main unchanged until preview is approved.
+
+### 2026-12-17 — ChatGPT — Frontier activation and projector theme
+- Eli approved isolated youth storage, preview host access, then production publication for public QR access. Applied the additive Frontier migration and verified all four tables have RLS enabled, no browser-role SELECT and service-role access; initialized welcome state. Configured separate preview and production host credentials without modifying existing env variables or the main lesson state.
+- Projector: fixed stretched QR white container with square dimensions and consistent quiet zone; added four generated western landscape assets mapped to six youth banks, with darker Scripture overlay. Main auditorium artwork untouched.
+- Baseline CI browser failure on main and initial Frontier branch is identical at the Relationships screen-sync wait (scripts/test-sync-browser.cjs:96); unit and hardening jobs pass. This issue predates Frontier; no auditorium code changed to mask it. Local browser binary unavailable; physical iPad/projector/phone rehearsal remains necessary.
