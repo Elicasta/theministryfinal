@@ -90,3 +90,15 @@ body.projector{background:#000;overflow:hidden}
 .script-position{display:grid;gap:3px;min-width:0}.script-position small{font-size:10px;color:#eac48c;letter-spacing:.12em;font-weight:800}.script-position strong{font-size:14px;overflow-wrap:anywhere}
 #script-next{display:grid;gap:2px;text-align:left;justify-content:start;min-height:58px}#script-next small{color:#382719;font-size:11px;font-weight:650;line-height:1.3}#script-next span{font-size:16px;line-height:1.1}
 @media(max-width:650px){.script-controls{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.script-position{grid-column:1/-1}#script-next{min-height:48px}.script-controls button{height:100%}}
+
+/* One consistent display case; never transform quoted Scripture or body copy. */
+.projector .display-stage h1,.projector .display-stage h2,.projector .scripture-reference,.projector .reference-chip,.projector .cover-join strong{text-transform:uppercase}
+.projector .display-stage h1{letter-spacing:-.025em;font-size:4.8cqw}
+.projector .display-stage[data-kind="cover"] h1{font-size:6.75cqw;letter-spacing:-.055em}
+.projector .display-stage[data-kind="chapter"] h1{font-size:6.8cqw;letter-spacing:-.04em}
+.projector .display-stage[data-kind="teaching"] h1{font-size:5.25cqw}
+.projector .display-stage[data-kind="statement"] h1,.projector .display-stage[data-kind="discussion"] h1,.projector .display-stage[data-kind="prayer"] h1{font-size:5.4cqw}
+.projector .display-stage[data-kind="roadmap"] h1,.projector .display-stage[data-kind="steps"] h1,.projector .display-stage[data-kind="cards"] h1,.projector .display-stage[data-kind="scenario"] h1,.projector .display-stage[data-kind="reflection"] h1{font-size:4.15cqw}
+.projector .display-stage[data-kind="activity"] h1{font-size:5cqw}
+.projector .compare-columns h2,.projector .concept-grid h2,.projector .route-grid h2{font-size:2cqw;letter-spacing:-.015em}
+#script-current,#script-next-title,.banks button strong,.pad strong{text-transform:uppercase}

@@ -88,3 +88,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 - Eli asked for a Next option that follows a script while preserving freeform teaching; explicitly requested test and publish to main.
 - Curated all 121 cues into a teaching flow with opener, core ideas, relevant Scriptures, application, discussion and closing prayer interleaved. Host Previous/Next shows current position and next slide title; manual pad jumps re-anchor the sequence, and crossing chapters follows the selected bank. Shared preview uses identical order. No changes to live state schema or the auditorium.
 - Verification: 215/215 unit tests, including complete forward/backward traversal, cursor recovery after blackout, uniqueness and boundary handling; hardening passed. Browser layout and actual venue rehearsal remain separate.
+
+### 2026-12-17 — ChatGPT — consistent Frontier capitalization
+- Production commit 80dced906850777a8b1fa5f3ddbe8d5d48f9c988 was READY on Vercel. Browser verified all 121 preview cues at the available 1363px viewport with no content/foot overlaps, preview next/back and manual select; production host showed guided sequence and existing six-bank controls. No live cue was transmitted.
+- Eli requested consistent capitals. Apply uppercase styling to headings, Scripture references and teaching-pad labels only; preserve verse text, paragraphs and facilitator prompts. Adjusted headline sizes to account for wider capital letters.
+- Verification: 216/216 tests and hardening passed. Physical projector and actual iPad rehearsal remain outstanding.

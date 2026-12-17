@@ -122,3 +122,9 @@ test('guided next and previous resume from any manual cue and preserve position 
  assert.equal(scriptPosition('black','compass'),presentationOrder.indexOf('compass'));
  assert.equal(adjacentCue('commission-final-send','commission',-1,1),null);
 });
+
+test('projector headlines use consistent caps without changing KJV text',()=>{
+ const css=readFileSync(new URL('../frontier/frontier.css',import.meta.url),'utf8');
+ assert.match(css,/\.projector \.display-stage h1,\.projector \.display-stage h2,\.projector \.scripture-reference[^}]*\{text-transform:uppercase\}/);
+ for(const bank of banks)for(const p of bank.points)assert.equal(cues[bank.id+'-'+p[0]+'-verse'].text,p[4]);
+});
