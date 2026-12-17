@@ -3,7 +3,7 @@ import {outputCount,outputSlot,normalizeDisplays,activeProfile,changeDisplay} fr
 import {normalizeColor,normalizeMode} from "./output-color.mjs";
 export const LESSONS=Object.freeze({
  word:{title:"Built on the Word",url:"/ad26/built-on-the-word.html",clicker:true},
- relationships:{title:"Built for Relationships",url:"/projector?lesson=ad26-built-for-relationships&ad26Screen=1",clicker:false,remote:"/remote?lesson=ad26-built-for-relationships&ad26Launch=1"},
+ relationships:{title:"Built for Relationships",url:"/ad26/relationships.html?view=audience&ad26Screen=1",clicker:false,remote:"/ad26/relationships.html"},
  journey:{title:"Built for the Journey",url:"/ad26/spiritual-growth.html",clicker:true}
 });
 export const TOKEN_KEY="ad26.screencast.pair.v1";

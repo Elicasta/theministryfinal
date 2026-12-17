@@ -4,7 +4,7 @@ import {DISPLAY_MODELS,ROOM_MODES,outputCount,outputSlot,normalizeDisplays,activ
 import {COLOR_CONTROLS,NEUTRAL_COLOR,normalizeColor,normalizeMode,isNeutralColor,sameColor,applyColor} from "./output-color.mjs";
 import {LESSONS,TOKEN_KEY,validToken,validState,validAction,validPlayerStatus,validSlideIndex,randomId,screenURL,nextState,targetSlide} from "./screencast-contract.mjs";
 import {connect} from "./screencast-link.mjs";
-import {loadPreviews,wordSlides,cleanWordDeck} from "./slide-grid.mjs";
+import {loadPreviews,wordSlides,cleanWordDeck,cleanRelationshipDeck} from "./slide-grid.mjs";
 const $=id=>document.getElementById(id);
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
@@ -13,7 +13,7 @@ const stateKey=TOKEN_KEY+".state."+token;let state;try{state=JSON.parse(read(sta
 if(!validState(state))state=nextState(null,null,false,randomId());
 state={...state,readingMode:normalizeReadingMode(state.readingMode),scripture:validScripture(state.scripture)&&state.lesson==="word"&&state.mode==="slides"?state.scripture:null,color:normalizeColor(state.color),mode:normalizeMode(state.mode),bypass:state.bypass===true,outputCount:outputCount(state.outputCount),displays:normalizeDisplays(state)};
 const url=screenURL(location.origin,token);$("url").value=url;$("open").href=url;
-let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",gridKey="",pending=null,receiverWord=null;
+let lastAck=0,ready=false,live=null,receiver=null,ackSeq=-1,confirmedRevision=-1,confirmedOutput=null,sendTimer=null,browse=state.lesson||"journey",decks={word:[],relationships:[],journey:[]},wordSignature="",relationshipSignature="",gridKey="",pending=null,receiverWord=null;
 $("browse-lesson").value=browse;
 let calibrationSlot=1,outputListKey="",guideKey="",mirrorKey="",mirrorStamp=0;const selected={word:0,relationships:0,journey:0};let previewEnabled=true,previewLesson=null,previewWordKey="",previewIndex=-1,previewLoad=0,previewTimer=null;const outputAcks=new Map();
 const link=connect(token,message=>{
@@ -23,6 +23,7 @@ const link=connect(token,message=>{
  if(receiver===message.receiver&&message.seq<=ackSeq)return;
  const previousIndex=live?.index,previousCount=live?.count,wasPending=!!pending;receiver=message.receiver;ackSeq=message.seq;lastAck=Date.now();confirmedRevision=message.revision;confirmedOutput=message.output||null;ready=message.ready===true;live=validPlayerStatus(message.status)?message.status:null;
  if(state.lesson==="word"){const deck=cleanWordDeck(message.wordDeck);if(deck){receiverWord=deck;const signature=JSON.stringify(deck);if(signature!==wordSignature){wordSignature=signature;decks.word=wordSlides(deck);gridKey="";}}}
+ if(state.lesson==="relationships")setRelationshipDeck(message.relationshipDeck);
  if(pending&&live?.index===pending.index&&!live?.black)pending=null;if(state.lesson&&live&&!pending&&(wasPending||previousIndex!==live.index||previousCount!==live.count)&&!state.black&&!live.black&&state.mode==="slides")selected[state.lesson]=live.index;
  sendMirror();render();
 },status=>{$("network").textContent=status;publish();});
@@ -32,6 +33,7 @@ function update(next,{throttle=false}={}){const changed=next.launch!==state.laun
 function outputUpdate(patch,throttle=false){update(nextState(state,state.lesson,state.black,state.launch,patch),{throttle});}
 function connected(){return Date.now()-lastAck<8500}
 function canControl(){return connected()&&ready&&state.mode==="slides"&&!!state.lesson&&!!live&&!state.black&&!state.scripture&&(state.lesson!=="word"||live.readingMode===state.readingMode)}
+function setRelationshipDeck(value){const deck=cleanRelationshipDeck(value);if(!deck)return false;const signature=JSON.stringify(deck);if(signature===relationshipSignature)return false;relationshipSignature=signature;decks.relationships=deck;gridKey="";return true;}
 function renderGrid(){
  const items=decks[browse]||[],key=browse+":"+items.length+":"+wordSignature;
  if(gridKey!==key){
@@ -66,8 +68,8 @@ function render(){
  renderGrid();renderProgram();renderScriptureBank();
 }
 function takeSlide(index,target=browse){if(state.scripture&&target===state.lesson)return;if(!validSlideIndex(index,decks[target]?.length))return;selected[target]=index;if(target!==state.lesson||!canControl()||!validSlideIndex(index,live.count)){render();return;}if(index===live.index&&!live.black&&!pending){pending=null;render();return;}const command={kind:"goto",launch:state.launch,revision:state.revision,id:randomId(),index,stamp:mirrorStamp=Math.max(Date.now(),mirrorStamp+1)};pending={index,at:Date.now(),command};render();link.send(command);}
-function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships")url.searchParams.set("ad26Preview","1");if(lesson==="word"){url.searchParams.set("readingMode",state.readingMode);if(receiverWord)url.searchParams.set("ad26Mirror","1");}return url.href;}
-function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer;if(browse==="word")p?.setReadingMode?.(state.readingMode);const s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
+function previewURL(lesson){const url=new URL(LESSONS[lesson].url,location.origin);if(lesson==="relationships"){url.searchParams.set("view","deck");url.searchParams.delete("ad26Screen");url.searchParams.set("ad26Preview","1");}if(lesson==="word"){url.searchParams.set("readingMode",state.readingMode);if(receiverWord)url.searchParams.set("ad26Mirror","1");}return url.href;}
+function syncPreview(){if(!previewEnabled)return;const frame=$("program-frame"),index=selected[browse]??0;try{const p=frame.contentWindow.AD26ScreenPlayer;if(browse==="word")p?.setReadingMode?.(state.readingMode);if(browse==="relationships"&&setRelationshipDeck(p?.deck?.()))renderGrid();const s=p?.status();if(!validPlayerStatus(s))return;const target=Math.min(index,s.count-1);if(previewIndex!==target||s.index!==target||s.black){p.go(target);previewIndex=target;}const tools=frame.contentDocument.getElementById("tools");if(tools)tools.style.display="none";if(browse==="relationships"){const bar=frame.contentDocument.querySelector(".preview-tools");if(bar)bar.style.display="none";}$("program-cover").hidden=false;$("program-cover").style.display="none";}catch{}}
 function renderProgram(){const chosen=selected[browse]??0,items=decks[browse]||[];$("program-title").textContent=items[chosen]?.title||LESSONS[browse].title;const liveHere=browse===state.lesson&&connected()&&ready&&live?.index===chosen&&!state.black&&state.mode==="slides"&&!live.black&&!state.scripture;$("program-state").textContent=(pending&&browse===state.lesson?"Cue pending":liveHere?"Receiver confirmed · slide "+(chosen+1):"Local preview · slide "+(chosen+1))+" / "+(items.length||"…");$("program-flag").textContent=liveHere?"RECEIVER CONFIRMED":"LOCAL PREVIEW";$("program-monitor").dataset.confirmed=String(!!liveHere);$("program-monitor").hidden=!previewEnabled;if(!previewEnabled)return;const wordKey=browse==="word"&&receiverWord?JSON.stringify(receiverWord):"";if(previewLesson!==browse||wordKey!==previewWordKey){previewLesson=browse;previewWordKey=wordKey;previewIndex=-1;if(wordKey)try{sessionStorage.setItem("ad26.mirror.word.deck",wordKey)}catch{}$("program-cover").textContent="Loading slide preview…";$("program-cover").style.display="grid";$("program-frame").src=previewURL(browse);}syncPreview();}
 $("program-toggle").addEventListener("click",()=>{previewEnabled=!previewEnabled;$("program-toggle").setAttribute("aria-pressed",String(previewEnabled));$("program-toggle").textContent=previewEnabled?"Hide preview":"Show preview";if(!previewEnabled){$("program-frame").removeAttribute("src");previewLesson=null;previewIndex=-1;}renderProgram();});
 $("program-frame").addEventListener("load",()=>{previewIndex=-1;syncPreview();});
@@ -151,5 +153,5 @@ function bankMove(delta){const next=bankIndex+delta;if(next<0||next>=bankPages.l
 $("scripture-prev").onclick=()=>bankMove(-1);$("scripture-next").onclick=()=>bankMove(1);
 $("scripture-return").onclick=()=>outputUpdate({scripture:null});
 
-loadPreviews(localStorage).then(result=>{decks=result;decks.word=wordSlides(receiverWord||wordPreviewDeck(wordDeckFor(state.readingMode)));gridKey="";render();});
+loadPreviews(localStorage).then(result=>{const native=decks.relationships;decks={...result,relationships:native};decks.word=wordSlides(receiverWord||wordPreviewDeck(wordDeckFor(state.readingMode)));gridKey="";render();});
 setInterval(()=>{if(pending&&Date.now()-pending.at>3500){pending=null;$("setup-status").textContent="Slide confirmation timed out. Verify the projector connection before trying again.";}else if(pending&&canControl())link.send(pending.command);publish();render();},2500);render();publish();

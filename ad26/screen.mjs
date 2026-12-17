@@ -3,7 +3,7 @@ import {activeProfile,enabledOutput,outputSlot} from "./output-config.mjs";
 import {normalizeColor,normalizeMode,applyColor} from "./output-color.mjs";
 import {LESSONS,validToken,validState,validAction,validSlideIndex,validPlayerStatus,targetSlide,randomId} from "./screencast-contract.mjs";
 import {connect} from "./screencast-link.mjs";
-import {cleanWordDeck} from "./slide-grid.mjs";
+import {cleanWordDeck,cleanRelationshipDeck} from "./slide-grid.mjs";
 const frame=document.getElementById("deck"),black=document.getElementById("black"),error=document.getElementById("error");
 const token=location.hash.slice(1),slot=outputSlot(Number(new URLSearchParams(location.search).get("output")||1)),mirror=slot!==1;
 if(!validToken(token)){error.hidden=false;error.textContent="Open the paired projector URL from AD26 Media Control.";}
@@ -15,7 +15,7 @@ else{
  function player(){if(!loaded||!state?.lesson||!enabledOutput(state,slot))return null;try{const actual=new URL(frame.contentWindow.location.href);if(actual.origin!==location.origin)return null;
  if(state.lesson==="word"&&actual.pathname!=="/ad26/built-on-the-word.html")return null;
  if(state.lesson==="journey"&&actual.pathname!=="/ad26/spiritual-growth.html")return null;
- if(state.lesson==="relationships"&&(actual.pathname!=="/projector"||actual.searchParams.get("ad26Screen")!=="1"))return null;
+ if(state.lesson==="relationships"&&(actual.pathname!=="/ad26/relationships.html"||actual.searchParams.get("view")!=="audience"||actual.searchParams.get("ad26Screen")!=="1"))return null;
  return frame.contentWindow.AD26ScreenPlayer||null;}catch{return null;}}
  function snapshot(){try{const p=player(),s=p?.status();return validPlayerStatus(s)?s:null;}catch{return null;}}
  // A same-tab reload of a native deck is a reconnect, not a new launch.
@@ -42,7 +42,7 @@ else{
  if(!force&&signature===lastStatus)return;
  if(!mirror&&status&&state.lesson!=="relationships"&&signature!==lastStatus)try{sessionStorage.setItem(receiverKey,JSON.stringify({launch:state.launch,lesson:state.lesson,index:status.index,count:status.count,stamp:lastCommand}));}catch{}
  lastStatus=signature;
- link.send({kind:"ack",revision:state.revision,ready,receiver,seq:++seq,status,output,slot,enabled,wordDeck:!mirror&&state.lesson==="word"?lastDeck:null});}
+ link.send({kind:"ack",revision:state.revision,ready,receiver,seq:++seq,status,output,slot,enabled,wordDeck:!mirror&&state.lesson==="word"?lastDeck:null,relationshipDeck:!mirror&&state.lesson==="relationships"?cleanRelationshipDeck(player()?.deck?.()):null});}
  function loadCurrent(){if(!state?.lesson||!enabledOutput(state,slot)){frame.hidden=true;frame.removeAttribute("src");loaded=false;return;}if(mirror&&state.lesson==="word"&&!cue?.wordDeck)return;
   const url=new URL(LESSONS[state.lesson].url,location.origin);if(mirror)url.searchParams.set("ad26Mirror","1");if(state.lesson==="word")url.searchParams.set("readingMode",normalizeReadingMode(state.readingMode));lastLaunch=state.launch;frame.hidden=false;frame.src=url.href;}
  function syncMirror(){if(!cue||cue.launch!==state.launch||cue.revision!==state.revision||!validPlayerStatus(cue.status))return;if(state.lesson==="word"){const d=cleanWordDeck(cue.wordDeck);if(!d)return;const key=JSON.stringify(d);if(wordKey!==key||lastLaunch!==state.launch){try{sessionStorage.setItem("ad26.mirror.word.deck",key);}catch{return;}wordKey=key;loaded=false;loadCurrent();return;}}
