@@ -214,3 +214,20 @@ test('item reveals are synchronized, bounded, archived without spoilers and rese
   for(const [,other] of cues[cue].items.slice(i+1))assert.ok(!sharedText(cues[cue],i).includes(other));
  }
 });
+
+test('phone remote links and searchable banks are isolated to each session',async()=>{
+ const {remoteHref,remoteSearch,remoteMarkup}=await import('../frontier/remote.mjs');
+ const {sessions,cues}=await import('../frontier/content.mjs');
+ for(const s of sessions){
+  assert.equal(remoteHref(s.id),'/frontier/?view=remote&session='+s.id);
+  assert.deepEqual(remoteSearch(s),s.order);
+  for(const bank of s.banks)assert.ok(remoteSearch(s,bank).every(id=>(cues[id].bank||s.banks[0])===bank));
+  const html=remoteMarkup(s);
+  assert.ok(html.includes('data-session="'+s.id+'"'));
+  assert.ok(html.includes('id="script-next"'));
+  assert.ok(html.includes('id="host-login"'));
+  assert.ok(html.includes('id="remote-slide-list"'));
+ }
+ assert.ok(remoteSearch(sessions[1],'','choose your side').includes('s2-opening-choices'));
+ assert.equal(remoteSearch(sessions[2],'s2-opening').length,0);
+});
