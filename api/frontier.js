@@ -1,5 +1,7 @@
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
-import {banks,cues,polls} from '../frontier/content.mjs';
+// Vercel bundles root API .js as CommonJS; load the shared ESM data asynchronously.
+const content=import('../frontier/content.mjs');
+let banks,cues,polls;
 const room='frontier-2026';
 const tables={state:'ad26_frontier_state',attendees:'ad26_frontier_attendees',questions:'ad26_frontier_questions',votes:'ad26_frontier_votes'};
 const fail=(status,message)=>Object.assign(new Error(message),{status});
@@ -31,6 +33,7 @@ export function makeHandler(db=restStore(),env=process.env){
   res.setHeader('Cache-Control','no-store, max-age=0');
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
   try{
+   ({banks,cues,polls}=await content);
    const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
    if(!b||typeof b!=='object'||JSON.stringify(b).length>24000)throw fail(400,'Invalid request.');
    if(b.action==='state')return res.json({ok:true,state:await snapshot(await read())});
