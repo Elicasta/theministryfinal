@@ -16,7 +16,7 @@ const slice=(from,to)=>{
 };
 function renderHarness(){
  const state={slide:0,started:true,language:'en'};
- const fn=slice('function slideHtml(raw,withQr=true,language=state.language){','function normalizeScripture(v){')+
+ const fn=slice('const scriptureParagraph=','const qr=')+'\n'+slice('function slideHtml(raw,withQr=true,language=state.language){','function normalizeScripture(v){')+
   '\n'+slice('function sermonSpanishSideSlide(s){','function sideTvExplanationHtml(note){')+
   '\n({slideHtml,sermonSpanishSideSlide})';
  const functions=new Script(fn).runInNewContext({
@@ -118,7 +118,7 @@ test('each KJV projector cue has a matched RVR1960 Spanish side-TV verse cue',()
    if(s.type==='verse'){
      assert.ok(en.includes('KJV'));
      assert.ok(es.includes('RVR1960'));
-     assert.ok(es.includes(escapeHtml(s.es.text)),'Exact provided RVR text missing at '+index);
+     assert.ok(es.includes(escapeHtml(s.es.text.replace(/\s+/g,' ').trim())),'Exact provided RVR text missing at '+index);
    }
    for(const p of s.es.points||[])assert.ok(es.includes(escapeHtml(p)),'Spanish reveal missing: '+p);
  }

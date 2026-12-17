@@ -12,7 +12,7 @@ const slice=(begin,end)=>{
   assert.ok(a>=0&&b>a,'Missing runtime function '+begin);
   return engine.slice(a,b);
 };
-const functions=slice('function titleOf(s){','function normalizeScripture(v){')+
+const functions=slice('const scriptureParagraph=','const qr=')+'\n'+slice('function titleOf(s){','function normalizeScripture(v){')+
   '\n'+slice('function sermonSpanishSideSlide(s){','function sideTvExplanationHtml(note){');
 const screenBranch=slice("if(view==='scriptures'){","if(view==='confidence')renderConfidence();");
 const escapeHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,7 +49,7 @@ test('Spanish side TVs always show the current slide, not the waiting screen',()
     const slide=lesson.slides[i];
     const expected=slide.type==='verse'?slide.es.text:slide.type==='progression'?
       slide.es.steps[0]:slide.es.title;
-    assert.ok(tv.node.innerHTML.includes(escapeHtml(expected)),
+    assert.ok(tv.node.innerHTML.includes(escapeHtml(slide.type==='verse'?expected.replace(/\s+/g,' ').trim():expected)),
       'Spanish cue '+(i+1)+' did not render: '+slide.title);
     assert.doesNotMatch(tv.node.innerHTML,/ESPERANDO LA ESCRITURA|RVR1960 no disponible/);
     assert.ok(tv.classes.has('ih-slide-mode'), 'Spanish TV left slide mode at '+i);
@@ -63,7 +63,7 @@ test('main slides remain in English and Spanish does not disappear on progressio
   for(const slide of lesson.slides){
     const en=tv.api.slideHtml(slide,false,'en');
     const es=tv.api.sermonSpanishSideSlide(slide);
-    assert.ok(en.includes(escapeHtml(slide.type==='verse'?slide.text:slide.title))||
+    assert.ok(en.includes(escapeHtml(slide.type==='verse'?slide.text.replace(/\s+/g,' ').trim():slide.title))||
       (slide.type==='progression'&&en.includes(escapeHtml(slide.steps[0]))),
       'Main slide not readable: '+slide.title);
     assert.ok(es.length>70,'Empty Spanish screen: '+slide.title);

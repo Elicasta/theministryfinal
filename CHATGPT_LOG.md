@@ -42,3 +42,12 @@ Shared project handoff for all AI assistants and human contributors. Read before
 - Known issues / limitations:
 - Next steps:
 - Commit / PR references (if available):
+
+### 2026-12-16 — ChatGPT — synchronized display hardening
+- Scope: unified iPad, projector, confidence and Spanish TV cue transport; AD26 Media Control and ScreenCast reconnect/navigation. Existing artwork, styling and manuscripts untouched.
+- Changes: retry/coalesce failed persisted writes with bounded backoff and request timeouts; use the server-generated row updated_at as a conditional write token; read and adopt newer persisted cues instead of overwriting them. Initial config and SDK failures recover, foreground/online polling continues, and closed realtime channels can reconnect. Async lesson loading keeps the previous coherent display until the newest valid cue is ready. A Relationships receiver no longer resets the shared cue/timer on reload.
+- AD26: retry startup and reconnect, version/sequence new absolute navigation commands and mirror cues, retry pending absolute commands briefly (never retry relative button presses). The dedicated Relationships manuscript relay already has revision-gated writes and retry polling; preserved its independent floor/audience/Nigel design.
+- Spanish fixtures: include the real scriptureParagraph helper and compare rendered verse text with whitespace normalization; no source Scripture text modified.
+- Verification: baseline 192/198; npm test 202/202 passing, including four new deterministic failure/retry/conflict/stale-load regressions. npm run check passed. git diff --check passed. Isolated Vercel Relationships preview cover rendered; no production cues dispatched.
+- Browser QA: added scripts/test-sync-browser.cjs and GitHub Actions isolated-screen-sync job, with loopback mock state/realtime endpoints and external requests blocked, separate browser contexts and a fresh ScreenCast token. Local Chromium executable was absent, so the browser test has not yet passed locally. CI result and actual venue device/Safari/network/hardware rehearsal remain required before merging. No credentials, databases, production session or main deployment changed.
+- Branch: hardening/sync-recovery; based on 83af766bdbfcebfba1a542a127513402d0dcfa08. Keep main untouched until the isolated browser run and rehearsal are reviewed.

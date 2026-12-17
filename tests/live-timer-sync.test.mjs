@@ -138,9 +138,9 @@ test('rejoining the live session preserves timer origin and missed cues are repl
   assert.match(engine,/window\.addEventListener\('pageshow',catchUp\)/);
   assert.match(engine,/window\.addEventListener\('online',catchUp\)/);
   assert.match(engine,/document\.addEventListener\('visibilitychange'/);
-  assert.match(engine,/if\(status==='SUBSCRIBED'\)\{markSync\(true,'Live'\);void readLatest\(\)\}/);
+  assert.match(engine,/if\(realtimeLive\)\{if\(!queuedSyncState\)markSync\(true,'Live'\);void readLatest\(\)\}/);
   assert.match(engine,/setInterval\(readLatest,3000\)/);
-  assert.match(engine,/const ts=Math\.max\(sessionNow\(\),lastTs\+1\)/);
+  assert.match(engine,/const ts=Math\.max\(sessionNow\(\),lastTs\+1,syncTimestamp\(pendingIncoming\)\+1\)/);
   const resetBody=section('function reset(){','function clearTakeover(){');
   assert.match(resetBody,/state\.startedAt=null/);
   assert.match(resetBody,/send\(\);render\(\)/);
