@@ -20,3 +20,5 @@ Local unit tests use a mock store and do not touch production. A live two-device
 The 121-slide visual library is optional, not a scripted order. The six host banks retain independent point and KJV pads and now include additional visual teaching cards with facilitator-only riff prompts. Opening slides are in Departure. The audience receives only shared slide content; private prompts are not rendered on the projector or attendee portal.
 
 Use `/frontier/?view=preview` to review every slide without host login, live cue writes, or touching the session. Choose any slide from the selector, or use the left/right arrow keys. Existing display and join URLs stay the same.
+
+The host's guided sequence shows the current slide, position, and upcoming slide title. Previous/Next follow the curated teaching progression, with Scriptures and scenarios interleaved. Manually sending a different pad immediately moves the sequence cursor to that cue. Polls, games, and timers leave the underlying teaching cue in place. Moving forward restores teaching output; blackout retains the last known cursor. Local preview uses the exact same progression.

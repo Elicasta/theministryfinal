@@ -73,4 +73,22 @@ Object.assign(cues.welcome,{kind:'cover',scene:'trail'});
 Object.assign(cues.join,{kind:'cover',scene:'trail'});
 Object.assign(cues.icebreaker,{kind:'activity',scene:'trail'});
 export {openingSlides,expansion};
-export const presentationOrder=['welcome','join','icebreaker',...openingSlides.map(s=>s.id),...banks.flatMap(b=>[b.id,...b.points.flatMap(([id])=>[b.id+'-'+id,b.id+'-'+id+'-verse']),...expansion[b.id].map(s=>b.id+'-'+s.id),b.id+'-activity',b.id+'-discussion'])];
+// Recommended facilitator flow. The host may jump to any cue and then resume here.
+const script={
+ departure:['purpose-question','purpose','purpose-verse','motives-mirror','motives','motives-verse','service','service-verse','service-practice','faith','faith-verse','transformed','transformed-verse','surrender-life','offering','offering-verse','activity','discussion'],
+ compass:['guide-not-map','receive','receive-verse','promise-experience','pentecost','pentecost-verse','led','led-verse','truth','truth-verse','word','word-verse','counsel','counsel-verse','prove','prove-verse','discern-direction','voices-case','activity','fruit','fruit-verse','spirit-fruit','discussion'],
+ wilderness:['dry-season','feelings','feelings-verse','distance-diagnosis','draw','draw-verse','return','return-verse','conviction-shame','confess','confess-verse','return-path','renew','renew-verse','hot-mic-help','activity','discussion'],
+ crossroads:['will-cost','will','will-verse','two-voices','conflict','conflict-verse','mortify','mortify-verse','quickens','quickens-verse','obedience-practice','daily','daily-verse','help','help-verse','relationship-case','offense-case','activity','discussion'],
+ unknown:['next-step','trust','trust-verse','direction-priority','first','first-verse','wisdom','wisdom-verse','decision-filter','career-case','steps','steps-verse','will','will-verse','uncertainty','activity','discussion'],
+ commission:['filled-daily','filled','filled-verse','power','power-verse','again','again-verse','walk','walk-verse','life-rhythm','own-next-step','activity','discussion','altar-prayer','final-send']
+};
+export const presentationOrder=['welcome','join','icebreaker',...openingSlides.map(s=>s.id),...banks.flatMap(b=>[b.id,...script[b.id].map(id=>b.id+'-'+id)])];
+export function scriptPosition(cue,bank,last=-1){
+ const i=presentationOrder.indexOf(cue);if(i>=0)return i;
+ if(last>=0&&last<presentationOrder.length)return last;
+ return Math.max(0,presentationOrder.indexOf(bank));
+}
+export function adjacentCue(cue,bank,last,direction){
+ const i=scriptPosition(cue,bank,last)+direction;
+ return i>=0&&i<presentationOrder.length?presentationOrder[i]:null;
+}

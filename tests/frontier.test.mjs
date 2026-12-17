@@ -108,3 +108,17 @@ test('expanded cue can be taken and revealed without changing poll or attendance
  assert.deepEqual(result.state.revealed,['unknown-decision-filter']);
  assert.ok(cues[result.state.cue].text.includes('Responsibility'));
 });
+
+test('guided next and previous resume from any manual cue and preserve position during blackout',async()=>{
+ const {presentationOrder,scriptPosition,adjacentCue}=await import('../frontier/content.mjs');
+ for(const [i,id] of presentationOrder.entries()){
+  assert.equal(scriptPosition(id,'departure'),i);
+  assert.equal(adjacentCue(id,'departure',-1,1),presentationOrder[i+1]??null);
+  assert.equal(adjacentCue(id,'departure',-1,-1),presentationOrder[i-1]??null);
+ }
+ const n=presentationOrder.indexOf('compass-discern-direction');
+ assert.equal(scriptPosition('black','compass',n),n);
+ assert.equal(adjacentCue('black','compass',n,1),presentationOrder[n+1]);
+ assert.equal(scriptPosition('black','compass'),presentationOrder.indexOf('compass'));
+ assert.equal(adjacentCue('commission-final-send','commission',-1,1),null);
+});
