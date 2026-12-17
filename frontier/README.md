@@ -39,3 +39,6 @@ A multi-item teaching slide opens on item 1. NEXT ITEM and PREV ITEM use the sam
 
 ### Frontier Night typography
 The projector and local preview share a single left rail across every cue, including progressive items, chapter numbers, prayer, cover QR and poll/timer screens. Locally served Oswald Bold and Barlow Condensed Bold Italic (SIL OFL; font notices in `fonts/`) provide condensed poster headlines while Scripture remains a readable serif. No font network dependency or changes to the host controller, participant portal, cue order or activation.
+
+### Dedicated phone remotes
+Use `/frontier/?view=remote&session=1`, `session=2` or `session=3`. All three are session-scoped, share the existing host code and live revision, and do not start a session simply by opening the URL. Connect, then explicitly start the selected session if needed. Guided Next/Previous stay in a thumb-accessible dock and advance items before slides. Teach shows the current prompt and private guidance; Slides searches the selected session; Participate contains live polls, anonymous questions and Bible Battle (local team scoring in Session III); More has countdowns, blackout/restore, room QR and full controller/preview links. The iPad/desktop host view is unchanged except for a phone remote link. No new database or credentials.

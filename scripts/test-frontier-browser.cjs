@@ -77,6 +77,43 @@ const server=spawn(process.execPath,['scripts/frontier-test-server.mjs',process.
  await h.selectOption('#cue-jump','s3-reset-timer');await h.click('#take-jump');await d.locator('#clock').waitFor();
  await h.selectOption('#cue-jump','s3-commission-send');await h.click('#take-jump');await d.waitForFunction(()=>document.querySelector('.scripture-reference')?.textContent.includes('Isaiah 6:8'));
  await phone.reload();await phone.locator('#note-bank-select').waitFor();await phone.selectOption('#note-bank-select','s2-blockers');assert.equal(await phone.locator('#notes-input').inputValue(),'Afternoon private note');
+
+ // The separate phone remote shares host state but starts scoped/locked.
+ const remote=await page(390,844,base+'remote&session=1');remote.on('dialog',dialog=>dialog.accept());
+ async function checkPhone(){
+  assert(await remote.evaluate(()=>{const d=document.querySelector('.remote-dock').getBoundingClientRect(),b=document.querySelector('#script-next').getBoundingClientRect();return document.documentElement.scrollWidth<=window.innerWidth+1&&d.bottom<=window.innerHeight+1&&b.height>=60&&b.right<=window.innerWidth+1}));
+ }
+ await remote.locator('.remote-shell').waitFor();await checkPhone();assert(await remote.locator('#script-next').isDisabled());
+ await remote.fill('#host-code','test-only');await remote.click('#host-login button');
+ await remote.locator('#remote-activate-panel').waitFor();assert(await remote.locator('#script-next').isDisabled());
+ await remote.click('#activate-session');await remote.waitForFunction(()=>document.querySelector('#remote-dock-status').textContent==='● LIVE');
+ await remote.click('#remote-tab-slides');await remote.fill('#remote-search','the expedition');
+ await remote.locator('[data-cue="opening-roadmap"]').click();
+ await remote.waitForFunction(()=>document.querySelector('#script-progress').textContent.includes('ITEM 1 / 6'));
+ await remote.click('#script-next');await remote.waitForFunction(()=>document.querySelector('#script-progress').textContent.includes('ITEM 2 / 6'));
+ await remote.click('#remote-tab-teach');assert((await remote.locator('#remote-current-title').innerText()).includes('THE EXPEDITION'));await checkPhone();
+ await remote.click('#script-prev');await remote.waitForFunction(()=>document.querySelector('#script-progress').textContent.includes('ITEM 1 / 6'));
+ await remote.locator('.remote-session-link').nth(1).click();await remote.locator('#remote-activate-panel').waitFor();
+ assert(await remote.locator('#script-next').isDisabled());await remote.click('#activate-session');
+ await remote.waitForFunction(()=>document.querySelector('#remote-dock-status').textContent==='● LIVE');
+ await remote.click('#remote-tab-slides');await remote.fill('#remote-search','Choose your side');await remote.locator('[data-cue="s2-opening-choices"]').click();
+ await remote.waitForFunction(()=>document.querySelector('#script-progress').textContent.includes('ITEM 1 / 4'));
+ await remote.click('#script-next');await remote.waitForFunction(()=>document.querySelector('#script-progress').textContent.includes('ITEM 2 / 4'));
+ await d.waitForFunction(()=>document.querySelector('.item-focus')?.textContent.includes('I find giving advice'));
+ await remote.click('#remote-tab-participate');await remote.selectOption('#remote-poll-select','s2-voice-retaliate');
+ await remote.click('[data-remote-action="openPoll"]');await remote.waitForFunction(()=>document.querySelector('#host-poll').textContent.includes('Open'));
+ await remote.locator('#remote-participate [data-action="closePoll"]').click();await remote.waitForFunction(()=>document.querySelector('#host-poll').textContent.includes('Closed'));
+ await remote.locator('#remote-participate [data-action="hidePoll"]').click();await remote.waitForFunction(()=>document.querySelector('#host-poll').textContent.includes('No active poll'));
+ await remote.locator('.remote-session-link').nth(2).click();await remote.locator('#remote-activate-panel').waitFor();await remote.click('#activate-session');
+ await remote.waitForFunction(()=>document.querySelector('#remote-dock-status').textContent==='● LIVE');
+ await remote.setViewportSize({width:320,height:720});await checkPhone();
+ await remote.click('#remote-tab-participate');await remote.locator('#score-panel').waitFor();await remote.locator('#scores [data-score="1"][data-delta="1"]').click();assert((await remote.locator('#scores').textContent()).includes('Team 1 · 1'));
+ await remote.click('#remote-tab-more');await remote.click('[data-timer="2"]');await d.locator('#clock').waitFor();
+ await remote.locator('#remote-more [data-action="timerEnd"]').click();await remote.waitForFunction(()=>document.querySelector('#remote-more [data-action="timerEnd"]').disabled);
+ await remote.click('[data-cue="black"]');await remote.waitForFunction(()=>document.querySelector('#remote-overlay').textContent.includes('BLACKED OUT'));
+ await remote.locator('#remote-more [data-remote-action="restore"]').click();await remote.waitForFunction(()=>document.querySelector('#remote-overlay').classList.contains('hidden'));
+ await remote.click('[data-action="lock"]');await remote.locator('#host-login').waitFor();assert(await remote.locator('#script-next').isDisabled());
+ await remote.context().close();
  console.log('Live flow passed. Page errors:',errors);
  assert.equal(overflow.length,0);assert.equal(alignment.length,0);assert.equal(errors.length,0);
  }finally{await browser.close()}

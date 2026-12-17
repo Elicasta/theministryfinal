@@ -1,10 +1,13 @@
 import {allBanks as banks,cues,polls,openingSlides,expansion,sessions,getSession,sessionForBank,sessionForCue,sessionOrder,sessionPosition,sessionAdjacent} from './content.mjs';
 import {slideMarkup,sceneFor} from './slide-layout.mjs';
 import {itemCount,itemIndex,visibleText,sharedText} from './item-reveal.mjs';
+import {remoteMarkup,remoteSearch,remoteHref} from './remote.mjs';
 const $=s=>document.querySelector(s), app=$('#app'),role=new URLSearchParams(location.search).get('view')||'join';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=(view,session)=>new URL('/frontier/?view='+view+(session?'&session='+session:''),location.href).href;
 const params=new URLSearchParams(location.search);
+const isRemote=role==='remote',isController=role==='host'||isRemote;
+const updateController=()=>isRemote?updateRemote():updateHost();
 let selected=getSession(params.get('session'))||sessions[0],easy=params.get('mode')==='easy'||(params.get('mode')!=='full'&&selected.id!=='1');
 const localBanks=()=>banks.filter(b=>selected.banks.includes(b.id));
 const liveSession=()=>sessionForBank(state.bank);
@@ -28,7 +31,7 @@ function sessionChoices(){
 }
 function bankButtons(){return localBanks().map((b,i)=>'<button data-bank="'+b.id+'" style="--bank:'+b.color+'"><small>'+esc(b.time)+'</small><strong>'+esc(b.title)+'</strong></button>').join('')}
 function renderHost(){
- app.innerHTML='<section class="session-manager panel"><div class="row" style="justify-content:space-between"><h2>FRONTIER · MASTER CONTROL</h2><button data-action="mode" id="mode-toggle">Full controls</button></div><div class="session-tiles">'+sessionChoices()+'</div><div class="row activation"><strong id="session-status"></strong><button class="primary" data-action="activate" id="activate-session">Start selected session</button></div></section><div class="toolbar row"><button data-cue="welcome" class="morning-only">Welcome</button><button data-cue="join" class="morning-only">Join QR</button><button data-cue="icebreaker" class="morning-only">Icebreaker</button><a id="preview-link" class="button" href="'+url('preview',selected.id)+'" target="_blank" rel="noopener">Slide preview ↗</a><button data-poll="opening" class="morning-only">Opening poll</button><button data-cue="black">Blackout</button><button data-timer="2">2 min</button><button data-timer="5">5 min</button><button data-timer="10">Break 10 min</button><button data-action="timerEnd">Stop timer</button><a class="button" href="'+url('display')+'" target="_blank" rel="noopener">Open projector ↗</a><a class="button" href="'+url('join')+'" target="_blank" rel="noopener">Audience portal ↗</a></div><section class="script-controls" aria-label="Guided lesson sequence"><div class="script-position"><small id="script-progress"></small><strong id="script-current"></strong></div><button data-step="-1" id="script-prev" aria-label="Previous slide">‹ Previous</button><button data-step="1" id="script-next" class="primary"><span>Next ›</span><small id="script-next-title"></small></button></section><div class="console"><nav class="banks" id="bank-nav">'+bankButtons()+'</nav><section><div id="easy-panel" class="panel easy-panel"></div><section id="bank"></section></section><aside class="side"><section class="panel live"><div class="ey">Live output</div><h2 id="live-title">Welcome</h2><p id="live-text"></p><small id="live-meta"></small></section><section class="panel"><h3>Room access</h3><form id="host-login" class="fields"><label>Host code<input type="password" id="host-code" autocomplete="current-password" required></label><button class="primary">Connect host</button></form><p id="host-ready" class="hidden"><span id="attendance">0</span> check-ins · <button data-action="lock">Lock</button></p><div class="qrcode" id="host-qr"></div><div class="row"><button data-action="copy">Copy join link</button></div></section><section class="panel"><h3>Poll control</h3><div id="host-poll"></div><div id="poll-history"></div><div class="row"><button data-action="closePoll">Close & reveal</button><button data-action="hidePoll">Hide poll</button><button data-action="history">Poll history</button></div></section><section class="panel" id="score-panel"><h3>Team challenge score</h3><p class="note">Local operator score only</p><div id="scores"></div></section><section class="panel" id="question-panel"><h3>Anonymous questions <small id="q-count"></small></h3><div id="questions"></div></section><section class="panel" id="game-panel"><h3>Existing game engine</h3><p class="muted">Separate Frontier host session. Create a game, then enter its six-character code to send it to this room.</p><a class="button" href="/games/host?room=frontier" target="_blank" rel="noopener">Open Bible Battle ↗</a><form id="game-form" class="fields"><label>Game code<input id="game-code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="primary">Share game with room</button></form><button data-action="gameEnd">Return to lesson</button></section></aside></div>';
+ app.innerHTML='<section class="session-manager panel"><div class="row" style="justify-content:space-between"><h2>FRONTIER · MASTER CONTROL</h2><button data-action="mode" id="mode-toggle">Full controls</button></div><div class="session-tiles">'+sessionChoices()+'</div><div class="row activation"><strong id="session-status"></strong><button class="primary" data-action="activate" id="activate-session">Start selected session</button></div></section><div class="toolbar row"><button data-cue="welcome" class="morning-only">Welcome</button><button data-cue="join" class="morning-only">Join QR</button><button data-cue="icebreaker" class="morning-only">Icebreaker</button><a id="remote-link" class="button" href="'+remoteHref(selected.id)+'">Phone remote ↗</a><a id="preview-link" class="button" href="'+url('preview',selected.id)+'" target="_blank" rel="noopener">Slide preview ↗</a><button data-poll="opening" class="morning-only">Opening poll</button><button data-cue="black">Blackout</button><button data-timer="2">2 min</button><button data-timer="5">5 min</button><button data-timer="10">Break 10 min</button><button data-action="timerEnd">Stop timer</button><a class="button" href="'+url('display')+'" target="_blank" rel="noopener">Open projector ↗</a><a class="button" href="'+url('join')+'" target="_blank" rel="noopener">Audience portal ↗</a></div><section class="script-controls" aria-label="Guided lesson sequence"><div class="script-position"><small id="script-progress"></small><strong id="script-current"></strong></div><button data-step="-1" id="script-prev" aria-label="Previous slide">‹ Previous</button><button data-step="1" id="script-next" class="primary"><span>Next ›</span><small id="script-next-title"></small></button></section><div class="console"><nav class="banks" id="bank-nav">'+bankButtons()+'</nav><section><div id="easy-panel" class="panel easy-panel"></div><section id="bank"></section></section><aside class="side"><section class="panel live"><div class="ey">Live output</div><h2 id="live-title">Welcome</h2><p id="live-text"></p><small id="live-meta"></small></section><section class="panel"><h3>Room access</h3><form id="host-login" class="fields"><label>Host code<input type="password" id="host-code" autocomplete="current-password" required></label><button class="primary">Connect host</button></form><p id="host-ready" class="hidden"><span id="attendance">0</span> check-ins · <button data-action="lock">Lock</button></p><div class="qrcode" id="host-qr"></div><div class="row"><button data-action="copy">Copy join link</button></div></section><section class="panel"><h3>Poll control</h3><div id="host-poll"></div><div id="poll-history"></div><div class="row"><button data-action="closePoll">Close & reveal</button><button data-action="hidePoll">Hide poll</button><button data-action="history">Poll history</button></div></section><section class="panel" id="score-panel"><h3>Team challenge score</h3><p class="note">Local operator score only</p><div id="scores"></div></section><section class="panel" id="question-panel"><h3>Anonymous questions <small id="q-count"></small></h3><div id="questions"></div></section><section class="panel" id="game-panel"><h3>Existing game engine</h3><p class="muted">Separate Frontier host session. Create a game, then enter its six-character code to send it to this room.</p><a class="button" href="/games/host?room=frontier" target="_blank" rel="noopener">Open Bible Battle ↗</a><form id="game-form" class="fields"><label>Game code<input id="game-code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="primary">Share game with room</button></form><button data-action="gameEnd">Return to lesson</button></section></aside></div>';
  qr($('#host-qr'));renderBank();updateHost();
  $('#host-login').onsubmit=async e=>{e.preventDefault();hostCode=$('#host-code').value;try{const d=await api('hostState',{hostCode});adopt(d.state);questions=d.questions;attendance=d.attendance;network(true);if(liveMatch()){bank=banks.find(b=>b.id===state.bank)||bank;renderBank()}sessionStorage.setItem(storageKey+'host',hostCode);$('#host-code').value='';updateHost();toast('Host connected')}catch(e){hostCode='';updateHost();toast(e.message)}};
  $('#game-form').onsubmit=e=>{e.preventDefault();take('game',{code:$('#game-code').value.toUpperCase()})};
@@ -53,7 +56,7 @@ let teamScores=get('teamScores',[0,0]);
 function selectSession(id){
  const s=getSession(id);if(!s)return;selected=s;easy=s.id!=='1';bank=localBanks()[0];scriptCursor=-1;
  if(liveMatch()){bank=banks.find(b=>b.id===state.bank)||bank;scriptCursor=sessionPosition(selected.id,state.cue,state.bank)}
- $('#bank-nav').innerHTML=bankButtons();$('#poll-history').innerHTML='';$('#preview-link').href=url('preview',selected.id);renderBank();
+ $('#bank-nav').innerHTML=bankButtons();$('#poll-history').innerHTML='';$('#preview-link').href=url('preview',selected.id);$('#remote-link').href=remoteHref(selected.id);renderBank();
 }
 const activeItem=()=>itemIndex(cues[state.cue],state.itemIndex);
 const withinItem=n=>liveMatch()&&!state.poll&&!state.gameCode&&!state.timerUntil&&activeItem()+n>=0&&activeItem()+n<itemCount(cues[state.cue]);
@@ -75,21 +78,21 @@ function hostClick(e){
  else if(d.poll)take('poll',{poll:d.poll})
  else if(d.timer)take('timer',{minutes:Number(d.timer)})
  else if(d.action==='copy'){navigator.clipboard.writeText(url('join')).then(()=>toast('Join link copied')).catch(()=>toast(url('join')))}
- else if(d.action==='lock'){hostCode='';sessionStorage.removeItem(storageKey+'host');updateHost()}
+ else if(d.action==='lock'){hostCode='';questions=[];attendance=0;sessionStorage.removeItem(storageKey+'host');updateController()}
  else if(d.question)moderate(d.question,d.status)
  else if(d.action)take(d.action)
 }
 async function take(kind,extra={},followBank=false){
  if(!hostCode||!online){toast('Connect with the host code before sending a live cue.');return}
  if(kind!=='startSession'&&!liveMatch()){toast('Activate this session first.');return}
- if(busy)return;busy=true;
+ if(busy)return;busy=true;if(isRemote)updateRemote();
  try{const d=await api('take',{hostCode,revision:state.revision,session:selected.id,kind,...extra});adopt(d.state);
-  if(followBank){const nextBank=banks.find(b=>b.id===state.bank);if(nextBank&&nextBank!==bank){bank=nextBank;renderBank()}}
-  updateHost();toast('Live cue updated')
- }catch(e){toast(e.message);await refresh()}finally{busy=false}
+  if(followBank){const nextBank=banks.find(b=>b.id===state.bank);if(nextBank&&nextBank!==bank){bank=nextBank;if(!isRemote)renderBank()}}
+  updateController();toast('Live cue updated')
+ }catch(e){toast(e.message);await refresh()}finally{busy=false;if(isRemote)updateRemote()}
 }
 async function loadHistory(){
- try{const session=selected.id,d=await api('pollHistory',{hostCode,session});if(session!==selected.id)return;
+ try{const session=selected.id,d=await api('pollHistory',{hostCode,session});if(session!==selected.id||!hostCode)return;
  $('#poll-history').innerHTML=Object.entries(d.results).map(([id,counts])=>'<details><summary>'+esc(polls[id].title)+'</summary>'+resultHtml(polls[id],counts)+'</details>').join('')
  }catch(e){toast(e.message)}
 }
@@ -157,9 +160,118 @@ function preview(){
  window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
  paint();
 }
-function tick(){const el=$('#clock');if(el){const n=Math.max(0,Math.ceil((state.timerUntil-Date.now()-serverOffset)/1000));el.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}}
-async function refresh(){if(refresh.running)return;refresh.running=true;try{const d=await api(role==='host'&&hostCode?'hostState':'state',role==='host'&&hostCode?{hostCode}:{});const initial=lastRevision===-1;adopt(d.state);network(true);if(role==='host'){if(initial){lastRevision=state.revision;if(liveMatch()){bank=banks.find(b=>b.id===state.bank)||bank;renderBank()}}}if(role==='host'){questions=d.questions||[];attendance=d.attendance||0;updateHost()}else if(role==='display')display();else if(identity){if(lastPoll!==state.poll){lastPoll=state.poll;currentVote=null;if(state.poll){const me=await api('me',{token:identity.token});currentVote=me.vote}}if(lastRevision!==state.revision){lastRevision=state.revision;updatePortal()}if(Object.keys(noteDirty).length)await syncNotes()}}catch(e){network(false,e.message);if(role==='host'&&e.status===403){hostCode='';sessionStorage.removeItem(storageKey+'host');updateHost();toast(e.message)}if(role==='display'&&!lastView)display()}finally{refresh.running=false}}
+function tick(){const el=$('#clock')||$('#remote-clock');if(el){const n=Math.max(0,Math.ceil((state.timerUntil-Date.now()-serverOffset)/1000));el.textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}}
+async function refresh(){if(refresh.running)return;refresh.running=true;try{const d=await api(isController&&hostCode?'hostState':'state',isController&&hostCode?{hostCode}:{});const initial=lastRevision===-1;adopt(d.state);network(true);if(isController){if(initial){lastRevision=state.revision;if(liveMatch()){bank=banks.find(b=>b.id===state.bank)||bank;if(!isRemote)renderBank()}}}if(isController){questions=hostCode?d.questions||[]:[];attendance=hostCode?d.attendance||0:0;updateController()}else if(role==='display')display();else if(identity){if(lastPoll!==state.poll){lastPoll=state.poll;currentVote=null;if(state.poll){const me=await api('me',{token:identity.token});currentVote=me.vote}}if(lastRevision!==state.revision){lastRevision=state.revision;updatePortal()}if(Object.keys(noteDirty).length)await syncNotes()}}catch(e){network(false,e.message);if(isController&&e.status===403){hostCode='';questions=[];attendance=0;sessionStorage.removeItem(storageKey+'host');updateController();toast(e.message)}else if(isRemote)updateRemote();if(role==='display'&&!lastView)display()}finally{refresh.running=false}}
+
+function remoteTab(id){
+ if(!['teach','slides','participate','more'].includes(id))return;
+ document.querySelectorAll('.remote-tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.remoteTab===id)));
+ document.querySelectorAll('.remote-page').forEach(p=>p.classList.toggle('hidden',p.id!=='remote-'+id));
+ if(id==='slides')renderRemoteList();
+ window.scrollTo({top:0,behavior:'auto'});
+}
+function renderRemote(){
+ document.body.classList.add('remote-body');
+ app.innerHTML=remoteMarkup(selected);
+ qr($('#host-qr'));
+ $('#host-login').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;const candidate=$('#host-code').value;
+  busy=true;updateRemote();
+  try{
+   const d=await api('hostState',{hostCode:candidate});hostCode=candidate;adopt(d.state);questions=d.questions||[];attendance=d.attendance||0;
+   network(true);try{sessionStorage.setItem(storageKey+'host',hostCode)}catch{}$('#host-code').value='';toast('Remote connected');
+  }catch(e){hostCode='';toast(e.message)}finally{busy=false;updateRemote()}
+ };
+ $('#game-form').onsubmit=e=>{e.preventDefault();take('game',{code:$('#game-code').value.toUpperCase()})};
+ $('#remote-search').oninput=renderRemoteList;
+ $('#remote-bank-select').onchange=renderRemoteList;
+ $('#remote-poll-select').onchange=updateRemote;
+ app.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+  if(btn.dataset.remoteTab){remoteTab(btn.dataset.remoteTab);return}
+  if(btn.dataset.remoteAction==='openPoll'){const poll=$('#remote-poll-select').value;if(poll)take('poll',{poll});return}
+  if(btn.dataset.remoteAction==='restore'){
+   if(state.timerUntil)take('timerEnd');else if(state.gameCode)take('gameEnd');else if(state.poll)take('hidePoll');
+   else if(state.cue==='black'){const id=order()[sessionPosition(selected.id,state.cue,state.bank,scriptCursor)];take('cue',{cue:id,itemIndex:state.itemProgress?.[id]||0},true)}
+   return;
+  }
+  if(btn.dataset.cue==='black'&&!confirm('Black out the live Frontier projector?'))return;
+  hostClick(e);
+ });
+ updateRemote();
+}
+function renderRemoteList(){
+ const list=$('#remote-slide-list');if(!list)return;
+ const bankFilter=$('#remote-bank-select').value,query=$('#remote-search').value,ids=remoteSearch(selected,bankFilter,query),canTake=!!hostCode&&online&&liveMatch()&&!busy;
+ const key=JSON.stringify([ids,state.cue,state.revealed,canTake]);
+ if(list.dataset.key===key)return;list.dataset.key=key;
+ $('#remote-slide-count').textContent=ids.length+' / '+order().length+' slides';
+ const positions=new Map(order().map((id,i)=>[id,i+1]));
+ list.innerHTML=ids.length?ids.map(id=>{
+  const c=cues[id],live=liveMatch()&&state.cue===id,section=banks.find(b=>b.id===c.bank)?.title||'Opening';
+  return '<button class="remote-slide-row '+(live?'active':'')+'" data-cue="'+esc(id)+'" '+(canTake?'':'disabled')+' '+(live?'aria-current="true"':'')+'><span class="remote-slide-number">'+String(positions.get(id)).padStart(2,'0')+'</span><span><strong>'+esc(c.title)+'</strong><small>'+esc(section)+(live?' · LIVE':state.revealed.includes(id)?' · Shared':'')+'</small></span><span class="remote-slide-kind">'+esc(c.kind==='scripture'?'KJV':c.kind)+'</span></button>';
+ }).join(''):'<p class="muted">No slides match. Try another search or section.</p>';
+}
+function updateRemote(){
+ if(!$('#remote-current-title'))return;
+ const match=liveMatch(),authenticated=!!hostCode&&online,ready=authenticated&&!busy,canTake=ready&&match;
+ const seq=order(),i=match?sessionPosition(selected.id,state.cue,state.bank,scriptCursor):0,cue=cues[seq[i]],item=match?activeItem():0,count=itemCount(cue);
+ const nextItem=withinItem(1),prevItem=withinItem(-1),next=match?sessionAdjacent(selected.id,state.cue,state.bank,scriptCursor,1):null,prev=match?sessionAdjacent(selected.id,state.cue,state.bank,scriptCursor,-1):null;
+ $('#remote-room-status').textContent=!online?'Connection unavailable · controls locked':match?'LIVE · SESSION '+selected.roman:'LIVE NOW: SESSION '+liveSession().roman+' · '+liveSession().title;
+ $('#remote-room-status').classList.toggle('on-air',online&&match);
+ $('#remote-dock-status').textContent=busy?'Sending…':!online?'Offline':!authenticated?'Locked':match?'● LIVE':'Not live';
+ $('#remote-access').classList.toggle('hidden',authenticated&&match);
+ $('#host-login').classList.toggle('hidden',authenticated);
+ $('#host-login button').disabled=busy;
+ $('#remote-activate-panel').classList.toggle('hidden',!authenticated||match);
+ $('#remote-activation-copy').textContent='Session '+liveSession().roman+' is currently on the projector. This remote will not send slides until you start Session '+selected.roman+'.';
+ $('#activate-session').textContent='Start SESSION '+selected.roman;
+ $('#activate-session').disabled=!ready||match;
+ $('#script-progress').textContent='SLIDE '+(i+1)+' / '+seq.length+(count>1?' · ITEM '+(item+1)+' / '+count:'');
+ $('#script-next span').textContent=nextItem?'NEXT ITEM ›':'NEXT SLIDE ›';
+ $('#script-next-title').textContent=nextItem?cue.items[item+1][0]:next?cues[next].title:match?'End of session':'Activate session first';
+ $('#script-prev').textContent=prevItem?'‹ PREV ITEM':'‹ PREV SLIDE';
+ $('#script-prev').setAttribute('aria-label',prevItem?'Previous item':'Previous slide');
+ $('#script-next').disabled=!canTake||(!next&&!nextItem);
+ $('#script-prev').disabled=!canTake||(!prev&&!prevItem);
+ $('#remote-current-status').textContent=match?'CURRENT SLIDE':'SESSION PREVIEW · NOT LIVE';
+ $('#remote-current-meta').textContent=(banks.find(b=>b.id===cue.bank)?.title||'Opening')+' · '+(i+1)+' / '+seq.length+(count>1?' · ITEM '+(item+1)+' / '+count:'');
+ $('#remote-current-title').textContent=cue.title;
+ $('#remote-current-text').textContent=count>1?visibleText(cue,item):cue.summary??cue.text;
+ $('#remote-current-text').classList.toggle('verse',cue.kind==='scripture');
+ $('#remote-guidance').textContent=cue.riff||'Read the slide and explain the point in your own words.';
+ const overlay=$('#remote-overlay'),overlayKey=JSON.stringify([match,state.poll,state.pollOpen,state.pollReveal,state.timerUntil,state.gameCode,state.cue]);
+ if(overlay.dataset.key!==overlayKey){
+  overlay.dataset.key=overlayKey;
+  overlay.innerHTML=!match?'':state.gameCode?'<p>LIVE GAME · '+esc(state.gameCode)+'</p><button class="remote-wide" data-action="gameEnd">Return to lesson</button>':state.timerUntil?'<p>COUNTDOWN · <span id="remote-clock"></span></p><button class="remote-wide" data-action="timerEnd">Stop countdown</button>':state.poll?'<p>'+(state.pollOpen?'POLL OPEN':'POLL CLOSED')+' · '+esc(polls[state.poll].title)+'</p><div class="remote-grid"><button data-action="closePoll">Close & reveal</button><button data-action="hidePoll">Hide poll</button></div>':state.cue==='black'?'<p>PROJECTOR BLACKED OUT</p><button class="remote-wide" data-remote-action="restore">Restore slide</button>':'';
+  overlay.classList.toggle('hidden',!overlay.innerHTML);
+ }
+ tick();
+ $('#attendance').textContent=authenticated?attendance:0;
+ const pending=authenticated?questions.filter(q=>q.status==='pending'):[];
+ $('#q-count').textContent=pending.length?'('+pending.length+')':'';
+ $('#remote-pending').textContent=pending.length||'';
+ const questionList=$('#questions'),questionKey=JSON.stringify([authenticated,pending,ready]);
+ if(questionList.dataset.key!==questionKey){
+  questionList.dataset.key=questionKey;questionList.innerHTML=!authenticated?'<p class="muted">Connect to view questions.</p>':pending.length?pending.map(q=>'<div class="question">'+esc(q.body)+'<div class="row"><button data-question="'+esc(q.id)+'" data-status="answered">Answered</button><button data-question="'+esc(q.id)+'" data-status="dismissed">Dismiss</button></div></div>').join(''):'<p class="muted">No pending questions.</p>';
+ }
+ const pollView=$('#host-poll'),pollKey=JSON.stringify([match,authenticated,state.poll,state.pollOpen,state.counts]);
+ if(pollView.dataset.key!==pollKey){
+  pollView.dataset.key=pollKey;
+  pollView.innerHTML=match&&authenticated&&state.poll?'<p>'+esc(polls[state.poll].title)+'</p><small>'+(state.pollOpen?'Open':'Closed')+'</small>'+resultHtml(polls[state.poll],state.counts||[]):'<p class="muted">No active poll for this session.</p>';
+ }
+ if(!authenticated)$('#poll-history').innerHTML='';
+ updateScores();
+ document.querySelectorAll('.remote-shell [data-timer],.remote-shell [data-cue="black"],.remote-shell [data-remote-action="restore"],.remote-shell [data-action="closePoll"],.remote-shell [data-action="hidePoll"],.remote-shell [data-action="timerEnd"],.remote-shell [data-action="gameEnd"],.remote-shell [data-remote-action="openPoll"],.remote-shell #game-form button,.remote-shell #remote-restart').forEach(b=>{
+  const action=b.dataset.action;
+  b.disabled=!canTake||(action==='closePoll'&&(!state.poll||!state.pollOpen))||(action==='hidePoll'&&!state.poll)||(action==='timerEnd'&&!state.timerUntil)||(action==='gameEnd'&&!state.gameCode)||(b.dataset.remoteAction==='openPoll'&&!$('#remote-poll-select').value)||(b.dataset.remoteAction==='restore'&&!state.timerUntil&&!state.gameCode&&!state.poll&&state.cue!=='black')||(b.dataset.cue==='black'&&state.cue==='black');
+ });
+ document.querySelectorAll('.remote-shell [data-question],.remote-shell [data-action="history"]').forEach(b=>b.disabled=!ready);
+ document.querySelectorAll('.remote-shell [data-score],.remote-shell [data-action="resetScore"]').forEach(b=>b.disabled=!ready);
+ document.querySelector('.remote-shell [data-action="lock"]').disabled=!hostCode||busy;
+ if(!$('#remote-slides').classList.contains('hidden'))renderRemoteList();
+}
 if(role==='preview'){preview()}else{
-if(role==='host')renderHost();else if(role==='display')display();else if(identity)renderPortal();else renderLogin();
-refresh();setInterval(refresh,role==='host'?1800:2500);setInterval(tick,250);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+if(role==='host')renderHost();else if(isRemote)renderRemote();else if(role==='display')display();else if(identity)renderPortal();else renderLogin();
+refresh();setInterval(refresh,isController?1800:2500);setInterval(tick,250);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
