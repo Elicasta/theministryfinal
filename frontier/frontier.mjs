@@ -176,10 +176,10 @@ function updateParticipants(authenticated){
  list.innerHTML=!authenticated?'<p class="muted">Connect as host to view check-ins.</p>':names.length?'<ol class="participants-list">'+names.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ol>':'<p class="muted">No one has checked in yet.</p>';
 }
 function remoteTab(id){
- if(!['teach','slides','participate','more'].includes(id))return;
- document.querySelectorAll('.remote-tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.remoteTab===id)));
+ if(!['teach','notes','questions','polls','people','more'].includes(id))return;
+ document.querySelectorAll('.remote-tabs [role=tab]').forEach(b=>{const active=b.dataset.remoteTab===id;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});
  document.querySelectorAll('.remote-page').forEach(p=>p.classList.toggle('hidden',p.id!=='remote-'+id));
- if(id==='slides')renderRemoteList();
+ if(id==='teach')renderRemoteList();
  window.scrollTo({top:0,behavior:'auto'});
 }
 function renderRemote(){
@@ -202,6 +202,7 @@ function renderRemote(){
  $('#remote-search').oninput=renderRemoteList;
  $('#remote-bank-select').onchange=renderRemoteList;
  $('#remote-poll-select').onchange=updateRemote;
+ $('.remote-tabs').addEventListener('keydown',e=>{const tabs=[...$('.remote-tabs').querySelectorAll('[role=tab]')],i=tabs.indexOf(e.target);if(i<0)return;const n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(n<0)return;e.preventDefault();remoteTab(tabs[n].dataset.remoteTab);tabs[n].focus()});
  app.addEventListener('click',e=>{
   const btn=e.target.closest('button');if(!btn||btn.disabled)return;
   if(btn.dataset.remoteTab){remoteTab(btn.dataset.remoteTab);return}
@@ -219,14 +220,15 @@ function renderRemote(){
 }
 function renderRemoteList(){
  const list=$('#remote-slide-list');if(!list)return;
- const bankFilter=$('#remote-bank-select').value,query=$('#remote-search').value,ids=remoteSearch(selected,bankFilter,query),canTake=!!hostCode&&online&&liveMatch()&&!busy;
- const key=JSON.stringify([ids,state.cue,state.revealed,canTake]);
+ const filter=$('#remote-bank-select').value,query=$('#remote-search').value,match=liveMatch(),liveBank=match&&selected.banks.includes(state.bank)?state.bank:selected.banks[0],bankFilter=filter==='__live'?(query.trim()?'':liveBank):filter,ids=remoteSearch(selected,bankFilter,query),canTake=!!hostCode&&online&&match&&!busy;
+ $('#remote-bank-select').options[0].textContent='Live chapter · '+(banks.find(b=>b.id===liveBank)?.title||'Opening');
+ const key=JSON.stringify([ids,state.cue,state.revealed,canTake,match]);
  if(list.dataset.key===key)return;list.dataset.key=key;
  $('#remote-slide-count').textContent=ids.length+' / '+order().length+' slides';
  const positions=new Map(order().map((id,i)=>[id,i+1]));
  list.innerHTML=ids.length?ids.map(id=>{
   const c=cues[id],live=liveMatch()&&state.cue===id,section=banks.find(b=>b.id===c.bank)?.title||'Opening';
-  return '<button class="remote-slide-row '+(live?'active':'')+'" data-cue="'+esc(id)+'" '+(canTake?'':'disabled')+' '+(live?'aria-current="true"':'')+'><span class="remote-slide-number">'+String(positions.get(id)).padStart(2,'0')+'</span><span><strong>'+esc(c.title)+'</strong><small>'+esc(section)+(live?' · LIVE':state.revealed.includes(id)?' · Shared':'')+'</small></span><span class="remote-slide-kind">'+esc(c.kind==='scripture'?'KJV':c.kind)+'</span></button>';
+  return '<button class="remote-slide-row '+(live?'active':'')+'" data-kind="'+esc(c.kind||'teaching')+'" data-cue="'+esc(id)+'" '+(canTake?'':'disabled')+' '+(live?'aria-current="true"':'')+'><span class="remote-slide-number">'+String(positions.get(id)).padStart(2,'0')+'</span><span><strong>'+esc(c.title)+'</strong><small>'+esc(section)+(live?' · LIVE':state.revealed.includes(id)?' · Shared':'')+'</small></span><span class="remote-slide-kind">'+esc(c.kind==='scripture'?'KJV':c.kind)+'</span></button>';
  }).join(''):'<p class="muted">No slides match. Try another search or section.</p>';
 }
 function updateRemote(){
@@ -256,6 +258,10 @@ function updateRemote(){
  $('#remote-current-title').textContent=cue.title;
  $('#remote-current-text').textContent=count>1?visibleText(cue,item):cue.summary??cue.text;
  $('#remote-current-text').classList.toggle('verse',cue.kind==='scripture');
+ $('#remote-notes-text').textContent=$('#remote-current-text').textContent;
+ const output=state.question?'QUESTION · '+(state.question.name||'Anonymous'):state.gameCode?'GAME · '+state.gameCode:state.timerUntil?'COUNTDOWN':state.poll?'POLL · '+(polls[state.poll]?.title||'Live poll'):state.cue==='black'?'BLACKOUT':cues[state.cue]?.title||'Welcome';
+ $('#remote-live-title').textContent=!online?'Connection unavailable':(match?'':'Session '+liveSession().roman+' · ')+output;
+ $('#remote-live-title').title=$('#remote-live-title').textContent;
  $('#remote-guidance').textContent=cue.riff||'Read the slide and explain the point in your own words.';
  const overlay=$('#remote-overlay'),overlayKey=JSON.stringify([match,state.poll,state.pollOpen,state.pollReveal,state.timerUntil,state.gameCode,state.cue,state.question]);
  if(overlay.dataset.key!==overlayKey){
@@ -287,7 +293,7 @@ function updateRemote(){
  document.querySelectorAll('.remote-shell [data-question],.remote-shell [data-action="history"]').forEach(b=>b.disabled=!ready);
  document.querySelectorAll('.remote-shell [data-score],.remote-shell [data-action="resetScore"]').forEach(b=>b.disabled=!ready);
  document.querySelector('.remote-shell [data-action="lock"]').disabled=!hostCode||busy;
- if(!$('#remote-slides').classList.contains('hidden'))renderRemoteList();
+ if(!$('#remote-teach').classList.contains('hidden'))renderRemoteList();
 }
 if(role==='preview'){preview()}else{
 if(role==='host')renderHost();else if(isRemote)renderRemote();else if(role==='display')display();else if(identity)renderPortal();else renderLogin();

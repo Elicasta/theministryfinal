@@ -227,6 +227,9 @@ test('phone remote links and searchable banks are isolated to each session',asyn
   assert.ok(html.includes('id="script-next"'));
   assert.ok(html.includes('id="host-login"'));
   assert.ok(html.includes('id="remote-slide-list"'));
+  for(const id of ['teach','notes','questions','polls','people','more']){assert.ok(html.includes('id="remote-tab-'+id+'"'));assert.ok(html.includes('id="remote-'+id+'"'))}
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'DOM IDs are unique');
+  assert.ok(html.includes('id="remote-live-title"'));assert.ok(html.includes('value="__live"'));
  }
  assert.ok(remoteSearch(sessions[1],'','choose your side').includes('s2-opening-choices'));
  assert.equal(remoteSearch(sessions[2],'s2-opening').length,0);
