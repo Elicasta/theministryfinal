@@ -16,7 +16,7 @@ export function restStore(env=process.env,fetcher=fetch){return async (table,met
 };}
 export function makeHandler(db=restStore(),env=process.env){
  const read=async()=>{const [s]=await db('state','GET',{id:eq(ROOM),limit:'1'});if(!s)throw fail(503,'Adult room has not been installed.');return s;};
- const host=b=>{const key=env.AD26_RELATIONSHIPS_HOST_KEY;if(!key)throw fail(503,'Host access is not configured.');if(!token(b.host)||!timingSafeEqual(Buffer.from(hash(key)),Buffer.from(hash(b.host))))throw fail(403,'Open Eli’s private host link.');};
+ const host=b=>{const keys=[env.AD26_RELATIONSHIPS_HOST_KEY,env.AD26_RELATIONSHIPS_HOST_RECOVERY_KEY].filter(token);if(!keys.length)throw fail(503,'Host access is not configured.');if(!token(b.host))throw fail(403,'Open Eli’s private host link.');const presented=Buffer.from(hash(b.host));const valid=keys.map(key=>timingSafeEqual(Buffer.from(hash(key)),presented)).some(Boolean);if(!valid)throw fail(403,'Open Eli’s private host link.');};
  const attendee=async b=>{if(!token(b.token))throw fail(401,'Check in first.');const [a]=await db('attendees','GET',{token_hash:eq(hash(b.token)),limit:'1'});if(!a)throw fail(401,'Check in first.');return a;};
  const counts=async s=>{if(!s.round)return null;const rows=await db('votes','GET',{round:eq(s.round),select:'choice',limit:'10000'});return {agree:rows.filter(v=>v.choice==='agree').length,disagree:rows.filter(v=>v.choice==='disagree').length};};
  const snapshot=async(s,isHost=false)=>({revision:s.revision,mode:s.mode,poll:s.poll_id,round:s.round,pollOpen:s.poll_open,reveal:s.reveal,discussion:s.discussion_id,question:s.display_question,micOpen:s.mic_open,micName:s.mic_name,counts:isHost||s.reveal?await counts(s):null,...(isHost?{solo:s.solo===true}:{})});
