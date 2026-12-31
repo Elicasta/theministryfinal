@@ -2,7 +2,7 @@ import {slides,questions,initial,secondsLeft,transition} from './content.mjs';
 const app=document.getElementById('app'), mode=new URLSearchParams(location.search).get('view')||'home';
 const url=view=>'/reflection/index.html?view='+view;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state={...initial},offset=0,code='',busy=false,connected=false,notice='',syncing=false;
+let state={...initial},offset=0,authorized=false,busy=false,connected=false,notice='',syncing=false;
 const local=mode==='preview',host=mode==='host'||local;
 const button=(name,attrs='')=>'<button '+attrs+'>'+name+'</button>';
 const label=s=>s.type==='question'?s.question:s.type==='scripture'?s.ref:s.title;
@@ -15,8 +15,8 @@ function slideHtml(){
  return '<section class="deck '+(paper?'paper':'')+'"><div class="ey">'+esc(top)+'</div><div>'+body+'</div><footer class="deckfooter"><div>'+ (s.type==='question'?'<div class="ey">Think. Write. Pray.</div>': '<div class="ey">The Ministry · 2026 / 2027</div>')+'</div>'+ticks+'<div class="count" data-clock>'+timer()+'</div></footer></section>';
 }
 function updateClock(){document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=timer())}
-async function request(payload){
- const r=await fetch('/api/reflection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(8000)});
+async function request(payload,token){
+ const r=await fetch('/api/reflection',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(8000)});
  const j=await r.json();if(!r.ok)throw Error(j.error||'Sync unavailable');return j;
 }
 function adopt(j){offset=j.serverTime-Date.now();if(j.state.revision>=state.revision)state=j.state;}
@@ -28,24 +28,23 @@ function links(){return '<div class="row"><a class="button" href="'+url('project
 function renderHome(){app.innerHTML='<div class="shell"><div class="ey">The Ministry · December 31, 2026</div><h1 style="margin-top:40px">Before We<br>Begin Again.</h1><p class="sub">Reflecting on 2026. Preparing for 2027.</p><div class="panel"><h2>Choose your view</h2><div class="row" style="margin-top:18px"><a class="button primary" href="'+url('host')+'">Presenter</a>'+links()+'</div></div><a class="muted" href="/lessons">Lesson library</a></div>'}
 function renderProjector(){app.innerHTML=slideHtml()+'<div class="projection-status" '+(connected?'hidden':'')+'>Waiting for live sync</div>';document.title='Projector · Before We Begin Again'}
 function renderHost(){
- const s=slides[state.slide], unlocked=local||!!code;
+ const s=slides[state.slide], unlocked=local||authorized;
  app.innerHTML='<div class="shell"><header class="head"><div><div class="ey">The Ministry · '+(local?'Rehearsal':'Presenter')+'</div><h2>Before We Begin Again</h2></div><a href="/lessons" class="muted">Lesson library</a></header>'+links()+
- (!unlocked?'<form id="unlock" class="panel"><h2>Unlock live controls</h2><p class="sub">Use the Ministry Frontier host code. No live action occurs until you take a cue.</p><div class="row" style="margin-top:15px"><input name="code" type="password" aria-label="Host code" required autocomplete="off"><button class="primary" type="submit">Unlock</button></div></form>':'')+
+ (!unlocked?'<div class="panel"><h2>Presenter access</h2><p class="sub">Open your private presenter link to connect this browser automatically. No code to enter.</p></div>':'')+
  '<p id="status" class="status" role="status">'+esc(notice||(local?'Preview only · no live writes':connected?'Live sync connected':'Connecting…'))+'</p><div class="preview">'+slideHtml()+'</div>'+
  '<div class="panel"><div class="ey">Current cue · '+(state.slide+1)+' / '+slides.length+'</div><h2>'+esc(label(s))+'</h2>'+(s.prompt?'<p>'+esc(s.prompt)+'</p><p class="sub">'+esc(s.ref)+' KJV · '+esc(s.verse)+'</p><p class="sub"><b>Presenter:</b> '+esc(s.facilitator)+'</p>':'')+
  '<p class="sub">Next: '+esc(slides[state.slide+1]?label(slides[state.slide+1]):'End of reflection')+'</p>'+
  (s.type==='question'?'<div class="row" style="margin-top:18px"><span class="muted">Reflection timer</span>'+[2,5,8,10].map(n=>button(n+' min','data-minutes="'+n+'" '+(!unlocked||busy?'disabled':''))).join('')+button('Clear timer','data-clear '+(!unlocked||busy?'disabled':''))+'</div>':'')+'</div>'+
- '<div class="grid">'+slides.map((cue,i)=>button(esc((i+1)+'. '+label(cue)),'class="cue '+(i===state.slide?'active':'')+'" data-slide="'+i+'" '+(!unlocked||busy?'disabled':''))).join('')+'</div><div class="dock">'+button('Previous','data-slide="'+(state.slide-1)+'" '+(!unlocked||busy||state.slide===0?'disabled':''))+button('Next','class="primary" data-slide="'+(state.slide+1)+'" '+(!unlocked||busy||state.slide===slides.length-1?'disabled':''))+(code?button('Lock','id="lock"'):'')+'</div></div>';
- document.getElementById('unlock')?.addEventListener('submit',async e=>{e.preventDefault();const proposed=new FormData(e.target).get('code');try{const j=await request({action:'unlock',code:proposed});adopt(j);code=proposed;connected=true;notice='Live controls unlocked';renderHost()}catch(e){status(e.message)}});
+ '<div class="grid">'+slides.map((cue,i)=>button(esc((i+1)+'. '+label(cue)),'class="cue '+(i===state.slide?'active':'')+'" data-slide="'+i+'" '+(!unlocked||busy?'disabled':''))).join('')+'</div><div class="dock">'+button('Previous','data-slide="'+(state.slide-1)+'" '+(!unlocked||busy||state.slide===0?'disabled':''))+button('Next','class="primary" data-slide="'+(state.slide+1)+'" '+(!unlocked||busy||state.slide===slides.length-1?'disabled':''))+(authorized?button('Disconnect device','id="disconnect"'):'')+'</div></div>';
  document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>take({kind:'slide',slide:+b.dataset.slide}));
  document.querySelectorAll('[data-minutes]').forEach(b=>b.onclick=()=>take({kind:'timer',minutes:+b.dataset.minutes}));
  document.querySelector('[data-clear]')?.addEventListener('click',()=>take({kind:'clear'}));
- document.getElementById('lock')?.addEventListener('click',()=>{code='';notice='Live controls locked';renderHost()});
+ document.getElementById('disconnect')?.addEventListener('click',async()=>{try{await request({action:'disconnect'});authorized=false;notice='Device disconnected';renderHost()}catch(e){status(e.message)}});
 }
 async function take(action){
- if(busy||(!local&&!code))return;
+ if(busy||(!local&&!authorized))return;
  if(local){try{state={...transition(state,action),revision:state.revision+1};renderHost()}catch{}return}
- busy=true;renderHost();try{adopt(await request({action:'take',code,revision:state.revision,...action}));notice='Live cue sent';connected=true;}catch(e){notice=e.message;if(e.message.includes('Incorrect'))code='';}finally{busy=false;renderHost();sync()}
+ busy=true;renderHost();try{adopt(await request({action:'take',revision:state.revision,...action}));notice='Live cue sent';connected=true;}catch(e){notice=e.message;if(e.message.includes('private presenter link'))authorized=false;}finally{busy=false;renderHost();sync()}
 }
 const noteKey='ministry.reflection.2026.private.v1';
 let notes={};try{const saved=JSON.parse(localStorage.getItem(noteKey)||'{}');if(saved&&typeof saved==='object')notes=Object.fromEntries(questions.map((_,i)=>[i,typeof saved[i]==='string'?saved[i]:'']))}catch{}
@@ -56,6 +55,11 @@ function renderAttendee(){app.innerHTML='<div class="shell"><div class="ey">Priv
  document.getElementById('export').onclick=()=>{const data=questions.map((q,i)=>q.question+'\n'+(notes[i]||'')).join('\n\n');const href=URL.createObjectURL(new Blob(['Before We Begin Again\n\n'+data],{type:'text/plain'}));const a=document.createElement('a');a.href=href;a.download='my-reflections-2026.txt';a.click();setTimeout(()=>URL.revokeObjectURL(href),1000)};
  document.getElementById('clear-notes').onclick=()=>{if(!confirm('Erase all reflections saved in this browser?'))return;notes={};saveNotes();document.querySelectorAll('[data-note]').forEach(el=>el.value='')};updateLive();
 }
-if(host){renderHost();document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const slide=state.slide+(e.key==='ArrowRight'?1:-1);if(slide>=0&&slide<slides.length)take({kind:'slide',slide})}})}
+async function connectPresenter(){
+ const token=new URLSearchParams(location.hash.slice(1)).get('presenter');
+ if(token)history.replaceState(null,'',location.pathname+location.search);
+ try{adopt(await request({action:token?'connect':'session'},token));authorized=true;connected=true;notice='Presenter connected';}catch(e){authorized=false;notice=e.message;}renderHost();
+}
+if(host){renderHost();if(!local)connectPresenter();document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const slide=state.slide+(e.key==='ArrowRight'?1:-1);if(slide>=0&&slide<slides.length)take({kind:'slide',slide})}})}
 else if(mode==='projector')renderProjector();else if(mode==='attendee')renderAttendee();else renderHome();
 if(['host','projector','attendee'].includes(mode)){sync();setInterval(sync,1500)}setInterval(updateClock,250);

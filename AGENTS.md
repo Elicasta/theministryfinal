@@ -7,6 +7,9 @@ These instructions apply repository-wide to human and AI contributors, including
 2. Check the current branch, recent commits, relevant files and any more specific contributor instructions. Treat historical log entries as context, not proof of current behavior.
 3. Respect the user's authorized scope. Do not overwrite unrelated work, change live sessions, deploy, or alter credentials without authorization. If the task is read-only, do not edit application code.
 
+## Presenter access
+For new Ministry lessons and remotes, do not require operators to type an unlock code. Prefer an existing authenticated session or a private one-tap presenter link with remembered device access. Keep audience/projector links read-only; do not remove server-side authorization.
+
 ## Before finishing
 1. Run relevant tests and inspect the diff where possible. Distinguish actual results from untested assumptions.
 2. Append a dated entry to CHATGPT_LOG.md for every editing session or substantive audit, when repository writes are authorized. Include task, changes, files, decisions, verification, outstanding issues, and next steps. Include commit/PR references when available; never invent them.
