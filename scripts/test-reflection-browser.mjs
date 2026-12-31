@@ -15,7 +15,7 @@ try{
  await attendee.locator('#note-0').fill('private test');await attendee.reload();assert.equal(await attendee.locator('#note-0').inputValue(),'private test');
  assert.equal(JSON.stringify(row).includes('private test'),false);
  await host.getByRole('button',{name:'Next',exact:true}).click();await projector.getByText('Psalm 139:23–24 KJV').waitFor();assert.equal(await projector.locator('[data-clock]').textContent(),'');
- for(let i=0;i<13;i++){await host.locator('[data-slide="'+i+'"]').first().click();await projector.waitForTimeout(1650);assert.equal(await projector.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight),false,'slide '+i)}
+ for(let i=0;i<13;i++){await host.locator('[data-slide="'+i+'"]').first().click();await projector.waitForTimeout(1650);assert.equal(await projector.evaluate(()=>{const deck=document.querySelector('.deck'),content=deck.querySelector('.deck-content'),head=deck.querySelector('.deckheader'),foot=deck.querySelector('.deckfooter');const r=content.getBoundingClientRect(),d=deck.getBoundingClientRect();return document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight||content.scrollWidth>content.clientWidth+2||r.top<head.getBoundingClientRect().bottom-1||r.bottom>foot.getBoundingClientRect().top+1||r.left<d.left||r.right>d.right}),false,'slide '+i)}
  assert.equal(await attendee.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
  console.log('Browser: one-tap presenter connection and reload, projector sync, countdown, private note persistence, all 13 slide bounds, mobile width passed');
 }finally{await browser.close();server.close()}

@@ -8,11 +8,16 @@ const button=(name,attrs='')=>'<button '+attrs+'>'+name+'</button>';
 const label=s=>s.type==='question'?s.question:s.type==='scripture'?s.ref:s.title;
 const timer=()=>{const n=secondsLeft(state.deadline,Date.now()+offset);return n===null?'':Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 function slideHtml(){
- const s=slides[state.slide]||slides[0],paper=s.type==='scripture'||s.type==='closing';
- const ticks=s.type==='question'?'<div class="ticks" aria-label="Question '+(s.questionIndex+1)+' of 5">'+questions.map((_,i)=>'<span class="'+(i<=s.questionIndex?'on':'')+'"></span>').join('')+'</div>':'';
- const top=s.type==='question'?'Reflection '+(s.questionIndex+1)+' / 5 · '+s.section:s.section;
- const body=s.type==='scripture'?'<div class="verse">“'+esc(s.verse)+'”</div><div class="ey ref">'+esc(s.ref)+' KJV</div>':'<h1>'+esc(s.question||s.title)+'</h1>'+(s.subtitle?'<p class="sub">'+esc(s.subtitle)+'</p>':'')+(s.type==='closing'?'<p class="sub">“'+esc(s.verse)+'”<br><span class="ey">'+esc(s.ref)+' KJV</span></p>':'');
- return '<section class="deck '+(paper?'paper':'')+'"><div class="ey">'+esc(top)+'</div><div>'+body+'</div><footer class="deckfooter"><div>'+ (s.type==='question'?'<div class="ey">Think. Write. Pray.</div>': '<div class="ey">The Ministry · 2026 / 2027</div>')+'</div>'+ticks+'<div class="count" data-clock>'+timer()+'</div></footer></section>';
+ const s=slides[state.slide]||slides[0],paper=s.type==='scripture';
+ const question=s.type==='question',number=question?String(s.questionIndex+1).padStart(2,'0'):'';
+ const ticks=question?'<div class="ticks" aria-label="Question '+(s.questionIndex+1)+' of 5">'+questions.map((_,i)=>'<span class="'+(i<=s.questionIndex?'on':'')+'"></span>').join('')+'</div>':'';
+ const top=question?'Reflection '+number+' / 05':s.type==='title'?'December 31, 2026':s.type==='closing'?'Consecration · 2027':s.questionIndex!=null?'Reflection '+String(s.questionIndex+1).padStart(2,'0')+' / Scripture':'Foundational Scripture';
+ let body='';
+ if(s.type==='title')body='<div class="deck-content title-composition"><p class="deck-kicker">A night of reflection</p><h1>Before We<br><em>Begin Again.</em></h1><p class="sub">'+esc(s.subtitle)+'</p></div><div class="year-mark" aria-hidden="true">2027</div>';
+ else if(question)body='<div class="deck-content question-composition"><div class="question-number" aria-hidden="true">'+number+'</div><div class="question-main"><p class="deck-kicker">'+esc(s.section)+'</p><h1>'+esc(s.question)+'</h1></div></div>';
+ else if(paper)body='<div class="deck-content scripture-composition"><div class="quote-mark" aria-hidden="true">“</div><div><div class="verse">“'+esc(s.verse)+'”</div><div class="ey ref">'+esc(s.ref)+' KJV</div></div></div>';
+ else body='<div class="deck-content closing-composition"><h1>'+esc(s.title)+'<br><em>'+esc(s.subtitle)+'</em></h1><p class="closing-verse">“'+esc(s.verse)+'” <span class="ey">'+esc(s.ref)+' KJV</span></p></div>';
+ return '<section class="deck deck-'+s.type+' '+(paper?'paper':'')+'"><header class="deckheader"><div class="ey">'+esc(top)+'</div><div class="deck-brand">The Ministry</div></header>'+body+'<footer class="deckfooter"><div class="ey">'+(question?'Think. Write. Pray.':'Before We Begin Again')+'</div>'+ticks+'<div class="count" data-clock>'+timer()+'</div></footer></section>';
 }
 function updateClock(){document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=timer())}
 async function request(payload,token){
