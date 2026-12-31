@@ -152,3 +152,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 - Open presenter CI 53027251453 passed unit tests, two independent presenter contexts, projector sync, timer, local notes, 13 cue bounds and mobile width. Preview READY. Published tested open presenter without touching live state.
 - Added two original generated photographic backgrounds (charcoal bronze ring and ivory stone arch), optimized to about 178 KiB combined, used behind existing editorial compositions. Added contrast overlays and preloads; browser test now decodes both assets and checks the selected artwork on every cue. No lesson content or audience data changed. Preview validation pending.
+
+- Generated artwork CI 53027734535 passed browser and unit checks; production verified. No live writes.
+
+### 2026-12-31 — ChatGPT — matching light artwork and iPad manuscript
+- Reused the exact charcoal ring image with a warm monochrome CSS inversion on Scripture slides; removed the extra preload. Added a dedicated manuscript route with full teaching sequence, live cue controls and countdown, using existing open multi-device workflow. Updated Reflection branding to Cornerstone Christian Fellowship only. Approved questions, Scripture, API and other lessons unchanged. Preview tests pending.

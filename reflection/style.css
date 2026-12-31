@@ -63,8 +63,19 @@
 /* Original generated photographic artwork; keep the editorial composition and legible projector text. */
 .deck::before{inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#181b18 url('./art/charcoal.webp') center/cover no-repeat;z-index:-2}
 .deck::after{z-index:-1;background:linear-gradient(90deg,#10131040 0%,#10131042 56%,#10131066 100%)}
-.deck.paper::before{border:0;box-shadow:none;background:#eee8db url('./art/ivory.webp') center/cover no-repeat}
+.deck.paper::before{border:0;box-shadow:none;background:#181b18 url('./art/charcoal.webp') center/cover no-repeat;filter:grayscale(1) invert(1) sepia(.24)}
 .deck.paper::after{background:linear-gradient(90deg,#f5efe66b 0%,#f5efe65c 63%,#f5efe64d 100%)}
 .deck-title::after{background:linear-gradient(90deg,#10131044 0%,#10131022 56%,#10131018 100%)}
 .deck-closing::after{background:linear-gradient(90deg,#181e1759 0%,#181e174a 64%,#181e1766 100%)}
 @media(max-width:600px){.deck::before{background-position:62% center}.preview .deck::before{background-position:center}}
+
+/* Temple manuscript: full readable teaching sequence with a live cue strip. */
+.deck-brand{white-space:normal;text-align:right;max-width:55%}
+.manuscript{max-width:900px;padding-bottom:0}.manuscript-live{position:sticky;top:0;z-index:3;background:#20231e;padding:16px 20px;border:1px solid var(--line);border-radius:7px;box-shadow:0 5px 20px #0006}
+.manuscript-live h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.15rem,2.5vw,1.65rem);margin:6px 0}.manuscript-live .status{margin:5px 0 0}.manuscript-timers{margin-top:8px}.manuscript-timers button{padding:10px 12px}
+.manuscript-section{padding:clamp(20px,3.5vw,32px);margin:20px 0;background:#222520;border:1px solid var(--line);border-radius:8px;scroll-margin-top:180px}
+.manuscript-section.selected{border-color:var(--gold)}.manuscript-section h2{margin:12px 0;font-size:clamp(1.65rem,3.5vw,2.5rem)}.manuscript-section p{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6}
+.manuscript-section blockquote{border-left:2px solid var(--gold);margin:20px 0;padding:0 0 0 17px;color:#e0d5be}.manuscript-section blockquote p{font-family:Georgia,serif;font-size:clamp(1.1rem,2.3vw,1.5rem)}.manuscript-section cite{font-style:normal;color:var(--gold);font-size:.9rem;display:block;margin-top:10px}
+.manuscript-note{padding:15px 0;color:var(--muted)}.manuscript-note strong{display:block;color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.manuscript-section .row{margin-top:15px}.manuscript-dock{z-index:4;justify-content:space-between;align-items:center;padding-bottom:max(12px,env(safe-area-inset-bottom))}.manuscript-cue{min-height:46px}
+@media(max-width:600px){.manuscript-live{padding:12px}.manuscript-live h3{font-size:1.1rem}.manuscript-timers{gap:5px}.manuscript-timers button{padding:8px 9px}.manuscript-section{padding:18px}.manuscript-section .row button{flex:1}.deck-brand{font-size:.62rem}}
