@@ -3,6 +3,7 @@ const app=document.getElementById('app'), mode=new URLSearchParams(location.sear
 const url=view=>'/reflection/index.html?view='+view;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state={...initial},offset=0,busy=false,connected=false,notice='',syncing=false;
+const floor=mode==='floor'||mode==='confidence';
 const local=mode==='preview',host=mode==='host'||mode==='manuscript'||local;
 const button=(name,attrs='')=>'<button '+attrs+'>'+name+'</button>';
 const label=s=>s.type==='question'?s.question:s.type==='scripture'?s.ref:s.title;
@@ -19,19 +20,34 @@ function slideHtml(){
  else body='<div class="deck-content closing-composition"><h1>'+esc(s.title)+'<br><em>'+esc(s.subtitle)+'</em></h1><p class="closing-verse">“'+esc(s.verse)+'” <span class="ey">'+esc(s.ref)+' KJV</span></p></div>';
  return '<section class="deck deck-'+s.type+' '+(paper?'paper':'')+'"><header class="deckheader"><div class="ey">'+esc(top)+'</div><div class="deck-brand">Cornerstone Christian Fellowship</div></header>'+body+'<footer class="deckfooter"><div class="ey">'+(question?'Think. Write. Pray.':'Before We Begin Again')+'</div>'+ticks+'<div class="count" data-clock>'+timer()+'</div></footer></section>';
 }
-function updateClock(){document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=timer())}
+function updateClock(){document.querySelectorAll('[data-clock]').forEach(el=>el.textContent=timer());const clock=document.getElementById('floorclock'),remain=document.getElementById('displayremaining');if(clock)clock.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});if(remain)remain.textContent=timer()||'--:--';}
 async function request(payload){
  const r=await fetch('/api/reflection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout(8000)});
  const j=await r.json();if(!r.ok)throw Error(j.error||'Sync unavailable');return j;
 }
 function adopt(j){offset=j.serverTime-Date.now();if(j.state.revision>=state.revision)state=j.state;}
 async function sync(){
- if(local||syncing||busy)return;syncing=true;try{const before=state.revision;const was=connected;adopt(await request({action:'state'}));connected=true;if(!was&&host)notice='Live sync connected';if(!was||before!==state.revision){if(mode==='projector')renderProjector();else if(host)renderHost();else if(mode==='attendee')updateLive();}}catch{connected=false;if(mode==='projector')renderProjector();else if(host){notice='Sync unavailable. Reconnecting…';renderHost();}else if(mode==='attendee')updateLive();}finally{syncing=false}
+ if(local||syncing||busy)return;syncing=true;try{const before=state.revision;const was=connected;adopt(await request({action:'state'}));connected=true;if(!was&&host)notice='Live sync connected';if(!was||before!==state.revision){if(mode==='projector')renderProjector();else if(floor)renderConfidence();else if(host)renderHost();else if(mode==='attendee')updateLive();}}catch{connected=false;if(mode==='projector')renderProjector();else if(floor)renderConfidence();else if(host){notice='Sync unavailable. Reconnecting…';renderHost();}else if(mode==='attendee')updateLive();}finally{syncing=false}
 }
 function status(message){notice=message;const node=document.getElementById('status');if(node)node.textContent=message}
-function links(){return '<div class="row"><a class="button" href="'+url('manuscript')+'">iPad manuscript</a><a class="button" href="'+url('projector')+'" target="_blank" rel="noopener">Projector</a><a class="button" href="'+url('attendee')+'" target="_blank" rel="noopener">Attendee reflections</a><a class="button" href="'+url('preview')+'">Rehearsal</a></div>'}
+function links(){return '<div class="row"><a class="button" href="'+url('manuscript')+'">iPad manuscript</a><a class="button" href="'+url('projector')+'" target="_blank" rel="noopener">Projector</a><a class="button" href="'+url('floor')+'" target="_blank" rel="noopener">Confidence monitor</a><a class="button" href="'+url('attendee')+'" target="_blank" rel="noopener">Attendee reflections</a><a class="button" href="'+url('preview')+'">Rehearsal</a></div>'}
 function renderHome(){app.innerHTML='<div class="shell"><div class="ey">Cornerstone Christian Fellowship · December 31, 2026</div><h1 style="margin-top:40px">Before We<br>Begin Again.</h1><p class="sub">Reflecting on 2026. Preparing for 2027.</p><div class="panel"><h2>Choose your view</h2><div class="row" style="margin-top:18px"><a class="button primary" href="'+url('host')+'">Presenter</a>'+links()+'</div></div><a class="muted" href="/lessons">Lesson library</a></div>'}
 function renderProjector(){app.innerHTML=slideHtml()+'<div class="projection-status" '+(connected?'hidden':'')+'>Waiting for live sync</div>';document.title='Projector · Before We Begin Again'}
+function renderConfidence(){
+ const s=slides[state.slide],next=slides[state.slide+1],q=s.questionIndex!=null?questions[s.questionIndex]:null;
+ const script=s.type==='question'?s.prompt+' '+s.facilitator:s.type==='scripture'?(q?'Read the scripture, then introduce the reflection question. '+q.facilitator:'Introduce the night with a moment of honest reflection and prayer.'):s.type==='closing'?'Close in prayer. Invite each person to choose one concrete step of surrender or restoration.':'Invite everyone to reflect honestly and privately as we prepare for the new year.';
+ const main=s.type==='scripture'?'<h1 class="dtitle">'+esc(s.ref)+' KJV</h1><p class="dtext">'+esc(s.verse)+'</p>':s.type==='question'?'<h1 class="dtitle">'+esc(s.question)+'</h1>':'<h1 class="dtitle">'+esc(s.title)+'</h1><p class="dtext">'+esc(s.subtitle)+'</p>';
+ app.innerHTML='<section class="display reflection-confidence"><header class="confidence-header"><span>CORNERSTONE CHRISTIAN FELLOWSHIP</span><span class="confidence-room">BEFORE WE BEGIN AGAIN</span><span class="confidence-live '+(!connected?'offline':'')+'">'+(connected?'LIVE':'OFFLINE · LAST CUE HELD')+'</span></header><div class="confidence-main"><section class="confidence-card confidence-current"><div class="confidence-overline"><span>NOW</span><span>'+esc(s.section)+'</span></div><div class="dlabel">'+(s.type==='question'?'REFLECTION '+(s.questionIndex+1)+' / 05':s.type==='scripture'?'SCRIPTURE':s.type==='closing'?'CONSECRATION':'OPENING')+'</div><div class="dmain">'+main+'</div></section><aside class="confidence-card confidence-next"><div class="confidence-overline">UP NEXT</div><div class="next-fit"><div class="next-text">'+esc(next?label(next):'End of reflection')+'</div></div></aside></div><section class="confidence-card script-panel"><div class="script-heading">MANUSCRIPT</div><p class="script-copy">'+esc(script)+'</p></section><footer class="confidence-timers"><div class="confidence-time"><div class="timer-label">LOCAL TIME</div><div class="dtimer" id="floorclock">--:--</div></div><div class="confidence-time"><div class="timer-label">CURRENT CUE</div><div class="dtimer" id="floorcue">'+(state.slide+1)+' / '+slides.length+'</div></div><div class="confidence-time"><div class="timer-label">REFLECTION REMAINING</div><div class="dtimer timer-remain" id="displayremaining">--:--</div></div></footer></section>';
+ document.title='Confidence Monitor · Before We Begin Again';updateClock();fitConfidence();
+}
+function fitConfidence(){
+ if(!floor)return;
+ for(const [container,selector] of [['.dmain','.dtitle,.dtext'],['.next-fit','.next-text'],['.script-panel','.script-copy']]){
+  const box=app.querySelector(container);if(!box)continue;
+  const children=[...box.querySelectorAll(selector)];children.forEach(el=>el.style.fontSize='');
+  for(let i=0;i<28&&(box.scrollHeight>box.clientHeight+1||box.scrollWidth>box.clientWidth+1||children.some(el=>el.scrollHeight>el.clientHeight+1));i++){children.forEach(el=>el.style.fontSize=Math.max(10,parseFloat(getComputedStyle(el).fontSize)*.95)+'px')}
+ }
+}
 function renderHost(){
  if(mode==='manuscript'){renderManuscript();return}
  const s=slides[state.slide], ready=local||connected;
@@ -73,5 +89,5 @@ function renderAttendee(){app.innerHTML='<div class="shell"><div class="ey">Priv
  document.getElementById('clear-notes').onclick=()=>{if(!confirm('Erase all reflections saved in this browser?'))return;notes={};saveNotes();document.querySelectorAll('[data-note]').forEach(el=>el.value='')};updateLive();
 }
 if(host){if(!local&&location.hash)history.replaceState(null,'',location.pathname+location.search);renderHost();document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const slide=state.slide+(e.key==='ArrowRight'?1:-1);if(slide>=0&&slide<slides.length)take({kind:'slide',slide})}})}
-else if(mode==='projector')renderProjector();else if(mode==='attendee')renderAttendee();else renderHome();
-if(['host','manuscript','projector','attendee'].includes(mode)){sync();setInterval(sync,1500)}setInterval(updateClock,250);
+else if(mode==='projector')renderProjector();else if(floor){renderConfidence();window.addEventListener('resize',fitConfidence)}else if(mode==='attendee')renderAttendee();else renderHome();
+if((floor||['host','manuscript','projector','attendee'].includes(mode))){sync();setInterval(sync,1500)}setInterval(updateClock,250);
