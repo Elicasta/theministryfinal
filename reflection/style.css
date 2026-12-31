@@ -59,3 +59,12 @@
 .preview .deck .count{font-size:2.7cqw}
 .preview .deck-question .ticks span{width:3cqw}
 @media(max-width:600px){.deck{padding:24px;gap:20px}.deckheader,.deckfooter{gap:10px}.deck h1{font-size:clamp(2rem,8.4vw,4rem)}.deck-title h1{font-size:clamp(3rem,13vw,5.5rem)}.question-composition{grid-template-columns:16% 1fr;gap:13px}.question-number{font-size:clamp(2.3rem,12vw,5rem)}.question-main{padding-left:12px}.scripture-composition{grid-template-columns:10% 1fr;gap:12px}.quote-mark{font-size:3.5rem}.deck .verse{font-size:clamp(1.55rem,6vw,2.6rem)}.preview .deck{aspect-ratio:16/9;min-height:0;padding:5%;gap:2cqw}.preview .deck h1{font-size:6.2cqw}.preview .deck-title h1{font-size:9cqw}.preview .deck-closing h1{font-size:6.4cqw}.preview .deck .verse{font-size:4.2cqw}.preview .deck .ref{font-size:1.6cqw}.preview .deck .ey{font-size:1.25cqw}}
+
+/* Original generated photographic artwork; keep the editorial composition and legible projector text. */
+.deck::before{inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#181b18 url('./art/charcoal.webp') center/cover no-repeat;z-index:-2}
+.deck::after{z-index:-1;background:linear-gradient(90deg,#10131040 0%,#10131042 56%,#10131066 100%)}
+.deck.paper::before{border:0;box-shadow:none;background:#eee8db url('./art/ivory.webp') center/cover no-repeat}
+.deck.paper::after{background:linear-gradient(90deg,#f5efe66b 0%,#f5efe65c 63%,#f5efe64d 100%)}
+.deck-title::after{background:linear-gradient(90deg,#10131044 0%,#10131022 56%,#10131018 100%)}
+.deck-closing::after{background:linear-gradient(90deg,#181e1759 0%,#181e174a 64%,#181e1766 100%)}
+@media(max-width:600px){.deck::before{background-position:62% center}.preview .deck::before{background-position:center}}
