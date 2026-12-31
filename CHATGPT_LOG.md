@@ -157,3 +157,5 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 ### 2026-12-31 — ChatGPT — matching light artwork and iPad manuscript
 - Reused the exact charcoal ring image with a warm monochrome CSS inversion on Scripture slides; removed the extra preload. Added a dedicated manuscript route with full teaching sequence, live cue controls and countdown, using existing open multi-device workflow. Updated Reflection branding to Cornerstone Christian Fellowship only. Approved questions, Scripture, API and other lessons unchanged. Preview tests pending.
+
+- First manuscript rehearsal confirmed synchronized navigation, sizing and timer start/clear. Test incorrectly required an empty clock element to be visible; corrected assertion to wait for the actual empty text. Re-running browser test before publish.
