@@ -1,0 +1,4 @@
+# Before We Begin Again
+Standalone December 31 lesson inside The Ministry. Routes use /reflection/index.html with view=host, projector, attendee, or preview. The presenter unlocks with REFLECTION_HOST_CODE if configured, otherwise the existing FRONTIER_HOST_CODE. Preview never writes live state. Attendee answers are browser-local (not secret against other device users), exportable and erasable; no attendee answers are transmitted. The projector only reads cue position and timer. A new, separately HMAC-namespaced row in the existing private relay table is lazily created on the first authorized live take. No new schema and no existing live room is touched. The presenter code is not persisted on device.
+
+Test with node --test tests/reflection.test.mjs; the browser rehearsal uses an isolated mocked storage adapter and can be run with node scripts/test-reflection-browser.mjs after installing Playwright and Chromium.
