@@ -169,3 +169,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 ### 2026-12-31 — ChatGPT — manuscript clicker
 - Added standard keyboard/HID presenter keys for the manuscript (PageDown/PageUp, arrows, Space when not on an interactive control). Active countdowns lock hardware key cues until expiry or manual clear. No auto-advance, no automatic timer start, no changes to touch controls or other lessons. Manuscript follows the accepted clicker cue and shows readiness/hold state. Tests exercise page navigation, hold, manual clear, simulated expiry, and existing live synchronization. Preview validation pending.
+
+- Manuscript clicker CI 53036994040 passed, production verified.
+
+### 2026-12-31 — ChatGPT — teaching timer and first-slide restart
+- Added shared teaching start time inside existing Reflection JSON state, independent of the reflection countdown. Manuscript shows elapsed teaching time and local clock; first-slide arrow explicitly returns to title, clears reflection countdown, and restarts elapsed time; ordinary previous/next/clicker moves preserve time. Old rows read safely with no timestamp, no schema migration or live state mutation. Isolated model, API and browser tests extended. Preview pending.

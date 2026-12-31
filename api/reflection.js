@@ -13,7 +13,7 @@ export function makeHandler(env=process.env,fetcher=fetch){
  }
  const filter=()=>({owner_hash:'eq.'+ids().owner_hash});
  const read=async()=>{if(!key||!env.SUPABASE_URL)throw fail(503,'Reflection sync unavailable');return (await db('GET',{...filter(),select:'revision,floor',limit:'1'}))[0]};
- const snapshot=(row,{initial,validSlide})=>row&&validSlide(row.floor?.slide)?{slide:row.floor.slide,deadline:Number.isSafeInteger(row.floor.deadline)?row.floor.deadline:null,revision:row.revision}: {...initial,revision:row?.revision??0};
+ const snapshot=(row,{initial,validSlide})=>row&&validSlide(row.floor?.slide)?{slide:row.floor.slide,deadline:Number.isSafeInteger(row.floor.deadline)?row.floor.deadline:null,startedAt:Number.isSafeInteger(row.floor.startedAt)?row.floor.startedAt:null,revision:row.revision}: {...initial,revision:row?.revision??0};
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   if(!['GET','POST'].includes(req.method))return res.status(405).json({error:'GET or POST required'});

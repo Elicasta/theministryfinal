@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {questions,slides,initial,transition,secondsLeft} from '../reflection/content.mjs';
+import {questions,slides,initial,transition,secondsLeft,elapsedSeconds} from '../reflection/content.mjs';
 import {makeHandler} from '../api/reflection.js';
 test('five exact questions, supporting scriptures and timer behavior',()=>{
  assert.equal(questions.length,5);assert.equal(slides.length,13);
@@ -24,6 +24,8 @@ test('server: open presenter, isolated room id, stale writes, validation, no att
  assert.equal((await call({action:'take',kind:'slide',slide:4,revision:0})).status,409);
  assert.equal((await call({action:'take',kind:'timer',minutes:5,revision:1})).status,200);
  assert.ok((await call({action:'state'})).state.deadline>Date.now());assert.equal((await call({action:'notes',text:'secret'})).status,400);
- assert.deepEqual(Object.keys((await call({action:'state'})).state).sort(),['deadline','revision','slide']);
- assert.equal(writes,2);
+ assert.deepEqual(Object.keys((await call({action:'state'})).state).sort(),['deadline','revision','slide','startedAt']);
+ const before=(await call({action:'state'})).state;assert.ok(before.startedAt>0);const restart=await call({action:'take',kind:'restart',revision:before.revision});assert.equal(restart.state.slide,0);assert.equal(restart.state.deadline,null);assert.ok(restart.state.startedAt>=before.startedAt);assert.equal(writes,3);
 });
+
+test('teaching clock persists independently of reflection countdown and restarts explicitly',()=>{const a=transition(initial,{kind:'slide',slide:1},1000);assert.equal(a.startedAt,1000);const b=transition(a,{kind:'slide',slide:3},5000);const c=transition(b,{kind:'timer',minutes:5},6000);assert.equal(c.startedAt,1000);assert.equal(c.deadline,306000);assert.equal(elapsedSeconds(c.startedAt,7000),6);const d=transition(c,{kind:'clear'},8000);assert.equal(d.startedAt,1000);assert.equal(d.deadline,null);assert.deepEqual(transition(d,{kind:'restart'},9000),{slide:0,deadline:null,startedAt:9000});assert.equal(elapsedSeconds(null,9000),0);});

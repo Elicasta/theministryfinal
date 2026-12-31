@@ -6,12 +6,15 @@ export const questions = [
  {section:'Formation',question:'Who am I becoming, and is that who God wants me to become?',prompt:'Beyond my ambitions, accomplishments, and personal goals, what kind of person do I want to be before God at the end of 2027?',ref:'Romans 12:2',verse:'And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.',facilitator:'Turn ambitions into surrender. Ask what kind of person God is forming.'}
 ];
 export const slides=[{type:'title',section:'December 31, 2026',title:'Before We Begin Again',subtitle:'Reflecting on 2026. Preparing for 2027.'},{type:'scripture',section:'The foundation',ref:'Lamentations 3:40',verse:'Let us search and try our ways, and turn again to the LORD.'},...questions.flatMap((q,i)=>[{type:'scripture',section:q.section,ref:q.ref,verse:q.verse,questionIndex:i},{type:'question',...q,questionIndex:i}]),{type:'closing',section:'A moment of consecration',title:'Not just another year.',subtitle:'A more surrendered life.',ref:'Psalm 51:10',verse:'Create in me a clean heart, O God; and renew a right spirit within me.'}];
-export const initial={slide:0,deadline:null,revision:0};
+export const initial={slide:0,deadline:null,startedAt:null,revision:0};
 export const validSlide=n=>Number.isInteger(n)&&n>=0&&n<slides.length;
 export const secondsLeft=(deadline,now=Date.now())=>deadline===null?null:Math.max(0,Math.ceil((deadline-now)/1000));
+export const elapsedSeconds=(startedAt,now=Date.now())=>Number.isSafeInteger(startedAt)?Math.max(0,Math.floor((now-startedAt)/1000)):0;
 export function transition(state,action,now=Date.now()){
- if(action.kind==='slide'&&validSlide(action.slide))return {slide:action.slide,deadline:null};
- if(action.kind==='timer'&&slides[state.slide]?.type==='question'&&[2,5,8,10].includes(action.minutes))return {slide:state.slide,deadline:now+action.minutes*60000};
- if(action.kind==='clear')return {slide:state.slide,deadline:null};
+ const startedAt=Number.isSafeInteger(state.startedAt)?state.startedAt:now;
+ if(action.kind==='restart')return {slide:0,deadline:null,startedAt:now};
+ if(action.kind==='slide'&&validSlide(action.slide))return {slide:action.slide,deadline:null,startedAt};
+ if(action.kind==='timer'&&slides[state.slide]?.type==='question'&&[2,5,8,10].includes(action.minutes))return {slide:state.slide,deadline:now+action.minutes*60000,startedAt};
+ if(action.kind==='clear')return {slide:state.slide,deadline:null,startedAt:state.startedAt??null};
  throw Error('Invalid reflection action');
 }
