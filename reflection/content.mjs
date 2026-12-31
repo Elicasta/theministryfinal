@@ -12,7 +12,7 @@ export const secondsLeft=(deadline,now=Date.now())=>deadline===null?null:Math.ma
 export const elapsedSeconds=(startedAt,now=Date.now())=>Number.isSafeInteger(startedAt)?Math.max(0,Math.floor((now-startedAt)/1000)):0;
 export function transition(state,action,now=Date.now()){
  const startedAt=Number.isSafeInteger(state.startedAt)?state.startedAt:now;
- if(action.kind==='restart')return {slide:0,deadline:null,startedAt:now};
+ if(action.kind==='restart'||(action.kind==='slide'&&action.slide===0))return {slide:0,deadline:null,startedAt:now};
  if(action.kind==='slide'&&validSlide(action.slide))return {slide:action.slide,deadline:null,startedAt};
  if(action.kind==='timer'&&slides[state.slide]?.type==='question'&&[2,5,8,10].includes(action.minutes))return {slide:state.slide,deadline:now+action.minutes*60000,startedAt};
  if(action.kind==='clear')return {slide:state.slide,deadline:null,startedAt:state.startedAt??null};

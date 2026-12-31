@@ -10,3 +10,5 @@ The confidence monitor reuses the existing AD26 floor layout, with current cue, 
 Manuscript clicker: PageDown/Right/Down/Space advance; PageUp/Left/Up go back. While a reflection countdown is active, clicker commands are ignored until it expires or is manually cleared; no cue advances automatically. Touch controls remain available as an override. Normal HID devices send these keys; keep the manuscript tab focused.
 
 The manuscript shows the shared elapsed teaching timer and local clock. The first-slide arrow resets the teaching start timestamp, returns to the title and clears any active reflection countdown. Normal cue changes and reflection timers preserve teaching time. No schema change; older relay rows start with an unset teaching time until the next valid slide action.
+
+Taking the title (slide zero) explicitly also starts or restarts the shared teaching timer; opening or refreshing a page is read-only. Advancing from an already-displayed but untaken title starts timing as a fallback. Subsequent cues preserve the elapsed time.

@@ -174,3 +174,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 ### 2026-12-31 — ChatGPT — teaching timer and first-slide restart
 - Added shared teaching start time inside existing Reflection JSON state, independent of the reflection countdown. Manuscript shows elapsed teaching time and local clock; first-slide arrow explicitly returns to title, clears reflection countdown, and restarts elapsed time; ordinary previous/next/clicker moves preserve time. Old rows read safely with no timestamp, no schema migration or live state mutation. Isolated model, API and browser tests extended. Preview pending.
+
+- Teaching timer/first-slide restart CI 53046666818 passed; production verified read-only.
+
+### 2026-12-31 — ChatGPT — title starts teaching time
+- Explicitly launching slide zero now starts or restarts the shared teaching timer (and clears reflection countdown), using the same server transition as the first-slide arrow. Manuscript title cue labeled Launch title / start timer. Opening a page is read-only; moving forward from an untaken title retains fallback start. Unit and isolated browser assertions cover title launch after an earlier clock. Preview pending.
