@@ -131,3 +131,5 @@ Shared project handoff for all AI assistants and human contributors. Read before
 - Targeted unit tests passed (2/2); JavaScript syntax checks passed. Local Chromium binary missing; isolated real browser rehearsal added to CI. Preview and production smoke checks pending. No production state writes performed.
 
 - Vercel preview smoke test found CommonJS/ESM import incompatibility (`ERR_REQUIRE_ESM`); switched to the same dynamic import pattern used by Frontier. Targeted tests passed again. Rechecking preview and CI.
+
+- Preview fixed API load (405 expected for GET before adding read-only GET support). CI unit tests passed; baseline Ministry hardening checks passed, with three unrelated existing AD26 Relationships assertions failing (confidence layout, deck count and private cue transport). Reflection browser runner used ubuntu-latest (26.04), unsupported by pinned Playwright; pinned to ubuntu-24.04 matching existing browser jobs. Added read-only GET state smoke-check path, tested no mutation.

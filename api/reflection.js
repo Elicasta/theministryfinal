@@ -17,10 +17,10 @@ export function makeHandler(env=process.env,fetcher=fetch){
  const snapshot=(row,{initial,validSlide})=>row&&validSlide(row.floor?.slide)?{slide:row.floor.slide,deadline:Number.isSafeInteger(row.floor.deadline)?row.floor.deadline:null,revision:row.revision}: {...initial,revision:row?.revision??0};
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
-  if(req.method!=='POST')return res.status(405).json({error:'POST required'});
+  if(!['GET','POST'].includes(req.method))return res.status(405).json({error:'GET or POST required'});
   try{
    const model=await content; const {transition}=model;
-   const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
+   const b=req.method==='GET'?{action:'state'}:typeof req.body==='string'?JSON.parse(req.body):req.body;
    if(!b||JSON.stringify(b).length>1500)throw fail(400,'Invalid request');
    if(b.action==='state')return res.json({state:snapshot(await read(),model),serverTime:Date.now()});
    if(!secret||typeof b.code!=='string'||!timingSafeEqual(Buffer.from(hash(secret)),Buffer.from(hash(b.code))))throw fail(403,'Incorrect host code');

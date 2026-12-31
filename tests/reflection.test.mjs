@@ -17,6 +17,7 @@ test('server: unauthorized writes, isolated room id, stale writes, validation, n
  const handler=makeHandler(env,fetcher);
  async function call(body){let status=200,result;await handler({method:'POST',body},{setHeader(){},status(n){status=n;return this},json(r){result=r;return this}});return {status,...result}}
  assert.equal((await call({action:'state'})).state.slide,0);assert.equal(writes,0);
+ let getResult;await handler({method:'GET'},{setHeader(){},status(){return this},json(r){getResult=r}});assert.equal(getResult.state.slide,0);assert.equal(writes,0);
  assert.equal((await call({action:'take',kind:'slide',slide:3,revision:0,code:'wrong'})).status,403);
  assert.equal((await call({action:'unlock',code:'test-code'})).status,200);assert.equal(writes,0);
  assert.equal((await call({action:'take',kind:'slide',slide:3,revision:0,code:'test-code'})).state.slide,3);
