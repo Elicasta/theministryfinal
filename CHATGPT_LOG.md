@@ -144,3 +144,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 - One-tap access CI 53026359006 passed isolated Chromium and unit tests. User requested stronger presentation design: added editorial opening with large italic title, restrained circular motif, oversized reflection numerals, cream Scripture compositions, and distinct closing. All original cues, wording, controls and note storage retained. Extended projector browser bounds checks; local syntax/unit tests passed. Await design preview CI before production.
 
 - Final styled preview READY (dpl_FjN8TWFFwGhxny5VhZ6yKeD9MstZ); styles, app module, HTML and Supabase read-only state returned 200. Reflection CI 53026610030 passed one-tap access/reload, live sync, timer, private note persistence, all 13 projector layout bounds and phone width. Publishing tested code with log-only follow-up; no synthetic live writes.
+
+
+### 2026-12-31 — ChatGPT — open Reflection presenter restored
+- User explicitly confirmed the ordinary open, direct-link workflow for multi-device teaching. Removed presenter token verification, cookie/session/pairing and disconnect controls from Reflection; presenter works from any browser after initial read-only sync. Valid live commands are intentionally open to any visitor, isolated to this lesson. Revision checks and cue validation retained; casually cross-site browser writes blocked. Attendee notes remain local only and other lessons/admin features unchanged. Updated contributor instructions for future ordinary presenter controls.
+- Targeted unit tests (2/2) and syntax checks passed. Expanded isolated browser test to exercise two separate presenter contexts and projector sync without credentials. Preview CI pending; no production state writes.

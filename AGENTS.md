@@ -8,7 +8,7 @@ These instructions apply repository-wide to human and AI contributors, including
 3. Respect the user's authorized scope. Do not overwrite unrelated work, change live sessions, deploy, or alter credentials without authorization. If the task is read-only, do not edit application code.
 
 ## Presenter access
-For new Ministry lessons and remotes, do not require operators to type an unlock code. Prefer an existing authenticated session or a private one-tap presenter link with remembered device access. Keep audience/projector links read-only; do not remove server-side authorization.
+For ordinary Ministry lesson presentation controls, use the existing open, direct-link workflow across devices. No unlock codes, private pairing links, device permissions or account gates unless explicitly requested. Keep the projector and attendee interfaces free of live control buttons; do not apply this rule to unrelated admin, personal data or other sensitive features.
 
 ## Before finishing
 1. Run relevant tests and inspect the diff where possible. Distinguish actual results from untested assumptions.
