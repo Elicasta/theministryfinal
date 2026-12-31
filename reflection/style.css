@@ -120,3 +120,5 @@
 .reflection-confidence .script-copy{flex:1}
 .reflection-confidence .dtimer{white-space:nowrap}
 @media(max-width:480px){.reflection-confidence .confidence-header{font-size:10px}.reflection-confidence .dtimer{font-size:clamp(14px,5vw,22px)}.reflection-confidence .timer-label{font-size:9px;letter-spacing:0}.reflection-confidence .dtitle{font-size:clamp(20px,5.5vw,65px)}}
+
+.clicker-state{font-size:.85rem;color:#aaa99d;line-height:1.35}.clicker-state[data-held=true]{color:#e0c695;font-weight:700}.manuscript-section{scroll-margin-top:245px}@media(max-width:600px){.manuscript-section{scroll-margin-top:265px}}

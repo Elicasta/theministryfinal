@@ -164,3 +164,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 ### 2026-12-31 — ChatGPT — Reflection floor confidence monitor
 - Reused existing Relationships confidence monitor layout and adapted only the Reflection view: current and next cue, gray manuscript, local time, cue number and reflection countdown. No changes to other monitor routes, presenter access or relay. Browser rehearsal checks all 13 floor cues, layout, timer, and no live writes from floor. Preview and tests pending.
+
+- Reflection confidence monitor CI 53031977388 passed and production verified read-only.
+
+### 2026-12-31 — ChatGPT — manuscript clicker
+- Added standard keyboard/HID presenter keys for the manuscript (PageDown/PageUp, arrows, Space when not on an interactive control). Active countdowns lock hardware key cues until expiry or manual clear. No auto-advance, no automatic timer start, no changes to touch controls or other lessons. Manuscript follows the accepted clicker cue and shows readiness/hold state. Tests exercise page navigation, hold, manual clear, simulated expiry, and existing live synchronization. Preview validation pending.

@@ -6,3 +6,5 @@ Test with node --test tests/reflection.test.mjs; the browser rehearsal uses an i
 The original charcoal/bronze artwork is reused on every slide; Scripture slides apply a warm monochrome inversion with contrast overlay. The image is preloaded once. The iPad manuscript includes all five questions, scripture, speaking notes and synced live controls. Reflection branding reads Cornerstone Christian Fellowship.
 
 The confidence monitor reuses the existing AD26 floor layout, with current cue, next cue, gray manuscript, local clock, cue number and remaining reflection countdown. It reads only the Reflection relay and does not send cue changes.
+
+Manuscript clicker: PageDown/Right/Down/Space advance; PageUp/Left/Up go back. While a reflection countdown is active, clicker commands are ignored until it expires or is manually cleared; no cue advances automatically. Touch controls remain available as an override. Normal HID devices send these keys; keep the manuscript tab focused.
