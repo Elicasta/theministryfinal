@@ -179,3 +179,8 @@ Shared project handoff for all AI assistants and human contributors. Read before
 
 ### 2026-12-31 — ChatGPT — title starts teaching time
 - Explicitly launching slide zero now starts or restarts the shared teaching timer (and clears reflection countdown), using the same server transition as the first-slide arrow. Manuscript title cue labeled Launch title / start timer. Opening a page is read-only; moving forward from an untaken title retains fallback start. Unit and isolated browser assertions cover title launch after an earlier clock. Preview pending.
+
+- Title start CI 53048279665 passed; production verified live state read-only.
+
+### 2026-12-31 — ChatGPT — floor time and readability
+- Added the same shared elapsed teaching time on the floor monitor; moved cue number to NOW header while retaining local time and reflection countdown. Increased current/next/manuscript text and timer sizes, preserving auto-fit for long verses. Browser checks clock agreement, reset, and all 13 cue bounds. No live writes, other routes unchanged. Preview pending.

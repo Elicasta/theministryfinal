@@ -12,3 +12,5 @@ Manuscript clicker: PageDown/Right/Down/Space advance; PageUp/Left/Up go back. W
 The manuscript shows the shared elapsed teaching timer and local clock. The first-slide arrow resets the teaching start timestamp, returns to the title and clears any active reflection countdown. Normal cue changes and reflection timers preserve teaching time. No schema change; older relay rows start with an unset teaching time until the next valid slide action.
 
 Taking the title (slide zero) explicitly also starts or restarts the shared teaching timer; opening or refreshing a page is read-only. Advancing from an already-displayed but untaken title starts timing as a fallback. Subsequent cues preserve the elapsed time.
+
+The floor monitor footer now shows wall clock, elapsed teaching time from the same shared starting timestamp as the manuscript, and remaining reflection time. Cue number moved into NOW heading. Current, next, and manuscript typography increased and long scripture passages still auto-fit.
