@@ -1,5 +1,5 @@
 import {createHmac,createHash,timingSafeEqual} from 'node:crypto';
-import {initial,validSlide,transition} from '../reflection/content.mjs';
+const content=import('../reflection/content.mjs');
 const fail=(status,message)=>Object.assign(new Error(message),{status});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 export function makeHandler(env=process.env,fetcher=fetch){
@@ -14,18 +14,19 @@ export function makeHandler(env=process.env,fetcher=fetch){
  }
  const filter=()=>({owner_hash:'eq.'+ids().owner_hash});
  const read=async()=>{if(!key||!env.SUPABASE_URL)throw fail(503,'Reflection sync unavailable');return (await db('GET',{...filter(),select:'revision,floor',limit:'1'}))[0]};
- const snapshot=row=>row&&validSlide(row.floor?.slide)?{slide:row.floor.slide,deadline:Number.isSafeInteger(row.floor.deadline)?row.floor.deadline:null,revision:row.revision}: {...initial,revision:row?.revision??0};
+ const snapshot=(row,{initial,validSlide})=>row&&validSlide(row.floor?.slide)?{slide:row.floor.slide,deadline:Number.isSafeInteger(row.floor.deadline)?row.floor.deadline:null,revision:row.revision}: {...initial,revision:row?.revision??0};
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return res.status(405).json({error:'POST required'});
   try{
+   const model=await content; const {transition}=model;
    const b=typeof req.body==='string'?JSON.parse(req.body):req.body;
    if(!b||JSON.stringify(b).length>1500)throw fail(400,'Invalid request');
-   if(b.action==='state')return res.json({state:snapshot(await read()),serverTime:Date.now()});
+   if(b.action==='state')return res.json({state:snapshot(await read(),model),serverTime:Date.now()});
    if(!secret||typeof b.code!=='string'||!timingSafeEqual(Buffer.from(hash(secret)),Buffer.from(hash(b.code))))throw fail(403,'Incorrect host code');
-   if(b.action==='unlock')return res.json({state:snapshot(await read()),serverTime:Date.now()});
+   if(b.action==='unlock')return res.json({state:snapshot(await read(),model),serverTime:Date.now()});
    if(b.action!=='take')throw fail(400,'Invalid action');
-   let row=await read();const current=snapshot(row);
+   let row=await read();const current=snapshot(row,model);
    if(b.revision!==current.revision)throw fail(409,'Live slide changed. Try again.');
    let next;try{next=transition(current,b)}catch{throw fail(400,'Invalid slide or timer')}
    const revision=current.revision+1;
